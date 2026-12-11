@@ -6,13 +6,13 @@ import {
   getCopyrightReports,
   getEditorialLists,
   getMovieReviews,
-  getMovies,
   getPromotions,
   hideMovieImageByAdmin,
   updateMovieKurScore,
   updateParentalGuide,
   upsertEditorialListStatus,
 } from "@/lib/catalog-service";
+import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 import { fetchTmdbMovieFull, isTmdbConfigured, searchTmdbMovies } from "@/lib/tmdb";
 import { promotionCreateSchema } from "@/lib/validation";
 import type { MovieRecord } from "@/types/kurmovie";
@@ -20,7 +20,7 @@ import type { MovieRecord } from "@/types/kurmovie";
 export async function GET() {
   return NextResponse.json({
     stats: getAggregatedAdminStats(),
-    movies: getMovies(true),
+    movies: await getHydratedMovies(true),
     lists: getEditorialLists(true),
     reviews: getMovieReviews(undefined, true),
     promotions: getPromotions(true),
@@ -205,6 +205,25 @@ export async function POST(req: NextRequest) {
       member_rating_count: 0,
     });
     return NextResponse.json({ ok: true, movie: imported });
+  }
+
+  if (action === "tmdb_sync_all") {
+    if (!isTmdbConfigured()) {
+      return NextResponse.json(
+        { error: "TMDB_API_KEY / TMDB_API_READ_TOKEN is not set yet. Connect TMDB first." },
+        { status: 400 }
+      );
+    }
+    const hydrated = await getHydratedMovies(true);
+    const postersReady = hydrated.filter(
+      (m) => m.poster_image && !m.poster_image.is_hidden && m.poster_image.image_url
+    ).length;
+    return NextResponse.json({
+      ok: true,
+      total: hydrated.length,
+      posters_ready: postersReady,
+      movies: hydrated,
+    });
   }
 
   return NextResponse.json({ error: "Unsupported admin action" }, { status: 400 });

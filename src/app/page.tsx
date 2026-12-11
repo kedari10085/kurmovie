@@ -7,7 +7,8 @@ import { MoviePoster } from "@/components/movies/MoviePoster";
 import { MovieRow } from "@/components/movies/MovieRow";
 import { SponsoredSpotlight } from "@/components/movies/SponsoredSpotlight";
 import { TasteOnboardingCard } from "@/components/movies/TasteOnboardingCard";
-import { getLanguageTabs, getMemberLists, getMovies, getPromotions, getTasteProfile } from "@/lib/catalog-service";
+import { getLanguageTabs, getMemberLists, getPromotions, getTasteProfile } from "@/lib/catalog-service";
+import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 import { DEVICE_COOKIE_NAME, TASTE_COOKIE_NAME } from "@/lib/constants";
 import { buildForYouFeed, buildLanguageSlates } from "@/lib/movie-queries";
 import type { TasteProfile } from "@/types/kurmovie";
@@ -23,7 +24,7 @@ export default async function HomePage({
   const activeTab = tab || "en";
   const worldSub = sub || "all";
 
-  const movies = getMovies();
+  const movies = await getHydratedMovies();
   const tabs = getLanguageTabs();
   const promotions = getPromotions(false);
 

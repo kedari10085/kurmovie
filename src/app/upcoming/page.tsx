@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { UpcomingClient } from "@/components/movies/UpcomingClient";
-import { getMovies } from "@/lib/catalog-service";
+import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 
 export const metadata: Metadata = {
   title: "Upcoming Releases",
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function UpcomingPage() {
-  const movies = getMovies();
+export default async function UpcomingPage() {
+  const movies = await getHydratedMovies();
   const upcoming = movies.filter((m) => m.is_upcoming);
   // eslint-disable-next-line react-hooks/purity
   const nowMs = Date.now();

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { ProfileClient } from "@/components/movies/ProfileClient";
-import { getMemberLists, getMovies, getTasteProfile } from "@/lib/catalog-service";
+import { getMemberLists, getTasteProfile } from "@/lib/catalog-service";
+import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 import { DEVICE_COOKIE_NAME, TASTE_COOKIE_NAME } from "@/lib/constants";
 import type { TasteProfile } from "@/types/kurmovie";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function ProfilePage() {
-  const movies = getMovies();
+  const movies = await getHydratedMovies();
   const cookieStore = await cookies();
   const deviceId = cookieStore.get(DEVICE_COOKIE_NAME)?.value || "";
   const memberLists = deviceId

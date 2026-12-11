@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { MovieCard } from "@/components/movies/MovieCard";
-import { getMovies } from "@/lib/catalog-service";
+import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 
 export const metadata: Metadata = {
   title: "New on OTT This Week",
@@ -18,7 +18,7 @@ export default async function OttThisWeekPage({
 }) {
   const { lang } = await searchParams;
   const activeLang = lang || "all";
-  const movies = getMovies();
+  const movies = await getHydratedMovies();
   const ottMovies = movies
     .filter((m) => m.is_ott_new_this_week || m.ott_released_at)
     .filter((m) => (activeLang === "all" ? true : m.original_language === activeLang));

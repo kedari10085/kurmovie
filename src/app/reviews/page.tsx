@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { KurScoreRing } from "@/components/ui/KurScoreRing";
-import { getMovieReviews, getMovies } from "@/lib/catalog-service";
+import { getMovieReviews } from "@/lib/catalog-service";
+import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 
 export const metadata: Metadata = {
   title: "Reviews Hub",
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function ReviewsHubPage() {
-  const movies = getMovies();
+export default async function ReviewsHubPage() {
+  const movies = await getHydratedMovies();
   const memberReviews = getMovieReviews();
   const kurReviews = movies.filter((m) => m.kur_score !== null).sort((a, b) => (b.kur_score || 0) - (a.kur_score || 0));
   const reviewOfTheWeek = kurReviews.find((m) => m.kur_review_verdict) || kurReviews[0];

@@ -8,6 +8,7 @@ import type {
   McpAuditLogEntry,
   MemberListType,
   MemberReviewRecord,
+  MovieImageRecord,
   MovieRecord,
   ParentalGuide,
   SponsoredPromotion,
@@ -161,6 +162,21 @@ function enrichMovie(movie: MovieRecord, state: RuntimeCatalogState): MovieRecor
     member_rating_avg: memberAvg,
     member_rating_count: reviews.length,
   };
+}
+
+export function applyHydratedPosters(updates: Map<number, MovieImageRecord>): void {
+  const state = readState();
+  let changed = false;
+  for (const movie of state.movies) {
+    if (movie.poster_image?.is_hidden) continue;
+    if (movie.poster_image) continue;
+    const img = updates.get(movie.id);
+    if (img) {
+      movie.poster_image = img;
+      changed = true;
+    }
+  }
+  if (changed) saveState(state);
 }
 
 export function getMovies(includeUnpublished = false): MovieRecord[] {

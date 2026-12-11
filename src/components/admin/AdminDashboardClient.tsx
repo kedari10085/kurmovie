@@ -251,6 +251,24 @@ export function AdminDashboardClient({ initial }: { initial: AdminInitialData })
     }
   }
 
+  async function handleTmdbSyncAll() {
+    setStatusMsg("Syncing catalog posters & metadata from TMDB...");
+    const res = await fetch("/api/admin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "tmdb_sync_all" }),
+    });
+    const data = await res.json();
+    if (res.ok && Array.isArray(data.movies)) {
+      setMovies(data.movies);
+      setStatusMsg(
+        `Synced TMDB posters: ${data.posters_ready}/${data.total} catalog movies have verified TMDB w500 posters.`
+      );
+    } else {
+      setStatusMsg(data.error || "TMDB catalog sync failed");
+    }
+  }
+
   return (
     <div className="space-y-6">
       {/* Legal Draft Notice (Section 10) */}
@@ -605,11 +623,16 @@ export function AdminDashboardClient({ initial }: { initial: AdminInitialData })
 
       {tab === "tmdb" && (
         <div className="space-y-4 rounded-2xl border border-[var(--km-border)] bg-[var(--km-bg-card)] p-5">
-          <div className="text-xs text-[var(--km-text-muted)]">
-            TMDB API Status:{" "}
-            <Badge tone={initial.tmdb_configured ? "emerald" : "gold"}>
-              {initial.tmdb_configured ? "Connected" : "Add TMDB_API_KEY in .env.local"}
-            </Badge>
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--km-text-muted)]">
+            <div>
+              TMDB API Status:{" "}
+              <Badge tone={initial.tmdb_configured ? "emerald" : "gold"}>
+                {initial.tmdb_configured ? "Connected" : "Add TMDB_API_READ_TOKEN / TMDB_API_KEY in Vercel or .env.local"}
+              </Badge>
+            </div>
+            <Button size="sm" variant="secondary" onClick={handleTmdbSyncAll}>
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Sync All Seed Posters from TMDB
+            </Button>
           </div>
           <form onSubmit={handleTmdbSearch} className="flex gap-2">
             <input

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MovieCard } from "@/components/movies/MovieCard";
-import { getMovies } from "@/lib/catalog-service";
+import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 import { filterAndSortMovies } from "@/lib/movie-queries";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export default async function SearchPage({
 }) {
   const { q } = await searchParams;
   const query = (q || "").trim();
-  const movies = getMovies();
+  const movies = await getHydratedMovies();
   const results = query ? filterAndSortMovies(movies, { q: query, sort: "popularity" }) : movies.slice(0, 12);
 
   return (

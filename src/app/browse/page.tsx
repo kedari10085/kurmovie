@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { BrowseClient } from "@/components/movies/BrowseClient";
-import { getMemberLists, getMovies } from "@/lib/catalog-service";
+import { getMemberLists } from "@/lib/catalog-service";
+import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 import { DEVICE_COOKIE_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default async function BrowsePage({
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
   const sp = await searchParams;
-  const movies = getMovies();
+  const movies = await getHydratedMovies();
   const cookieStore = await cookies();
   const deviceId = cookieStore.get(DEVICE_COOKIE_NAME)?.value || "";
   const watchlistIds = deviceId ? getMemberLists(deviceId).watchlist : [];

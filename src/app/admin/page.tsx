@@ -6,9 +6,9 @@ import {
   getEditorialLists,
   getMcpAuditLogs,
   getMovieReviews,
-  getMovies,
   getPromotions,
 } from "@/lib/catalog-service";
+import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 import { isTmdbConfigured } from "@/lib/tmdb";
 
 export const metadata: Metadata = {
@@ -18,10 +18,10 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function AdminPage() {
+export default async function AdminPage() {
   const initial = {
     stats: getAggregatedAdminStats(),
-    movies: getMovies(true),
+    movies: await getHydratedMovies(true),
     lists: getEditorialLists(true),
     reviews: getMovieReviews(undefined, true),
     promotions: getPromotions(true),

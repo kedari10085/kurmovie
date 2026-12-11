@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { ListDetailClient } from "@/components/movies/ListDetailClient";
-import { getEditorialListBySlug, getMovies } from "@/lib/catalog-service";
+import { getEditorialListBySlug } from "@/lib/catalog-service";
+import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 import type { MovieRecord } from "@/types/kurmovie";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +31,7 @@ export default async function ListDetailPage({
   const list = getEditorialListBySlug(slug);
   if (!list) notFound();
 
-  const movies = getMovies();
+  const movies = await getHydratedMovies();
   const moviesById: Record<number, MovieRecord> = {};
   for (const m of movies) moviesById[m.id] = m;
 

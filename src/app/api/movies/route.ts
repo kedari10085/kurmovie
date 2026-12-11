@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getMovies } from "@/lib/catalog-service";
+import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 import { filterAndSortMovies } from "@/lib/movie-queries";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
-  const all = getMovies();
+  const all = await getHydratedMovies();
   const filtered = filterAndSortMovies(all, {
     age: searchParams.get("age") || undefined,
     genre: searchParams.get("genre") || undefined,

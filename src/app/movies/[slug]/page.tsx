@@ -11,7 +11,8 @@ import { MemberReviewsSection } from "@/components/movies/MemberReviewsSection";
 import { MovieCard } from "@/components/movies/MovieCard";
 import { MoviePoster } from "@/components/movies/MoviePoster";
 import { TrailerModalButton } from "@/components/movies/TrailerModalButton";
-import { getMemberLists, getMovieBySlug, getMovieReviews, getMovies } from "@/lib/catalog-service";
+import { getMemberLists, getMovieReviews } from "@/lib/catalog-service";
+import { getHydratedMovieBySlug, getHydratedMovies } from "@/lib/tmdb-hydrate";
 import { DEVICE_COOKIE_NAME } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +23,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const movie = getMovieBySlug(slug);
+  const movie = await getHydratedMovieBySlug(slug);
   if (!movie) return { title: "Movie Not Found" };
   return {
     title: `${movie.title} (${movie.release_year}) Review & Age Guide`,
@@ -40,11 +41,11 @@ export default async function MovieDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const movie = getMovieBySlug(slug);
+  const movie = await getHydratedMovieBySlug(slug);
   if (!movie) notFound();
 
   const reviews = getMovieReviews(movie.id);
-  const allMovies = getMovies();
+  const allMovies = await getHydratedMovies();
   const similarMovies = allMovies
     .filter(
       (m) =>
