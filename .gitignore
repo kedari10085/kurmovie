@@ -1,0 +1,13 @@
+.env
+.env.local
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.zip
+*.pickle
+client_secret*.json
+temp_*
+raw_*
+.DS_Store
+Thumbs.db
