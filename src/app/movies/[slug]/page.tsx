@@ -1,0 +1,352 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
+import { ExternalLink, ShieldAlert, Sparkles } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
+import { KurScoreRing } from "@/components/ui/KurScoreRing";
+import { AudiencePulseWidget } from "@/components/movies/AudiencePulseWidget";
+import { MemberActionsBar } from "@/components/movies/MemberActionsBar";
+import { MemberReviewsSection } from "@/components/movies/MemberReviewsSection";
+import { MovieCard } from "@/components/movies/MovieCard";
+import { MoviePoster } from "@/components/movies/MoviePoster";
+import { TrailerModalButton } from "@/components/movies/TrailerModalButton";
+import { getMemberLists, getMovieBySlug, getMovieReviews, getMovies } from "@/lib/catalog-service";
+import { DEVICE_COOKIE_NAME } from "@/lib/constants";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const movie = getMovieBySlug(slug);
+  if (!movie) return { title: "Movie Not Found" };
+  return {
+    title: `${movie.title} (${movie.release_year}) Review & Age Guide`,
+    description: movie.synopsis.slice(0, 155),
+    openGraph: {
+      title: `${movie.title} (${movie.release_year}) — KurMovie`,
+      description: movie.synopsis.slice(0, 155),
+    },
+  };
+}
+
+export default async function MovieDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const movie = getMovieBySlug(slug);
+  if (!movie) notFound();
+
+  const reviews = getMovieReviews(movie.id);
+  const allMovies = getMovies();
+  const similarMovies = allMovies
+    .filter(
+      (m) =>
+        m.id !== movie.id &&
+        (m.original_language === movie.original_language ||
+          m.genres.some((g) => movie.genres.includes(g)))
+    )
+    .slice(0, 4);
+
+  const cookieStore = await cookies();
+  const deviceId = cookieStore.get(DEVICE_COOKIE_NAME)?.value || "";
+  const memberLists = deviceId
+    ? getMemberLists(deviceId)
+    : { watchlist: [], watched: [], favourites: [] };
+
+  const director = movie.crew_members.find((c) => c.job === "Director");
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Movie",
+    name: movie.title,
+    datePublished: movie.release_date,
+    description: movie.synopsis,
+    genre: movie.genres,
+    director: director ? { "@type": "Person", name: director.name } : undefined,
+    review:
+      movie.kur_score !== null
+        ? {
+            "@type": "Review",
+            author: { "@type": "Person", name: "Raja (KurMovie)" },
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: movie.kur_score,
+              bestRating: 10,
+              worstRating: 0,
+            },
+            reviewBody: movie.kur_review_verdict || movie.kur_review_body || undefined,
+          }
+        : undefined,
+  };
+
+  return (
+    <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* Top Movie Overview */}
+      <section className="grid gap-8 rounded-3xl border border-[var(--km-border)] bg-[var(--km-bg-elevated)] p-6 md:grid-cols-[240px_1fr] md:p-8">
+        <div>
+          <MoviePoster movie={movie} priority />
+          <p className="mt-2 text-center text-[11px] text-[var(--km-text-subtle)]">
+            {movie.poster_image ? movie.poster_image.credit_text : "Title card · TMDB data"}
+          </p>
+        </div>
+
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center gap-2">
+            {movie.is_rajas_pick && (
+              <Badge tone="crimson">
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                Raja&apos;s Pick
+              </Badge>
+            )}
+            <Badge tone="neutral">{movie.region}</Badge>
+            <Badge tone="info">
+              {movie.age_group === "whole-family" ? "Whole Family" : `Age ${movie.age_group}`}
+            </Badge>
+            {movie.runtime_minutes && <Badge tone="neutral">{movie.runtime_minutes} min</Badge>}
+            {movie.genres.map((g) => (
+              <Badge key={g} tone="neutral">{g}</Badge>
+            ))}
+          </div>
+
+          <div>
+            <h1 className="text-3xl font-bold text-[var(--km-text)] sm:text-4xl">
+              {movie.title}{" "}
+              <span className="font-normal text-[var(--km-text-subtle)]">({movie.release_year})</span>
+            </h1>
+            {movie.tagline && (
+              <p className="mt-1 text-sm italic text-[var(--km-text-muted)]">{movie.tagline}</p>
+            )}
+          </div>
+
+          {/* Scores Row — Strictly Separate */}
+          <div className="flex flex-wrap items-center gap-6 rounded-2xl border border-[var(--km-border)] bg-[var(--km-bg-card)] p-4">
+            <KurScoreRing score={movie.kur_score} size="md" />
+
+            <div className="border-l border-[var(--km-border)] pl-5 leading-tight">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[var(--km-info)]">
+                Audience Pulse
+              </div>
+              <div className="mt-0.5 text-base font-bold text-[var(--km-text)]">
+                {movie.audience_pulse.is_visible && movie.audience_pulse.smoothed_average !== null
+                  ? `${movie.audience_pulse.smoothed_average}/10`
+                  : "Not enough ratings yet"}
+              </div>
+              <div className="text-[11px] text-[var(--km-text-subtle)]">
+                {movie.audience_pulse.total_votes} votes
+              </div>
+            </div>
+
+            {movie.member_rating_avg !== null && (
+              <div className="border-l border-[var(--km-border)] pl-5 leading-tight">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[var(--km-text-muted)]">
+                  Member Reviews
+                </div>
+                <div className="mt-0.5 text-base font-bold text-[var(--km-text)]">
+                  {movie.member_rating_avg}/5 ★
+                </div>
+                <div className="text-[11px] text-[var(--km-text-subtle)]">
+                  {movie.member_rating_count} review{movie.member_rating_count === 1 ? "" : "s"}
+                </div>
+              </div>
+            )}
+
+            {movie.tmdb_rating !== null && (
+              <div className="border-l border-[var(--km-border)] pl-5 leading-tight">
+                <div className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+                  TMDB User Score
+                </div>
+                <div className="mt-0.5 text-base font-bold text-[var(--km-text)]">
+                  {movie.tmdb_rating.toFixed(1)}/10
+                </div>
+                <div className="text-[11px] text-[var(--km-text-subtle)]">Credit: TMDB</div>
+              </div>
+            )}
+          </div>
+
+          <p className="text-sm leading-relaxed text-[var(--km-text-muted)] sm:text-base">
+            {movie.synopsis}
+          </p>
+
+          <p className="rounded-xl bg-[var(--km-bg-muted)] px-3.5 py-2.5 text-xs text-[var(--km-text-muted)]">
+            <strong className="text-[var(--km-text)]">Age Suitability:</strong> {movie.age_suitability_note}
+          </p>
+
+          {/* Actions & Trailer */}
+          <div className="flex flex-wrap items-center gap-3">
+            <MemberActionsBar movieId={movie.id} initialLists={memberLists} />
+            <TrailerModalButton youtubeKey={movie.trailer_youtube_key} movieTitle={movie.title} />
+          </div>
+
+          {/* Where to Watch (JustWatch Credit) + Plain-text External Links */}
+          <div className="space-y-2 border-t border-[var(--km-border)] pt-4">
+            <div className="text-xs font-semibold text-[var(--km-text)]">
+              Where to Watch (India · Data credited to JustWatch / TMDB)
+            </div>
+            {movie.watch_providers.length > 0 ? (
+              <div className="flex flex-wrap gap-2">
+                {movie.watch_providers.map((wp, idx) => (
+                  <span
+                    key={`${wp.provider_name}-${idx}`}
+                    className="rounded-lg border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-1 text-xs text-[var(--km-text)]"
+                  >
+                    {wp.provider_name} <span className="text-[var(--km-text-subtle)]">({wp.provider_type})</span>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-[var(--km-text-subtle)]">
+                No streaming providers listed yet.
+              </p>
+            )}
+
+            {/* Plain text links only — never copy IMDb/RT scores */}
+            <div className="flex flex-wrap gap-4 pt-2 text-xs">
+              {movie.imdb_id && (
+                <a
+                  href={`https://www.imdb.com/title/${movie.imdb_id}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[var(--km-text-muted)] hover:text-[var(--km-accent)] underline"
+                >
+                  View on IMDb <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              )}
+              {movie.rottentomatoes_slug && (
+                <a
+                  href={`https://www.rottentomatoes.com/m/${movie.rottentomatoes_slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[var(--km-text-muted)] hover:text-[var(--km-accent)] underline"
+                >
+                  View on Rotten Tomatoes <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              )}
+              <Link href="/copyright" className="text-[var(--km-text-subtle)] hover:text-[var(--km-accent)]">
+                Report a copyright issue
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* KurScore Review + Parental Guide */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="rounded-2xl border border-[var(--km-border)] bg-[var(--km-bg-card)] p-5">
+          <h2 className="text-xl font-bold text-[var(--km-text)]">Raja&apos;s KurScore Review</h2>
+          {movie.kur_review_verdict || movie.kur_review_body ? (
+            <div className="mt-3 space-y-3 text-sm text-[var(--km-text-muted)]">
+              {movie.kur_review_verdict && (
+                <p className="rounded-xl border border-[var(--km-border-strong)] bg-[rgba(229,169,60,0.08)] p-3 font-medium text-[var(--km-text)]">
+                  {movie.kur_review_verdict}
+                </p>
+              )}
+              {movie.kur_review_story && <p><strong>Story:</strong> {movie.kur_review_story}</p>}
+              {movie.kur_review_performances && <p><strong>Performances:</strong> {movie.kur_review_performances}</p>}
+              {movie.kur_review_direction_music && <p><strong>Direction &amp; Music:</strong> {movie.kur_review_direction_music}</p>}
+              {movie.kur_review_who_should_watch && <p><strong>Who Should Watch:</strong> {movie.kur_review_who_should_watch}</p>}
+              {movie.kur_review_body && <p>{movie.kur_review_body}</p>}
+            </div>
+          ) : (
+            <p className="mt-3 text-sm text-[var(--km-text-subtle)]">
+              Editorial review has not been written yet. Add Raja&apos;s original review from the Admin panel.
+            </p>
+          )}
+        </section>
+
+        <section className="rounded-2xl border border-[var(--km-border)] bg-[var(--km-bg-card)] p-5">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xl font-bold text-[var(--km-text)]">Parental Guide (Original)</h2>
+            <Badge tone={movie.parental_guide.status === "approved" ? "emerald" : "neutral"}>
+              {movie.parental_guide.status === "approved"
+                ? `Min Age ${movie.parental_guide.suggested_min_age || "—"}`
+                : "Not reviewed yet"}
+            </Badge>
+          </div>
+
+          {movie.parental_guide.status === "unreviewed" ? (
+            <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-[var(--km-bg-muted)] p-4 text-xs text-[var(--km-text-muted)]">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--km-accent)]" aria-hidden="true" />
+              <span>
+                Not reviewed yet. Unreviewed films are excluded from the Kids Safe section until Raja approves the guide in Admin.
+              </span>
+            </div>
+          ) : (
+            <div className="mt-4 space-y-2.5 text-xs">
+              {[
+                { label: "Violence", value: movie.parental_guide.violence },
+                { label: "Scary scenes", value: movie.parental_guide.scary_scenes },
+                { label: "Language", value: movie.parental_guide.language },
+                { label: "Romance & adult content", value: movie.parental_guide.romance_adult },
+                { label: "Drugs & alcohol", value: movie.parental_guide.drugs_alcohol },
+              ].map((row) => (
+                <div key={row.label} className="flex items-center justify-between rounded-lg bg-[var(--km-bg-muted)] px-3 py-2">
+                  <span className="text-[var(--km-text-muted)]">{row.label}</span>
+                  <span className="font-semibold text-[var(--km-text)]">{row.value}</span>
+                </div>
+              ))}
+              {movie.parental_guide.original_note && (
+                <p className="pt-1 text-[var(--km-text-muted)]">{movie.parental_guide.original_note}</p>
+              )}
+            </div>
+          )}
+        </section>
+      </div>
+
+      {/* Cast & Crew */}
+      {(movie.cast_members.length > 0 || movie.crew_members.length > 0) && (
+        <section className="rounded-2xl border border-[var(--km-border)] bg-[var(--km-bg-card)] p-5">
+          <h2 className="text-xl font-bold text-[var(--km-text)]">Cast &amp; Crew</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {movie.cast_members.map((c, idx) => (
+              <div key={`${c.name}-${idx}`} className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg-elevated)] p-3 text-xs">
+                <div className="font-semibold text-[var(--km-text)]">{c.name}</div>
+                <div className="text-[var(--km-text-subtle)]">{c.character}</div>
+              </div>
+            ))}
+            {movie.crew_members.map((c, idx) => (
+              <div key={`${c.name}-crew-${idx}`} className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg-elevated)] p-3 text-xs">
+                <div className="font-semibold text-[var(--km-text)]">{c.name}</div>
+                <div className="text-[var(--km-accent)]">{c.job}</div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-[11px] text-[var(--km-text-subtle)]">Film credits data: TMDB</p>
+        </section>
+      )}
+
+      {/* Audience Pulse + Member Reviews */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <AudiencePulseWidget movieId={movie.id} initialPulse={movie.audience_pulse} />
+        <MemberReviewsSection movieId={movie.id} initialReviews={reviews} />
+      </div>
+
+      {/* Similar Movies */}
+      {similarMovies.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold text-[var(--km-text)]">Similar Movies</h2>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {similarMovies.map((m) => (
+              <MovieCard
+                key={m.id}
+                movie={m}
+                initialWatchlisted={memberLists.watchlist.includes(m.id)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

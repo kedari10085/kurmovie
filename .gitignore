@@ -1,13 +1,26 @@
+# Dependencies & Build
+node_modules/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Secrets & Environment
 .env
 .env.local
-node_modules/
-__pycache__/
-*.pyc
+.env.*.local
+client_secret*.json
+*.pickle
+
+# Logs & Scratch
 *.log
 *.zip
-*.pickle
-client_secret*.json
+__pycache__/
+*.pyc
 temp_*
 raw_*
 .DS_Store
 Thumbs.db
+playwright-report/
+test-results/

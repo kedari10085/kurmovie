@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
+import {
+  getAggregatedAdminStats,
+  getCopyrightReports,
+  getEditorialLists,
+  getMovieReviews,
+  getMovies,
+  getPromotions,
+} from "@/lib/catalog-service";
+import { isTmdbConfigured } from "@/lib/tmdb";
+
+export const metadata: Metadata = {
+  title: "Admin Panel",
+  robots: { index: false, follow: false },
+};
+
+export const dynamic = "force-dynamic";
+
+export default function AdminPage() {
+  const initial = {
+    stats: getAggregatedAdminStats(),
+    movies: getMovies(true),
+    lists: getEditorialLists(true),
+    reviews: getMovieReviews(undefined, true),
+    promotions: getPromotions(true),
+    copyright_reports: getCopyrightReports(),
+    tmdb_configured: isTmdbConfigured(),
+  };
+
+  return (
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
+      <div>
+        <h1 className="text-3xl font-bold text-[var(--km-text)]">KurMovie Admin Panel</h1>
+        <p className="mt-1 text-sm text-[var(--km-text-muted)]">
+          Manage KurScore reviews, Parental Guides, Best-Of lists, Sponsored promotions, Copyright takedowns, and TMDB imports.
+        </p>
+      </div>
+      <AdminDashboardClient initial={initial} />
+    </div>
+  );
+}

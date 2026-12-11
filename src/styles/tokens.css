@@ -1,0 +1,55 @@
+:root {
+  /* Dark Cinematic Default Theme */
+  --km-bg: #0a0c12;
+  --km-bg-elevated: #121622;
+  --km-bg-card: #171c2b;
+  --km-bg-muted: #1e2538;
+  --km-border: rgba(255, 255, 255, 0.1);
+  --km-border-strong: rgba(229, 169, 60, 0.35);
+
+  --km-text: #f5f7fb;
+  --km-text-muted: #b4bfd4;
+  --km-text-subtle: #8b96ad;
+
+  /* Brand Accents (Change in this file to re-theme the whole app) */
+  --km-accent: #e5a93c;
+  --km-accent-contrast: #0a0c12;
+  --km-secondary: #d93b4e;
+  --km-secondary-soft: rgba(217, 59, 78, 0.16);
+  --km-emerald: #22c55e;
+  --km-info: #38bdf8;
+
+  /* Kids Friendly Accents */
+  --km-kids-accent: #f59e0b;
+  --km-kids-mint: #10b981;
+
+  --km-radius-sm: 0.5rem;
+  --km-radius-md: 0.875rem;
+  --km-radius-lg: 1.25rem;
+  --km-shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="light"] {
+  --km-bg: #f8f7f4;
+  --km-bg-elevated: #ffffff;
+  --km-bg-card: #ffffff;
+  --km-bg-muted: #efede8;
+  --km-border: rgba(15, 23, 42, 0.12);
+  --km-border-strong: rgba(180, 120, 18, 0.35);
+
+  --km-text: #111827;
+  --km-text-muted: #374151;
+  --km-text-subtle: #4b5563;
+
+  --km-accent: #b45309;
+  --km-accent-contrast: #ffffff;
+  --km-secondary: #be123c;
+  --km-secondary-soft: rgba(190, 18, 60, 0.1);
+  --km-emerald: #15803d;
+  --km-info: #0369a1;
+
+  --km-kids-accent: #d97706;
+  --km-kids-mint: #059669;
+
+  --km-shadow-card: 0 10px 28px -10px rgba(15, 23, 42, 0.12);
+}

@@ -1,38 +1,26 @@
-# Project Instructions: kurmovie.com
+# Project Instructions: KurMovie (kurmovie.com)
 
-You are building and maintaining **kurmovie.com**, a fast static web application hosted on GitHub Pages (`https://kurmovie.com`) with DNS managed on GoDaddy.
+You are building and maintaining **KurMovie** (`https://kurmovie.com`), a production full-stack film culture, review, Script Hub, and crew platform.
 
-> Note: This project uses the domain **kurmovie.com** and repository **kedari10085/kurmovie** (not `kumovie.com`). Any initial placeholder `index.html` in the root is strictly a domain-verification stub—replace it completely when implementing the movie website UI.
+## 1. Tech Stack & Deployment Architecture
 
-## 1. Hosting & Deployment Architecture (Fixed Technical Stack)
+- **Framework:** Next.js (App Router) with TypeScript and Tailwind CSS
+- **UI & Motion:** Reusable component primitives in `src/components/ui/`, Lucide icons (`lucide-react`), optional reduced-motion-safe animations
+- **Database & Auth:** Supabase (PostgreSQL, Row Level Security, Auth, Private Storage for Phase 2 scripts)
+- **External Data:** TMDB API (server-side only via `TMDB_API_KEY` / `TMDB_API_READ_TOKEN`, cached in Postgres; never expose server keys in `NEXT_PUBLIC_*`)
+- **Hosting:** Vercel (`kurmovie.com` DNS points to Vercel once Phase 1 is ready to promote from the `main` placeholder)
+- **Git Workflow:** Protect `main`; develop each phase on a dedicated branch (e.g., `phase-1-movie-platform`) and never commit `.env.local`, real user data, or secrets.
 
-- **Host:** GitHub Pages deployed from branch `main` at `/ (root)` of repo `kedari10085/kurmovie` (or target remote configured in git).
-- **Custom Domain:** `kurmovie.com` (`CNAME` file at repo root must always contain `kurmovie.com`; `.nojekyll` empty file at repo root for fast static deploys).
-- **Static Architecture:** All core pages, interactive tools, routing links, and scripts must work as pure client-side static HTML/CSS/JS on GitHub Pages (never claim or fake server-side Node/AI backends if running statically; any dynamic APIs must use explicit CORS-enabled serverless endpoints or official client-side data/APIs).
-- **Asset Cache-Busting:** Always version `<link>` and `<script>` references (e.g., `style.css?v=YYYYMMDD`) when modifying shared CSS/JS so GitHub Pages Fastly CDN updates atomically with HTML.
+## 2. Non-Negotiable Legal, Copyright & Content Rules
 
-## 2. Required Infrastructure & Trust Files
+- **Original Scores Only:** Only display `KurScore` (admin 0-10), `Audience Pulse` (members 1-10 smoothed, hidden below 5 votes), and `TMDB` user rating (with TMDB credit). Never copy, scrape, or display IMDb ratings/reviews or Rotten Tomatoes scores/logos unless `licensed_ratings` is enabled with a written licence. Plain-text outbound links (`View on IMDb`, `View on Rotten Tomatoes`) are permitted.
+- **Image Provenance (`movie_images`):** Every image must store `image_url`, `image_source` (`tmdb`, `sponsor`, `owned`), `credit_text`, `licence_note`, `added_by`, and `added_at`. Show TMDB posters at `w500`, unaltered, with KurScore/Raja's Pick badges placed *beside* (never overlaid on) the poster. Never offer poster downloads.
+- **Sponsored Content:** Always label paid promotions `Sponsored`, keep them separate from `KurScore` reviews, require sponsor-supplied artwork + recorded warranty (`sponsor_warranty_accepted = true`) before publishing, and disclose affiliate links.
+- **Copyright Takedowns:** Keep the footer link `Report a copyright issue` (`/copyright`), auto-hide reported images until reviewed, and support one-click `Hide image` in `/admin`.
+- **Terms & Privacy:** Show first-visit bottom consent banner (non-blocking for crawlers), require checkbox acceptance on signup / script submission / director reading, and store acceptance records with document version and salted IP hash (max 90 days retention). Keep all legal texts labeled `DRAFT` in `/admin` until lawyer review.
 
-Always maintain these root files accurately:
+## 3. Quality Gate Before Every Commit/Push
 
-- `CNAME` -> `kurmovie.com`
-- `.nojekyll` -> empty file
-- `.gitignore` -> must exclude `.env`, `.env.local`, `node_modules/`, `__pycache__/`, `*.zip`, `*.pickle`, `client_secret*.json`, large temporary media/logs, and never stage secrets or tokens into Git.
-- `robots.txt` -> allows `Googlebot`, `Mediapartners-Google`, `Bingbot`, `*`, and links `Sitemap: https://kurmovie.com/sitemap.xml`.
-- `sitemap.xml` -> lists ONLY canonical, high-value, indexable `200 OK` HTML URLs (exclude `404.html`, `noindex` stubs, and empty utility screens).
-- `ads.txt` -> keep AdSense publisher record valid if AdSense is enabled (`google.com, pub-6486100564395126, DIRECT, f08c47fec0942fa0`).
-- **Governance pages** (`about.html`, `contact.html`, `privacy.html`, `terms.html`, `disclaimer.html`, `404.html`) -> authentic publisher/editorial info with zero fabricated statistics or fake reviews.
-
-## 3. SEO, Accessibility & AdSense Quality Gate (Enforce Before Every `git push`)
-
-Before declaring any feature or page complete:
-
-1. Verify every HTML page has unique `<title>`, `<meta name="description">`, `<link rel="canonical">`, and **exactly one `<h1>`**.
-2. Verify zero horizontal overflow (`scrollWidth <= clientWidth`) at both desktop (`1366px`) and mobile (`<= 504px` / `390px`) widths in headless Chrome, and zero invisible text (never leave light `#fff` text over light backgrounds).
-3. Verify no blocking fullscreen page loaders (`#page-loader`) delay First Contentful Paint.
-4. Keep `adsbygoogle.js` off sparse interactive/redirect/utility/legal/404 pages; every ad-eligible page must contain substantial, original, authoritative content.
-5. Check `git diff --cached --name-only` before pushing so no `.env`, zips, videos, or scratch scripts ever get committed to public GitHub.
-
-## 4. UI & Domain Features Prompt
-
-Visual layout, theme, and movie-domain functionality remain completely open to the user's explicit UI/product prompt.
+- `npx tsc --noEmit` and `npm run lint` and `npm run build` pass with zero errors.
+- Mobile-first check (`360px`, `768px`, `1440px`): zero horizontal overflow, WCAG AA contrast in both Dark (default) and Light themes, proper alt text and labels.
+- Verify `git diff --cached --name-only` contains no `.env.local` or sensitive data.
