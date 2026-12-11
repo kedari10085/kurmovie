@@ -20,6 +20,7 @@ export default function CreditsPage() {
         <h2 className="text-lg font-bold text-[var(--km-text)]">Film Metadata, Streaming &amp; Trailers</h2>
         <ul className="list-disc space-y-2 pl-5 text-xs">
           <li><strong>TMDB:</strong> This product uses the TMDB API but is not endorsed or certified by TMDB. Posters are loaded unaltered via TMDB image CDN strictly for film identification alongside reviews.</li>
+          <li><strong>Apple iTunes Search API (Fallback):</strong> When TMDB artwork is temporarily unavailable, fallback promotional movie artwork is provided courtesy of iTunes alongside a direct link to the Apple TV / iTunes Store listing.</li>
           <li><strong>JustWatch:</strong> Streaming availability &ldquo;Where to Watch&rdquo; records are credited to JustWatch via TMDB watch/providers data.</li>
           <li><strong>YouTube:</strong> Official trailers are embedded exclusively through the official YouTube embedded player in accordance with YouTube API Services terms.</li>
           <li><strong>Fonts &amp; Icons:</strong> Display &amp; UI typography via Google Fonts (Cormorant Garamond, Plus Jakarta Sans); icons via Lucide Icons (ISC licence).</li>

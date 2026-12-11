@@ -2,7 +2,7 @@ export type AgeGroup = "1-3" | "4-6" | "7-12" | "13-17" | "18+" | "whole-family"
 
 export type UserRole = "visitor" | "member" | "writer" | "director" | "crew" | "admin";
 
-export type ImageSource = "tmdb" | "sponsor" | "owned";
+export type ImageSource = "tmdb" | "itunes" | "sponsor" | "owned";
 
 export type GuideSeverity = "None" | "Mild" | "Moderate" | "Strong";
 
@@ -18,6 +18,7 @@ export interface MovieImageRecord {
   licence_note: string;
   added_by: string;
   added_at: string;
+  source_link?: string | null;
   is_hidden: boolean;
   hidden_reason?: string | null;
 }

@@ -87,6 +87,17 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
           {reasonLine}
         </p>
       )}
+
+      {movie.poster_image?.image_source === "itunes" && movie.poster_image.source_link && (
+        <a
+          href={movie.poster_image.source_link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1.5 block truncate text-[10px] text-[var(--km-text-subtle)] underline hover:text-[var(--km-accent)]"
+        >
+          Courtesy of iTunes · View on Apple TV
+        </a>
+      )}
     </article>
   );
 }

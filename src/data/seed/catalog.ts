@@ -354,7 +354,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 6,
-    tmdb_id: 497698,
+    tmdb_id: 575351,
     slug: "kumbalangi-nights-2019",
     title: "Kumbalangi Nights",
     synopsis: "Four estranged brothers living in a dilapidated backwater home gradually rediscover empathy, love, and responsibility.",
@@ -395,7 +395,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 7,
-    tmdb_id: 571894,
+    tmdb_id: 587030,
     slug: "kaithi-2019",
     title: "Kaithi",
     synopsis: "A newly released prisoner drives poisoned police officers through a night-long siege in hopes of meeting his young daughter at dawn.",
@@ -436,7 +436,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 8,
-    tmdb_id: 893712,
+    tmdb_id: 858485,
     slug: "kantara-2022",
     title: "Kantara",
     synopsis: "A fiercely rooted conflict erupts between coastal villagers, ancestral folklore, and forest authorities in rural Karnataka.",
@@ -477,7 +477,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 9,
-    tmdb_id: 109445,
+    tmdb_id: 346648,
     slug: "paddington-2-2017",
     title: "Paddington 2",
     synopsis: "Framed for stealing a pop-up book meant for his aunt's birthday, a polite bear wins over an entire prison with kindness and marmalade.",
@@ -528,9 +528,9 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 10,
-    tmdb_id: 949423,
+    tmdb_id: 263109,
     slug: "wallace-gromit-short-collection-sample",
-    title: "Shaun the Sheep: Gentle Meadow Tales",
+    title: "Shaun the Sheep Movie",
     synopsis: "Playful visual comedy filled with gentle barnyard music, colourful clay animation, and wordless curiosity designed for toddlers.",
     release_date: "2015-02-06",
     release_year: 2015,
@@ -669,7 +669,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 13,
-    tmdb_id: 534072,
+    tmdb_id: 894803,
     slug: "sita-ramam-2022",
     title: "Sita Ramam",
     synopsis: "A young woman journeys decades later to deliver an orphaned soldier's final love letter across borders and memories.",
@@ -723,7 +723,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 14,
-    tmdb_id: 50014,
+    tmdb_id: 360814,
     slug: "dangal-2016",
     title: "Dangal",
     synopsis: "A former wrestler defies village scepticism to train his daughters into world-class champions.",
@@ -773,7 +773,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 15,
-    tmdb_id: 626332,
+    tmdb_id: 743563,
     slug: "vikram-2022",
     title: "Vikram",
     synopsis: "A special investigator uncovers a masked syndicate while tracking a web of cartel operatives across Chennai.",
@@ -814,7 +814,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 16,
-    tmdb_id: 904669,
+    tmdb_id: 244049,
     slug: "drishyam-2013",
     title: "Drishyam",
     synopsis: "A modest cable-TV operator uses his lifelong love of cinema to shield his family after an accidental tragedy.",
@@ -984,7 +984,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 20,
-    tmdb_id: 539681,
+    tmdb_id: 544795,
     slug: "c-o-kancharapalem-2018",
     title: "C/o Kancharapalem",
     synopsis: "Four interconnected love stories unfold across ages and walks of life in a warm coastal neighbourhood of Visakhapatnam.",
@@ -1024,7 +1024,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 21,
-    tmdb_id: 697799,
+    tmdb_id: 538858,
     slug: "tumbbad-2018",
     title: "Tumbbad",
     synopsis: "Over three generations in rain-drenched Maharashtra, greed draws a family toward a cursed subterranean shrine.",
@@ -1064,7 +1064,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 22,
-    tmdb_id: 823464,
+    tmdb_id: 940721,
     slug: "godzilla-minus-one-2023",
     title: "Godzilla Minus One",
     synopsis: "Post-war Japan faces overwhelming devastation when a colossal creature rises from the sea just as survivors begin rebuilding.",
@@ -1105,7 +1105,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 23,
-    tmdb_id: 290098,
+    tmdb_id: 678466,
     slug: "garuda-gamana-vrishabha-vahana-2021",
     title: "Garuda Gamana Vrishabha Vahana",
     synopsis: "Two orphaned friends become inseparable rulers of Mangaluru's underworld before power fractures their bond.",
@@ -1145,7 +1145,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 24,
-    tmdb_id: 575264,
+    tmdb_id: 432011,
     slug: "super-deluxe-2019",
     title: "Super Deluxe",
     synopsis: "Over one surreal day in Chennai, four unpredictable lives collide through dark comedy, irony, and tenderness.",
@@ -1225,7 +1225,7 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
   makeSeedMovie({
     id: 26,
-    tmdb_id: 29259,
+    tmdb_id: 21334,
     slug: "children-of-heaven-1997",
     title: "Children of Heaven",
     synopsis: "After losing his sister's only pair of shoes, a young boy devises a secret plan so they can share his sneakers for school.",

@@ -37,7 +37,7 @@ export const termsAcceptanceSchema = z.object({
 
 export const movieImageSchema = z.object({
   image_url: z.string().url(),
-  image_source: z.enum(["tmdb", "sponsor", "owned"]),
+  image_source: z.enum(["tmdb", "itunes", "sponsor", "owned"]),
   credit_text: z.string().min(2).max(240),
   licence_note: z.string().min(2).max(300),
   added_by: z.string().min(1).max(120),

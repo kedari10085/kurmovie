@@ -8,13 +8,14 @@ import {
   getMovieReviews,
   getPromotions,
   hideMovieImageByAdmin,
+  setMovieManualPosterByAdmin,
   updateMovieKurScore,
   updateParentalGuide,
   upsertEditorialListStatus,
 } from "@/lib/catalog-service";
 import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 import { fetchTmdbMovieFull, isTmdbConfigured, searchTmdbMovies } from "@/lib/tmdb";
-import { promotionCreateSchema } from "@/lib/validation";
+import { movieImageSchema, promotionCreateSchema } from "@/lib/validation";
 import type { MovieRecord } from "@/types/kurmovie";
 
 export async function GET() {
@@ -208,22 +209,42 @@ export async function POST(req: NextRequest) {
   }
 
   if (action === "tmdb_sync_all") {
-    if (!isTmdbConfigured()) {
-      return NextResponse.json(
-        { error: "TMDB_API_KEY / TMDB_API_READ_TOKEN is not set yet. Connect TMDB first." },
-        { status: 400 }
-      );
-    }
-    const hydrated = await getHydratedMovies(true);
-    const postersReady = hydrated.filter(
+    const force = body.force !== false;
+    const hydrated = await getHydratedMovies(true, force);
+    const activeImages = hydrated.filter(
       (m) => m.poster_image && !m.poster_image.is_hidden && m.poster_image.image_url
-    ).length;
+    );
+    const tmdbCount = activeImages.filter((m) => m.poster_image?.image_source === "tmdb").length;
+    const itunesCount = activeImages.filter((m) => m.poster_image?.image_source === "itunes").length;
     return NextResponse.json({
       ok: true,
       total: hydrated.length,
-      posters_ready: postersReady,
+      posters_ready: activeImages.length,
+      tmdb_count: tmdbCount,
+      itunes_count: itunesCount,
       movies: hydrated,
     });
+  }
+
+  if (action === "set_manual_poster") {
+    const parsed = movieImageSchema.safeParse({
+      image_url: body.image_url,
+      image_source: body.image_source === "sponsor" ? "sponsor" : "owned",
+      credit_text: body.credit_text,
+      licence_note: body.licence_note,
+      added_by: body.added_by || "admin",
+    });
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "All poster URL, credit_text, and licence_note provenance fields are required." },
+        { status: 400 }
+      );
+    }
+    const updated = setMovieManualPosterByAdmin(Number(body.movie_id), parsed.data);
+    if (!updated) {
+      return NextResponse.json({ error: "Movie not found" }, { status: 404 });
+    }
+    return NextResponse.json({ ok: true, movie: updated });
   }
 
   return NextResponse.json({ error: "Unsupported admin action" }, { status: 400 });

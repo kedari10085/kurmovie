@@ -100,6 +100,19 @@ export default async function MovieDetailPage({
           <MoviePoster movie={movie} priority />
           <p className="mt-2 text-center text-[11px] text-[var(--km-text-subtle)]">
             {movie.poster_image ? movie.poster_image.credit_text : "Title card · TMDB data"}
+            {movie.poster_image?.image_source === "itunes" && movie.poster_image.source_link && (
+              <>
+                {" · "}
+                <a
+                  href={movie.poster_image.source_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-[var(--km-accent)]"
+                >
+                  View on Apple TV
+                </a>
+              </>
+            )}
           </p>
         </div>
 

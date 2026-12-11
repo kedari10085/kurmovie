@@ -33,6 +33,9 @@ export function MoviePoster({ movie, priority = false, className = "" }: MoviePo
           fill
           sizes="(max-width: 640px) 46vw, (max-width: 1024px) 25vw, 210px"
           priority={priority}
+          unoptimized={
+            !image.image_url.includes("image.tmdb.org") && !image.image_url.includes("mzstatic.com")
+          }
           onError={() => setImgFailed(true)}
           draggable={false}
           className="object-cover pointer-events-none"

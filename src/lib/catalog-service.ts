@@ -164,12 +164,41 @@ function enrichMovie(movie: MovieRecord, state: RuntimeCatalogState): MovieRecor
   };
 }
 
-export function applyHydratedPosters(updates: Map<number, MovieImageRecord>): void {
+export function setMovieManualPosterByAdmin(
+  movieId: number,
+  input: Pick<MovieImageRecord, "image_url" | "image_source" | "credit_text" | "licence_note" | "added_by">
+): MovieRecord | null {
+  const state = readState();
+  const movie = state.movies.find((m) => m.id === movieId);
+  if (!movie) return null;
+  movie.poster_image = {
+    id: Date.now(),
+    movie_id: movieId,
+    role: "poster",
+    image_url: input.image_url,
+    image_source: input.image_source,
+    credit_text: input.credit_text,
+    licence_note: input.licence_note,
+    added_by: input.added_by,
+    added_at: new Date().toISOString(),
+    is_hidden: false,
+  };
+  saveState(state);
+  return enrichMovie(movie, state);
+}
+
+export function applyHydratedPosters(
+  updates: Map<number, MovieImageRecord>,
+  forceRefreshAutoSources = false
+): void {
   const state = readState();
   let changed = false;
   for (const movie of state.movies) {
     if (movie.poster_image?.is_hidden) continue;
-    if (movie.poster_image) continue;
+    const isAutoSource =
+      movie.poster_image?.image_source === "tmdb" ||
+      movie.poster_image?.image_source === "itunes";
+    if (movie.poster_image && !(forceRefreshAutoSources && isAutoSource)) continue;
     const img = updates.get(movie.id);
     if (img) {
       movie.poster_image = img;

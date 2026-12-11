@@ -77,9 +77,13 @@ export function AdminDashboardClient({ initial }: { initial: AdminInitialData })
   const [warrantyChecked, setWarrantyChecked] = useState(false);
   const [isAffiliate, setIsAffiliate] = useState(false);
 
-  // TMDB Search state
+  // TMDB Search & Manual Poster Fallback state
   const [tmdbQuery, setTmdbQuery] = useState("");
   const [tmdbResults, setTmdbResults] = useState<Array<{ id: number; title: string; release_date: string; vote_average: number }>>([]);
+  const [manualPosterUrl, setManualPosterUrl] = useState("");
+  const [manualPosterCredit, setManualPosterCredit] = useState("Supplied licensed artwork");
+  const [manualPosterLicence, setManualPosterLicence] = useState("Admin owned / written studio licence");
+  const [manualPosterSource, setManualPosterSource] = useState<"owned" | "sponsor">("owned");
 
   function selectMovie(id: number) {
     setSelectedMovieId(id);
@@ -252,20 +256,44 @@ export function AdminDashboardClient({ initial }: { initial: AdminInitialData })
   }
 
   async function handleTmdbSyncAll() {
-    setStatusMsg("Syncing catalog posters & metadata from TMDB...");
+    setStatusMsg("Syncing catalog posters (TMDB primary + Apple iTunes legal fallback)...");
     const res = await fetch("/api/admin", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "tmdb_sync_all" }),
+      body: JSON.stringify({ action: "tmdb_sync_all", force: true }),
     });
     const data = await res.json();
     if (res.ok && Array.isArray(data.movies)) {
       setMovies(data.movies);
       setStatusMsg(
-        `Synced TMDB posters: ${data.posters_ready}/${data.total} catalog movies have verified TMDB w500 posters.`
+        `Synced posters: ${data.posters_ready}/${data.total} catalog movies ready (${data.tmdb_count ?? 0} TMDB · ${data.itunes_count ?? 0} iTunes fallback).`
       );
     } else {
-      setStatusMsg(data.error || "TMDB catalog sync failed");
+      setStatusMsg(data.error || "Catalog poster sync failed");
+    }
+  }
+
+  async function handleManualPosterSave(e: React.FormEvent) {
+    e.preventDefault();
+    const res = await fetch("/api/admin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "set_manual_poster",
+        movie_id: selectedMovieId,
+        image_url: manualPosterUrl,
+        image_source: manualPosterSource,
+        credit_text: manualPosterCredit,
+        licence_note: manualPosterLicence,
+      }),
+    });
+    const data = await res.json();
+    if (res.ok && data.movie) {
+      setMovies((prev) => prev.map((m) => (m.id === data.movie.id ? data.movie : m)));
+      setManualPosterUrl("");
+      setStatusMsg(`Saved verified ${manualPosterSource} poster fallback for "${data.movie.title}".`);
+    } else {
+      setStatusMsg(data.error || "Could not save manual poster fallback");
     }
   }
 
@@ -627,11 +655,13 @@ export function AdminDashboardClient({ initial }: { initial: AdminInitialData })
             <div>
               TMDB API Status:{" "}
               <Badge tone={initial.tmdb_configured ? "emerald" : "gold"}>
-                {initial.tmdb_configured ? "Connected" : "Add TMDB_API_READ_TOKEN / TMDB_API_KEY in Vercel or .env.local"}
+                {initial.tmdb_configured
+                  ? "Connected (Apple iTunes fallback armed)"
+                  : "Using Apple iTunes fallback (add TMDB keys for full sync)"}
               </Badge>
             </div>
             <Button size="sm" variant="secondary" onClick={handleTmdbSyncAll}>
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Sync All Seed Posters from TMDB
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Sync All Posters (TMDB + Fallback)
             </Button>
           </div>
           <form onSubmit={handleTmdbSearch} className="flex gap-2">
@@ -656,6 +686,59 @@ export function AdminDashboardClient({ initial }: { initial: AdminInitialData })
               </div>
             ))}
           </div>
+
+          <form onSubmit={handleManualPosterSave} className="space-y-3 border-t border-[var(--km-border)] pt-4">
+            <h3 className="text-sm font-bold text-[var(--km-text)]">
+              Verified Manual Poster Fallback (Owned / Sponsor Artwork)
+            </h3>
+            <p className="text-xs text-[var(--km-text-muted)]">
+              Attach an owned or sponsor-licensed poster URL for the selected film if TMDB/iTunes lacks artwork (auto-sync never overwrites owned or sponsor artwork).
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <select
+                value={selectedMovieId}
+                onChange={(e) => selectMovie(Number(e.target.value))}
+                className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
+              >
+                {movies.map((m) => (
+                  <option key={m.id} value={m.id}>{m.title} ({m.release_year})</option>
+                ))}
+              </select>
+              <select
+                value={manualPosterSource}
+                onChange={(e) => setManualPosterSource(e.target.value as "owned" | "sponsor")}
+                className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
+              >
+                <option value="owned">owned (Licensed / Admin Owned)</option>
+                <option value="sponsor">sponsor (Supplied by Rights Holder)</option>
+              </select>
+            </div>
+            <input
+              type="url"
+              required
+              value={manualPosterUrl}
+              onChange={(e) => setManualPosterUrl(e.target.value)}
+              placeholder="https://... verified poster URL"
+              className="w-full rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
+            />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <input
+                required
+                value={manualPosterCredit}
+                onChange={(e) => setManualPosterCredit(e.target.value)}
+                placeholder="Credit text"
+                className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
+              />
+              <input
+                required
+                value={manualPosterLicence}
+                onChange={(e) => setManualPosterLicence(e.target.value)}
+                placeholder="Written licence / warranty note"
+                className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
+              />
+            </div>
+            <Button type="submit" size="sm" variant="secondary">Save Verified Poster Fallback</Button>
+          </form>
         </div>
       )}
 

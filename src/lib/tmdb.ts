@@ -24,7 +24,12 @@ export function buildTmdbBackdropUrl(backdropPath: string | null | undefined): s
   return `${TMDB_IMAGE_BACKDROP}${cleanPath}`;
 }
 
-async function tmdbFetch<T>(path: string, params: Record<string, string> = {}): Promise<T> {
+async function tmdbFetch<T>(
+  path: string,
+  params: Record<string, string> = {},
+  revalidateSeconds = 3600,
+  timeoutMs = 4500
+): Promise<T> {
   const token = process.env.TMDB_API_READ_TOKEN;
   const apiKey = process.env.TMDB_API_KEY;
 
@@ -32,25 +37,55 @@ async function tmdbFetch<T>(path: string, params: Record<string, string> = {}): 
     throw new Error("TMDB credentials missing (TMDB_API_READ_TOKEN or TMDB_API_KEY).");
   }
 
-  const url = new URL(`${TMDB_BASE_URL}${path}`);
-  for (const [k, v] of Object.entries(params)) {
-    url.searchParams.set(k, v);
-  }
-  if (!token && apiKey) {
-    url.searchParams.set("api_key", apiKey);
-  }
+  const buildUrl = (useApiKey: boolean) => {
+    const url = new URL(`${TMDB_BASE_URL}${path}`);
+    for (const [k, v] of Object.entries(params)) {
+      url.searchParams.set(k, v);
+    }
+    if (useApiKey && apiKey) {
+      url.searchParams.set("api_key", apiKey);
+    }
+    return url.toString();
+  };
 
-  const res = await fetch(url.toString(), {
+  let res = await fetch(buildUrl(!token), {
     headers: token
       ? { Authorization: `Bearer ${token}`, Accept: "application/json" }
       : { Accept: "application/json" },
-    next: { revalidate: 3600 },
+    signal: AbortSignal.timeout(timeoutMs),
+    next: { revalidate: revalidateSeconds },
   });
+
+  // Fallback to v3 api_key if v4 Bearer token failed auth (401/403)
+  if (!res.ok && token && apiKey && (res.status === 401 || res.status === 403)) {
+    res = await fetch(buildUrl(true), {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(timeoutMs),
+      next: { revalidate: revalidateSeconds },
+    });
+  }
 
   if (!res.ok) {
     throw new Error(`TMDB request failed (${res.status}) for ${path}`);
   }
   return (await res.json()) as T;
+}
+
+export interface TmdbBasicPosterInfo {
+  adult?: boolean;
+  title?: string;
+  original_title?: string;
+  release_date?: string;
+  poster_path?: string | null;
+}
+
+export async function fetchTmdbMovieSummary(tmdbId: number): Promise<TmdbBasicPosterInfo> {
+  return tmdbFetch<TmdbBasicPosterInfo>(
+    `/movie/${tmdbId}`,
+    { language: "en-US" },
+    86400,
+    2500
+  );
 }
 
 export interface TmdbSearchResultItem {
