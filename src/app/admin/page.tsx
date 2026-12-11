@@ -4,6 +4,7 @@ import {
   getAggregatedAdminStats,
   getCopyrightReports,
   getEditorialLists,
+  getMcpAuditLogs,
   getMovieReviews,
   getMovies,
   getPromotions,
@@ -25,6 +26,7 @@ export default function AdminPage() {
     reviews: getMovieReviews(undefined, true),
     promotions: getPromotions(true),
     copyright_reports: getCopyrightReports(),
+    mcp_audit_logs: getMcpAuditLogs(25),
     tmdb_configured: isTmdbConfigured(),
   };
 

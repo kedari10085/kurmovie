@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import type {
   CopyrightReportRecord,
   EditorialListRecord,
+  McpAuditLogEntry,
   MemberReviewRecord,
   MovieRecord,
   SponsoredPromotion,
@@ -30,11 +31,12 @@ interface AdminInitialData {
   reviews: MemberReviewRecord[];
   promotions: SponsoredPromotion[];
   copyright_reports: CopyrightReportRecord[];
+  mcp_audit_logs?: McpAuditLogEntry[];
   tmdb_configured: boolean;
 }
 
 export function AdminDashboardClient({ initial }: { initial: AdminInitialData }) {
-  const [tab, setTab] = useState<"movies" | "guides" | "lists" | "reviews" | "promos" | "copyright" | "tmdb">("movies");
+  const [tab, setTab] = useState<"movies" | "guides" | "lists" | "reviews" | "promos" | "copyright" | "tmdb" | "mcp">("movies");
   const [movies, setMovies] = useState(initial.movies);
   const [lists, setLists] = useState(initial.lists);
   const [reviews, setReviews] = useState(initial.reviews);
@@ -293,6 +295,7 @@ export function AdminDashboardClient({ initial }: { initial: AdminInitialData })
           { id: "promos", label: "Sponsored Promos" },
           { id: "copyright", label: "Copyright Queue" },
           { id: "tmdb", label: "TMDB Import" },
+          { id: "mcp", label: "MCP Audit Log" },
         ].map((item) => (
           <button
             key={item.id}
@@ -630,6 +633,32 @@ export function AdminDashboardClient({ initial }: { initial: AdminInitialData })
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {tab === "mcp" && (
+        <div className="space-y-3 rounded-2xl border border-[var(--km-border)] bg-[var(--km-bg-card)] p-5 text-xs">
+          <div className="text-[var(--km-text-muted)]">
+            Endpoint: <code>/mcp</code> (Streamable HTTP · Bearer token via <code>KURMOVIE_MCP_TOKEN</code> · Writes default to DRAFT)
+          </div>
+          {(initial.mcp_audit_logs || []).length === 0 ? (
+            <p className="text-[var(--km-text-subtle)]">No MCP tool calls logged yet.</p>
+          ) : (
+            <div className="space-y-2">
+              {(initial.mcp_audit_logs || []).map((log) => (
+                <div key={log.id} className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg-elevated)] p-3">
+                  <div className="flex items-center justify-between">
+                    <strong>{log.tool_name}</strong>
+                    <Badge tone={log.result_status === "ok" ? "emerald" : "crimson"}>{log.result_status}</Badge>
+                  </div>
+                  <div className="mt-1 text-[var(--km-text-subtle)]">
+                    {log.created_at} · Client: {log.client_label} · {log.result_note}
+                  </div>
+                  <div className="mt-1 truncate text-[var(--km-text-muted)]">{log.args_summary}</div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

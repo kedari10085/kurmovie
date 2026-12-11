@@ -5,6 +5,7 @@ import type {
   CopyrightReportRecord,
   EditorialListRecord,
   LanguageTabConfig,
+  McpAuditLogEntry,
   MemberListType,
   MemberReviewRecord,
   MovieRecord,
@@ -45,6 +46,7 @@ interface RuntimeCatalogState {
     ip_hash: string;
     accepted_at: string;
   }>;
+  mcp_audit_logs: McpAuditLogEntry[];
   licensed_ratings: boolean;
 }
 
@@ -87,6 +89,7 @@ function createInitialState(): RuntimeCatalogState {
     member_lists: {},
     taste_profiles: {},
     terms_acceptances: [],
+    mcp_audit_logs: [],
     licensed_ratings: false,
   };
 }
@@ -503,6 +506,176 @@ export function getAggregatedAdminStats() {
     open_copyright_reports: state.copyright_reports.filter((r) => r.status === "open" || r.status === "auto_hidden").length,
     taste_profiles_count: Object.keys(state.taste_profiles).length,
     terms_acceptances_count: state.terms_acceptances.length,
+    scripts_metadata_count: 0,
+    mcp_audit_calls_count: (state.mcp_audit_logs || []).length,
     licensed_ratings: state.licensed_ratings,
   };
+}
+
+export function updateMovieTagsByAdmin(input: {
+  movie_id: number;
+  age_group?: MovieRecord["age_group"];
+  genres?: string[];
+  original_language?: string;
+  region?: string;
+  is_rajas_pick?: boolean;
+  is_classic?: boolean;
+  is_hidden_gem?: boolean;
+  is_oscar_winner?: boolean;
+}): MovieRecord | null {
+  const state = readState();
+  const movie = state.movies.find((m) => m.id === input.movie_id);
+  if (!movie) return null;
+  if (input.age_group) movie.age_group = input.age_group;
+  if (input.genres) movie.genres = input.genres;
+  if (input.original_language) movie.original_language = input.original_language;
+  if (input.region) movie.region = input.region;
+  if (typeof input.is_rajas_pick === "boolean") movie.is_rajas_pick = input.is_rajas_pick;
+  if (typeof input.is_classic === "boolean") movie.is_classic = input.is_classic;
+  if (typeof input.is_hidden_gem === "boolean") movie.is_hidden_gem = input.is_hidden_gem;
+  if (typeof input.is_oscar_winner === "boolean") movie.is_oscar_winner = input.is_oscar_winner;
+  saveState(state);
+  return enrichMovie(movie, state);
+}
+
+export function listPendingCommentsForAdmin() {
+  const state = readState();
+  const pendingReviews = state.member_reviews.filter(
+    (r) => r.moderation_status === "pending" || r.report_count > 0
+  );
+  const pendingPulses = state.pulses.filter(
+    (p) => p.moderation_status === "pending" && p.comment.trim().length > 0
+  );
+  return { pendingReviews, pendingPulses };
+}
+
+export function replyToMemberReview(input: {
+  review_id: number;
+  reply_text: string;
+  publish: boolean;
+}): MemberReviewRecord | null {
+  const state = readState();
+  const rev = state.member_reviews.find((r) => r.id === input.review_id);
+  if (!rev) return null;
+  rev.admin_reply = input.reply_text;
+  rev.admin_reply_status = input.publish ? "published" : "draft";
+  saveState(state);
+  return rev;
+}
+
+export function createEditorialListDraft(input: {
+  slug: string;
+  title: string;
+  description?: string;
+  category?: string;
+  language_code?: string;
+  age_group?: MovieRecord["age_group"];
+  list_year?: number;
+}): EditorialListRecord {
+  const state = readState();
+  const existing = state.lists.find((l) => l.slug === input.slug);
+  if (existing) return existing;
+  const nextId = (state.lists.reduce((max, l) => Math.max(max, l.id), 0) || 0) + 1;
+  const created: EditorialListRecord = {
+    id: nextId,
+    slug: input.slug,
+    title: input.title,
+    description: input.description || "",
+    category: input.category || "collection",
+    language_code: input.language_code ?? null,
+    age_group: input.age_group ?? null,
+    list_year: input.list_year ?? null,
+    status: "draft",
+    version: 1,
+    updated_at: new Date().toISOString().slice(0, 10),
+    items: [],
+  };
+  state.lists.unshift(created);
+  saveState(state);
+  return created;
+}
+
+export function addMovieToEditorialList(input: {
+  list_slug: string;
+  movie_id: number;
+  rank?: number;
+  reason?: string;
+}): EditorialListRecord | null {
+  const state = readState();
+  const list = state.lists.find((l) => l.slug === input.list_slug);
+  if (!list) return null;
+  const existingIdx = list.items.findIndex((it) => it.movie_id === input.movie_id);
+  if (existingIdx >= 0) {
+    if (typeof input.reason === "string") list.items[existingIdx].reason = input.reason;
+  } else {
+    const rank = input.rank ?? list.items.length + 1;
+    list.items.push({ rank, movie_id: input.movie_id, reason: input.reason || "" });
+    list.items.sort((a, b) => a.rank - b.rank).forEach((item, idx) => {
+      item.rank = idx + 1;
+    });
+  }
+  list.updated_at = new Date().toISOString().slice(0, 10);
+  saveState(state);
+  return list;
+}
+
+export function reorderEditorialListItems(
+  listSlug: string,
+  orderedMovieIds: number[]
+): EditorialListRecord | null {
+  const state = readState();
+  const list = state.lists.find((l) => l.slug === listSlug);
+  if (!list) return null;
+  const byMovie = new Map(list.items.map((it) => [it.movie_id, it]));
+  const reordered: EditorialListRecord["items"] = [];
+  for (const movieId of orderedMovieIds) {
+    const found = byMovie.get(movieId);
+    if (found) {
+      reordered.push({ ...found, rank: reordered.length + 1 });
+      byMovie.delete(movieId);
+    }
+  }
+  for (const remaining of byMovie.values()) {
+    reordered.push({ ...remaining, rank: reordered.length + 1 });
+  }
+  list.items = reordered;
+  list.updated_at = new Date().toISOString().slice(0, 10);
+  saveState(state);
+  return list;
+}
+
+export function setEditorialListItemReason(
+  listSlug: string,
+  movieId: number,
+  reason: string
+): EditorialListRecord | null {
+  const state = readState();
+  const list = state.lists.find((l) => l.slug === listSlug);
+  if (!list) return null;
+  const item = list.items.find((it) => it.movie_id === movieId);
+  if (!item) return null;
+  item.reason = reason;
+  list.updated_at = new Date().toISOString().slice(0, 10);
+  saveState(state);
+  return list;
+}
+
+export function recordMcpAuditLog(entry: Omit<McpAuditLogEntry, "id" | "created_at">): McpAuditLogEntry {
+  const state = readState();
+  if (!state.mcp_audit_logs) state.mcp_audit_logs = [];
+  const logEntry: McpAuditLogEntry = {
+    id: (state.mcp_audit_logs.at(-1)?.id || 0) + 1,
+    ...entry,
+    created_at: new Date().toISOString(),
+  };
+  state.mcp_audit_logs.unshift(logEntry);
+  if (state.mcp_audit_logs.length > 500) {
+    state.mcp_audit_logs = state.mcp_audit_logs.slice(0, 500);
+  }
+  saveState(state);
+  return logEntry;
+}
+
+export function getMcpAuditLogs(limit = 30): McpAuditLogEntry[] {
+  return (readState().mcp_audit_logs || []).slice(0, limit);
 }

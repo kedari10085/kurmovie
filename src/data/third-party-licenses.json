@@ -1,6 +1,12 @@
 {
-  "generated_at": "2026-12-11T09:38:44.630Z",
+  "generated_at": "2026-12-11T19:03:33.843Z",
   "packages": [
+    {
+      "name": "@modelcontextprotocol/sdk",
+      "version": "1.32.2",
+      "license": "MIT",
+      "homepage": "https://modelcontextprotocol.io"
+    },
     {
       "name": "@supabase/ssr",
       "version": "0.12.7",

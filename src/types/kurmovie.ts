@@ -76,6 +76,18 @@ export interface MemberReviewRecord {
   contains_spoilers: boolean;
   moderation_status: "pending" | "approved" | "hidden";
   report_count: number;
+  admin_reply?: string | null;
+  admin_reply_status?: "draft" | "published";
+  created_at: string;
+}
+
+export interface McpAuditLogEntry {
+  id: number;
+  tool_name: string;
+  client_label: string;
+  args_summary: string;
+  result_status: "ok" | "blocked" | "error";
+  result_note: string;
   created_at: string;
 }
 

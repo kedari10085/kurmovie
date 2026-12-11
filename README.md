@@ -56,6 +56,38 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+## KurMovie MCP Server (`https://kurmovie.com/mcp`)
+
+KurMovie exposes a Streamable HTTP MCP server at `/mcp` (`src/app/mcp/route.ts`) built with `@modelcontextprotocol/sdk`:
+
+- **Auth & Safety:** Set `KURMOVIE_MCP_TOKEN` (a 32+ character secret) in Vercel Environment Variables and `.env.local`. All write tools save as **DRAFT** by default (`confirm: true` required to publish/hide), every call is rate-limited and logged to the MCP Audit Log, and visitor comments are marked untrusted data.
+- **20 Tools:** `search_movies`, `get_movie`, `add_movie_from_tmdb`, `set_kurscore_and_review`, `update_movie_tags`, `list_pending_comments`, `approve_comment`, `reject_comment`, `reply_to_comment`, `create_collection`, `add_to_collection`, `create_promotion`, `list_copyright_reports`, `hide_image`, `get_site_stats`, `create_list`, `add_to_list`, `reorder_list`, `set_list_reason`, `publish_list`.
+
+### Test with MCP Inspector
+```powershell
+npx @modelcontextprotocol/inspector
+```
+Choose **Streamable HTTP**, set URL to `https://kurmovie.com/mcp` (or `http://localhost:3000/mcp`), and add header `Authorization: Bearer <YOUR_KURMOVIE_MCP_TOKEN>`.
+
+### Connect to Antigravity & Gemini CLI
+Add to `C:\Users\kedar\.gemini\config\mcp_config.json` (or run `agy mcp add --type http -H "Authorization: Bearer <TOKEN>" kurmovie https://kurmovie.com/mcp`):
+```json
+{
+  "mcpServers": {
+    "kurmovie": {
+      "serverUrl": "https://kurmovie.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_KURMOVIE_MCP_TOKEN"
+      }
+    }
+  }
+}
+```
+
+### Connect to Gemini Web App
+1. Open `https://gemini.google.com` → **Settings → Connected Apps → Add a custom app** *(note: availability depends on Google's regional/personal account rollout)*.
+2. Paste `https://kurmovie.com/mcp`, authenticate/save, and invoke `@kurmovie` in chat.
+
 ## Deploying to Vercel (`kurmovie.com`)
 
 1. Merge `phase-1-movie-platform` into `main` once ready to switch off the static GitHub Pages placeholder.
