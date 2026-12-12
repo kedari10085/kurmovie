@@ -22,7 +22,7 @@ const sansFont = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://kurmovie.com"),
   title: {
-    default: "KurMovie — Cinema Reviews, KurScore, Age Guides & Regional Discovery",
+    default: "KurMovie — Know Your Movies | Cinema Reviews, KurScore & Discovery",
     template: "%s | KurMovie",
   },
   description:

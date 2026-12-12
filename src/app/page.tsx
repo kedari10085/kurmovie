@@ -7,7 +7,7 @@ import { MoviePoster } from "@/components/movies/MoviePoster";
 import { MovieRow } from "@/components/movies/MovieRow";
 import { SponsoredSpotlight } from "@/components/movies/SponsoredSpotlight";
 import { TasteOnboardingCard } from "@/components/movies/TasteOnboardingCard";
-import { getLanguageTabs, getMemberLists, getPromotions, getTasteProfile } from "@/lib/catalog-service";
+import { getEditorialListBySlug, getLanguageTabs, getMemberLists, getPromotions, getTasteProfile } from "@/lib/catalog-service";
 import { getHydratedMovies } from "@/lib/tmdb-hydrate";
 import { DEVICE_COOKIE_NAME, TASTE_COOKIE_NAME } from "@/lib/constants";
 import { buildForYouFeed, buildLanguageSlates } from "@/lib/movie-queries";
@@ -53,6 +53,18 @@ export default async function HomePage({
   const slates = buildLanguageSlates(movies, activeTab, worldSub);
   const activeTabMeta = tabs.find((t) => t.code === activeTab) || tabs[0];
 
+  const moviesById = new Map(movies.map((m) => [m.id, m]));
+  const chinese100List = getEditorialListBySlug("best-100-chinese-movies");
+  const martial100List = getEditorialListBySlug("best-100-martial-arts-movies");
+  const chineseShowcase = (chinese100List?.items || [])
+    .slice(0, 12)
+    .map((it) => moviesById.get(it.movie_id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const martialShowcase = (martial100List?.items || [])
+    .slice(0, 12)
+    .map((it) => moviesById.get(it.movie_id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+
   const kidsAndFamily = movies
     .filter((m) => ["1-3", "4-6", "7-12", "whole-family"].includes(m.age_group) && m.parental_guide.status === "approved")
     .slice(0, 12);
@@ -70,7 +82,40 @@ export default async function HomePage({
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:px-6 sm:py-8">
-      {/* Hero Banner */}
+      {/* Main Hero Masthead */}
+      <section className="rounded-3xl border border-[var(--km-border)] bg-gradient-to-r from-[var(--km-bg-elevated)] via-[var(--km-bg-card)] to-[var(--km-bg)] px-6 py-7 sm:px-10 sm:py-8">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-2">
+            <Badge tone="gold">
+              <Award className="h-3 w-3" aria-hidden="true" />
+              Original Cinema Guide &amp; Discovery
+            </Badge>
+            <h1 className="text-4xl font-bold tracking-tight text-[var(--km-text)] sm:text-5xl">
+              Know Your Movies
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-[var(--km-text-muted)]">
+              Curated film discovery across world and Indian cinema with KurScore ratings, international festival &amp; Oscar honors, franchise links, and clear 18+, gore, horror, and romance content advisories.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/lists/best-100-chinese-movies"
+              className="rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--km-accent)] hover:bg-[var(--km-bg-muted)]"
+            >
+              Best 100 Chinese Movies →
+            </Link>
+            <Link
+              href="/lists/best-100-martial-arts-movies"
+              className="rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--km-accent)] hover:bg-[var(--km-bg-muted)]"
+            >
+              Best 100 Martial Arts Movies →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Spotlight */}
       {heroMovie && (
         <section className="relative overflow-hidden rounded-3xl border border-[var(--km-border)] bg-gradient-to-br from-[var(--km-bg-elevated)] via-[var(--km-bg-card)] to-[var(--km-bg)] p-6 sm:p-10">
           <div className="grid items-center gap-8 md:grid-cols-[1fr_220px]">
@@ -82,14 +127,15 @@ export default async function HomePage({
                 </Badge>
                 <Badge tone="neutral">{heroMovie.region}</Badge>
                 <Badge tone="info">{heroMovie.age_group === "whole-family" ? "Whole Family" : `Age ${heroMovie.age_group}`}</Badge>
+                {heroMovie.is_oscar_winner && <Badge tone="gold">Oscar Winner</Badge>}
               </div>
 
-              <h1 className="text-3xl font-bold leading-tight text-[var(--km-text)] sm:text-5xl">
+              <h2 className="text-3xl font-bold leading-tight text-[var(--km-text)] sm:text-4xl">
                 {heroMovie.title}{" "}
                 <span className="text-xl font-normal text-[var(--km-text-subtle)] sm:text-2xl">
                   ({heroMovie.release_year})
                 </span>
-              </h1>
+              </h2>
 
               <p className="max-w-2xl text-sm leading-relaxed text-[var(--km-text-muted)] sm:text-base">
                 {heroMovie.synopsis}
@@ -220,6 +266,25 @@ export default async function HomePage({
         </div>
       </section>
 
+      {/* Curated 100 Showcases (Best 100 Chinese + Best 100 Martial Arts) */}
+      {chineseShowcase.length > 0 && (
+        <MovieRow
+          title="Best 100 Chinese Movies — Starter Draft Highlights"
+          seeAllHref="/lists/best-100-chinese-movies"
+          items={chineseShowcase.map((movie) => ({ movie }))}
+          watchlistIds={watchlistIds}
+        />
+      )}
+
+      {martialShowcase.length > 0 && (
+        <MovieRow
+          title="Best 100 Martial Arts Movies — Starter Draft Highlights"
+          seeAllHref="/lists/best-100-martial-arts-movies"
+          items={martialShowcase.map((movie) => ({ movie }))}
+          watchlistIds={watchlistIds}
+        />
+      )}
+
       {/* Best Of Strip (Section 14) */}
       <section className="rounded-3xl border border-[var(--km-border)] bg-[var(--km-bg-elevated)] p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -234,10 +299,12 @@ export default async function HomePage({
           </Link>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { href: "/lists/kurmovie-100", title: "KurMovie 100", sub: "All-time draft across languages", Icon: Award },
-            { href: "/lists/best-oscar-winners", title: "Best Oscar Winners", sub: "Academy Award picks", Icon: Film },
+            { href: "/lists/best-100-chinese-movies", title: "Best 100 Chinese Movies", sub: "Mainland, Hong Kong & Taiwan classics", Icon: Award },
+            { href: "/lists/best-100-martial-arts-movies", title: "Best 100 Martial Arts Movies", sub: "Wuxia, Kung Fu, Samurai & action canons", Icon: Flame },
+            { href: "/lists/kurmovie-100", title: "KurMovie 100", sub: "All-time draft across languages", Icon: Film },
+            { href: "/lists/best-oscar-winners", title: "Best Oscar Winners", sub: "Academy Award picks", Icon: Award },
             { href: "/lists/best-for-kids-and-families", title: "Kids & Families", sub: "Verified safe watches", Icon: Users },
             { href: "/lists/hidden-gems", title: "Hidden Gems", sub: "High craft, underseen", Icon: Flame },
           ].map(({ href, title, sub: subtitle, Icon }) => (

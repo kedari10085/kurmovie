@@ -11,6 +11,8 @@ export interface MovieFilterParams {
   sort?: string;
   q?: string;
   list?: string;
+  award?: string;
+  tag?: string;
   kidsSafe?: boolean;
 }
 
@@ -47,7 +49,9 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
 
     if (params.lang && params.lang !== "all") {
       if (params.lang === "world") {
-        if (["en", "hi", "te", "ta", "ml", "kn"].includes(m.original_language)) return false;
+        if (["en", "hi", "te", "ta", "ml", "kn", "zh", "cn", "yue"].includes(m.original_language)) return false;
+      } else if (params.lang === "zh") {
+        if (!["zh", "cn", "yue"].includes(m.original_language)) return false;
       } else if (m.original_language !== params.lang) {
         return false;
       }
@@ -84,13 +88,44 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
       if (params.list === "new-releases" && m.release_year < 2022) return false;
     }
 
+    if (params.award && params.award !== "all") {
+      if (params.award === "oscar") {
+        const hasOscar =
+          m.is_oscar_winner ||
+          (m.awards || []).some((a) => /oscar|academy award/i.test(a));
+        if (!hasOscar) return false;
+      } else if (params.award === "any") {
+        if (!m.is_oscar_winner && (!m.awards || m.awards.length === 0)) return false;
+      }
+    }
+
+    if (params.tag && params.tag !== "all") {
+      const targetTag = params.tag.toLowerCase();
+      const tagPool = [
+        m.title_type || "",
+        m.franchise || "",
+        ...m.genres,
+        ...(m.tags || []),
+        ...(m.content_flags || []),
+      ]
+        .join(" ")
+        .toLowerCase();
+      if (!tagPool.includes(targetTag)) return false;
+    }
+
     if (query) {
       const haystack = [
         m.title,
         m.original_title || "",
         m.region,
         m.original_language,
+        m.title_type || "",
+        m.franchise || "",
+        m.synopsis,
         ...m.genres,
+        ...(m.tags || []),
+        ...(m.awards || []),
+        ...(m.content_flags || []),
         ...m.cast_members.map((c) => c.name),
         ...m.crew_members.map((c) => c.name),
       ]
@@ -136,12 +171,14 @@ export function buildLanguageSlates(
     } else if (worldSubTab === "ja") {
       pool = pool.filter((m) => m.original_language === "ja");
     } else if (worldSubTab === "oscar") {
-      pool = pool.filter((m) => m.is_oscar_winner);
+      pool = pool.filter((m) => m.is_oscar_winner || (m.awards || []).some((a) => /oscar|academy award/i.test(a)));
     } else if (worldSubTab === "other") {
-      pool = pool.filter((m) => !["en", "hi", "te", "ta", "ml", "kn", "ko", "ja"].includes(m.original_language));
+      pool = pool.filter((m) => !["en", "hi", "te", "ta", "ml", "kn", "ko", "ja", "zh", "cn", "yue"].includes(m.original_language));
     } else {
-      pool = pool.filter((m) => !["en", "hi", "te", "ta", "ml", "kn"].includes(m.original_language) || m.is_oscar_winner);
+      pool = pool.filter((m) => !["en", "hi", "te", "ta", "ml", "kn", "zh", "cn", "yue"].includes(m.original_language) || m.is_oscar_winner);
     }
+  } else if (tabCode === "zh") {
+    pool = pool.filter((m) => ["zh", "cn", "yue"].includes(m.original_language));
   } else {
     pool = pool.filter((m) => m.original_language === tabCode);
   }

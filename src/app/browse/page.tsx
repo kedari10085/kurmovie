@@ -46,6 +46,8 @@ export default async function BrowsePage({
           sort: sp.sort,
           q: sp.q,
           list: sp.list,
+          award: sp.award,
+          tag: sp.tag,
         }}
       />
     </div>

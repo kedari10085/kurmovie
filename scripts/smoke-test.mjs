@@ -10,13 +10,17 @@ async function run() {
   const routes = [
     "/",
     "/?tab=te",
+    "/?tab=zh",
     "/?tab=world&sub=ko",
     "/browse",
     "/browse?age=kids",
+    "/browse?award=oscar",
     "/movies/inception-2010",
     "/movies/rrr-2022",
     "/lists",
     "/lists/kurmovie-100",
+    "/lists/best-100-chinese-movies",
+    "/lists/best-100-martial-arts-movies",
     "/reviews",
     "/upcoming",
     "/ott-this-week",
@@ -79,6 +83,24 @@ async function run() {
   const shaun = pulseMovieJson.movies[0];
   if (!shaun || shaun.audience_pulse.is_visible !== false) {
     throw new Error("Audience Pulse score must remain hidden when total_votes < 5");
+  }
+
+  // 3b. Know Your Movies hero, Awards & Tag search verification
+  const homeHtml = await (await fetch(`${base}/`)).text();
+  if (!homeHtml.includes("Know Your Movies")) {
+    throw new Error("Homepage missing main Know Your Movies heading");
+  }
+  const oscarJson = await (await fetch(`${base}/api/movies?award=oscar`)).json();
+  if (!oscarJson.count || oscarJson.count < 10) {
+    throw new Error(`Expected >= 10 Oscar films, got ${oscarJson.count}`);
+  }
+  const maJson = await (await fetch(`${base}/api/movies?tag=Martial%20Arts`)).json();
+  if (!maJson.count || maJson.count < 80) {
+    throw new Error(`Expected >= 80 Martial Arts tagged films, got ${maJson.count}`);
+  }
+  const goreJson = await (await fetch(`${base}/api/movies?q=Gore`)).json();
+  if (!goreJson.count || goreJson.count < 5) {
+    throw new Error(`Expected >= 5 Gore advisory films in search, got ${goreJson.count}`);
   }
 
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)

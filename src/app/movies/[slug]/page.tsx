@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
-import { ExternalLink, ShieldAlert, Sparkles } from "lucide-react";
+import { Award, ExternalLink, ShieldAlert, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { KurScoreRing } from "@/components/ui/KurScoreRing";
 import { AudiencePulseWidget } from "@/components/movies/AudiencePulseWidget";
@@ -124,10 +124,24 @@ export default async function MovieDetailPage({
                 Raja&apos;s Pick
               </Badge>
             )}
+            {movie.is_oscar_winner && (
+              <Badge tone="gold">
+                <Award className="h-3 w-3" aria-hidden="true" />
+                Oscar Winner
+              </Badge>
+            )}
+            {movie.title_type && <Badge tone="info">{movie.title_type}</Badge>}
             <Badge tone="neutral">{movie.region}</Badge>
             <Badge tone="info">
               {movie.age_group === "whole-family" ? "Whole Family" : `Age ${movie.age_group}`}
             </Badge>
+            {movie.franchise && (
+              <Link href={`/browse?q=${encodeURIComponent(movie.franchise)}`}>
+                <Badge tone="gold" className="hover:brightness-110">
+                  Franchise: {movie.franchise}
+                </Badge>
+              </Link>
+            )}
             {movie.runtime_minutes && <Badge tone="neutral">{movie.runtime_minutes} min</Badge>}
             {movie.genres.map((g) => (
               <Badge key={g} tone="neutral">{g}</Badge>
@@ -193,9 +207,69 @@ export default async function MovieDetailPage({
             {movie.synopsis}
           </p>
 
-          <p className="rounded-xl bg-[var(--km-bg-muted)] px-3.5 py-2.5 text-xs text-[var(--km-text-muted)]">
-            <strong className="text-[var(--km-text)]">Age Suitability:</strong> {movie.age_suitability_note}
-          </p>
+          {(movie.highlights?.length || movie.content_flags?.length || movie.awards?.length) ? (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {movie.highlights && movie.highlights.length > 0 && (
+                <div className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg-card)] p-3.5 text-xs">
+                  <div className="font-semibold text-[var(--km-accent)]">Best Points to Watch</div>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[var(--km-text-muted)]">
+                    {movie.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="space-y-2 rounded-xl border border-[var(--km-border)] bg-[var(--km-bg-card)] p-3.5 text-xs">
+                <div className="font-semibold text-[var(--km-text)]">
+                  Content Advisories &amp; Age Suitability
+                </div>
+                <p className="text-[var(--km-text-muted)]">{movie.age_suitability_note}</p>
+                {movie.content_flags && movie.content_flags.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {movie.content_flags.map((cf) => (
+                      <Badge key={cf} tone={/18\+|gore|horror|sex|nc-17/i.test(cf) ? "crimson" : "neutral"}>
+                        {cf}
+                      </Badge>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          ) : (
+            <p className="rounded-xl bg-[var(--km-bg-muted)] px-3.5 py-2.5 text-xs text-[var(--km-text-muted)]">
+              <strong className="text-[var(--km-text)]">Age Suitability:</strong> {movie.age_suitability_note}
+            </p>
+          )}
+
+          {movie.awards && movie.awards.length > 0 && (
+            <div className="rounded-xl border border-[var(--km-border-strong)] bg-[rgba(229,169,60,0.08)] p-3.5 text-xs">
+              <div className="flex items-center gap-1.5 font-semibold text-[var(--km-accent)]">
+                <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                International Awards &amp; Honors
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {movie.awards.map((aw) => (
+                  <Badge key={aw} tone="gold">{aw}</Badge>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {movie.tags && movie.tags.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="font-semibold text-[var(--km-text-subtle)]">Search Tags:</span>
+              {movie.tags.map((tg) => (
+                <Link
+                  key={tg}
+                  href={`/browse?q=${encodeURIComponent(tg)}`}
+                  className="rounded-full border border-[var(--km-border)] bg-[var(--km-bg-card)] px-2.5 py-0.5 text-[var(--km-text-muted)] hover:border-[var(--km-accent)] hover:text-[var(--km-accent)]"
+                >
+                  #{tg}
+                </Link>
+              ))}
+            </div>
+          )}
 
           {/* Actions & Trailer */}
           <div className="flex flex-wrap items-center gap-3">
@@ -282,9 +356,11 @@ export default async function MovieDetailPage({
         <section className="rounded-2xl border border-[var(--km-border)] bg-[var(--km-bg-card)] p-5">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-xl font-bold text-[var(--km-text)]">Parental Guide (Original)</h2>
-            <Badge tone={movie.parental_guide.status === "approved" ? "emerald" : "neutral"}>
+            <Badge tone={movie.parental_guide.status === "approved" ? "emerald" : movie.parental_guide.status === "draft" ? "gold" : "neutral"}>
               {movie.parental_guide.status === "approved"
                 ? `Min Age ${movie.parental_guide.suggested_min_age || "—"}`
+                : movie.parental_guide.status === "draft"
+                ? `DRAFT — Needs Review (Min Age ${movie.parental_guide.suggested_min_age || "18"})`
                 : "Not reviewed yet"}
             </Badge>
           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Bookmark, Check, Sparkles } from "lucide-react";
+import { Award, Bookmark, Check, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { MoviePoster } from "@/components/movies/MoviePoster";
@@ -56,6 +56,17 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
               Pick
             </Badge>
           )}
+          {movie.is_oscar_winner ? (
+            <Badge tone="gold">
+              <Award className="h-3 w-3" aria-hidden="true" />
+              Oscar
+            </Badge>
+          ) : (movie.awards && movie.awards.length > 0 ? (
+            <Badge tone="info">
+              <Award className="h-3 w-3" aria-hidden="true" />
+              Award
+            </Badge>
+          ) : null)}
         </div>
 
         <button
@@ -81,6 +92,21 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
           {movie.release_year} · {movie.region} · {movie.age_group === "whole-family" ? "Family" : movie.age_group}
         </p>
       </Link>
+
+      {(movie.title_type || (movie.content_flags && movie.content_flags.length > 0)) && (
+        <div className="mt-1.5 flex flex-wrap gap-1">
+          {movie.title_type && (
+            <span className="line-clamp-1 rounded-md bg-[var(--km-bg-muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--km-text-muted)]">
+              {movie.title_type}
+            </span>
+          )}
+          {movie.content_flags?.find((f) => /gore|sex|horror|nc-17|adult/i.test(f)) && (
+            <span className="line-clamp-1 rounded-md border border-rose-500/30 bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-300">
+              {movie.content_flags.find((f) => /gore|sex|horror|nc-17|adult/i.test(f))}
+            </span>
+          )}
+        </div>
+      )}
 
       {reasonLine && (
         <p className="mt-1.5 line-clamp-2 rounded-lg bg-[var(--km-bg-muted)] px-2 py-1 text-[11px] text-[var(--km-text-muted)]">

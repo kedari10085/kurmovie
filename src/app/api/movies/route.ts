@@ -16,6 +16,8 @@ export async function GET(req: NextRequest) {
     sort: searchParams.get("sort") || undefined,
     q: searchParams.get("q") || undefined,
     list: searchParams.get("list") || undefined,
+    award: searchParams.get("award") || undefined,
+    tag: searchParams.get("tag") || undefined,
     kidsSafe: searchParams.get("kidsSafe") === "true",
   });
 

@@ -135,6 +135,12 @@ export interface MovieRecord {
   imdb_id: string | null;
   rottentomatoes_slug: string | null;
   ott_released_at: string | null;
+  title_type?: string;
+  awards?: string[];
+  tags?: string[];
+  content_flags?: string[];
+  highlights?: string[];
+  franchise?: string | null;
   poster_image: MovieImageRecord | null;
   backdrop_image: MovieImageRecord | null;
   parental_guide: ParentalGuide;

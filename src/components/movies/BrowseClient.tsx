@@ -24,6 +24,8 @@ interface BrowseClientProps {
     sort?: string;
     q?: string;
     list?: string;
+    award?: string;
+    tag?: string;
   };
 }
 
@@ -36,6 +38,8 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
   const [year, setYear] = useState(initialFilters.year || "all");
   const [minRating, setMinRating] = useState(initialFilters.minRating || 0);
   const [provider, setProvider] = useState(initialFilters.provider || "all");
+  const [award, setAward] = useState(initialFilters.award || "all");
+  const [tag, setTag] = useState(initialFilters.tag || "all");
   const [sort, setSort] = useState(initialFilters.sort || "kurscore");
   const [query, setQuery] = useState(initialFilters.q || "");
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
@@ -50,11 +54,13 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
         year,
         minRating,
         provider,
+        award,
+        tag,
         sort,
         q: query,
         list: initialFilters.list,
       }),
-    [initialMovies, age, genre, lang, region, year, minRating, provider, sort, query, initialFilters.list]
+    [initialMovies, age, genre, lang, region, year, minRating, provider, award, tag, sort, query, initialFilters.list]
   );
 
   function resetAll() {
@@ -65,6 +71,8 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
     setYear("all");
     setMinRating(0);
     setProvider("all");
+    setAward("all");
+    setTag("all");
     setSort("kurscore");
     setQuery("");
     router.replace("/browse");
@@ -117,6 +125,7 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
           <option value="kn">Kannada</option>
           <option value="ko">Korean</option>
           <option value="ja">Japanese</option>
+          <option value="zh">Chinese (Mandarin &amp; Cantonese)</option>
           <option value="fr">French</option>
           <option value="fa">Iranian (Persian)</option>
           <option value="world">World Cinema (Other)</option>
@@ -147,8 +156,37 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
           className="w-full rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
         >
           <option value="all">All Regions</option>
-          {["Hollywood", "Bollywood", "Telugu", "Tamil", "Malayalam", "Kannada", "Korean", "Japanese", "French", "Iranian"].map((r) => (
+          {["Hollywood", "Bollywood", "Telugu", "Tamil", "Malayalam", "Kannada", "China", "Hong Kong", "Taiwan", "Korean", "Japanese", "Thailand", "Indonesia", "French", "Iranian"].map((r) => (
             <option key={r} value={r}>{r}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label htmlFor="f-award" className="mb-1 block font-semibold text-[var(--km-text)]">Awards &amp; Prestige</label>
+        <select
+          id="f-award"
+          value={award}
+          onChange={(e) => setAward(e.target.value)}
+          className="w-full rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
+        >
+          <option value="all">All Films</option>
+          <option value="oscar">Oscar Winners / Nominees</option>
+          <option value="any">International Award Winners</option>
+        </select>
+      </div>
+
+      <div>
+        <label htmlFor="f-tag" className="mb-1 block font-semibold text-[var(--km-text)]">Type, Franchise &amp; Warning Tags</label>
+        <select
+          id="f-tag"
+          value={tag}
+          onChange={(e) => setTag(e.target.value)}
+          className="w-full rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
+        >
+          <option value="all">All Tags</option>
+          {["Martial Arts", "Wuxia", "Kung Fu", "Chinese Cinema", "Horror", "Gore", "Sexual Content", "Romantic Themes", "18+", "Family"].map((t) => (
+            <option key={t} value={t}>{t}</option>
           ))}
         </select>
       </div>

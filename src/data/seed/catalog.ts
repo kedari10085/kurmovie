@@ -5,6 +5,8 @@ import type {
   SponsoredPromotion,
 } from "@/types/kurmovie";
 import { computeAudiencePulse } from "@/lib/pulse";
+import curatedSeed from "./curated-100.json";
+import existingEnrichments from "./existing-enrichments.json";
 
 export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "en", label: "English", tmdb_lang: "en", display_order: 1, min_vote_count: 3000, is_active: true },
@@ -13,7 +15,8 @@ export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "ta", label: "Tamil", tmdb_lang: "ta", display_order: 4, min_vote_count: 300, is_active: true },
   { code: "ml", label: "Malayalam", tmdb_lang: "ml", display_order: 5, min_vote_count: 300, is_active: true },
   { code: "kn", label: "Kannada", tmdb_lang: "kn", display_order: 6, min_vote_count: 300, is_active: true },
-  { code: "world", label: "World & Oscar", tmdb_lang: null, display_order: 7, min_vote_count: 500, is_active: true },
+  { code: "zh", label: "Chinese", tmdb_lang: "zh", display_order: 7, min_vote_count: 100, is_active: true },
+  { code: "world", label: "World & Oscar", tmdb_lang: null, display_order: 8, min_vote_count: 500, is_active: true },
 ];
 
 export const ALL_GENRES = [
@@ -63,6 +66,15 @@ type SeedMovieInput = Omit<
   pulse_votes?: number[];
 };
 
+interface EnrichmentEntry {
+  oscarWinner?: boolean;
+  awards?: string[];
+  franchise?: string | null;
+  contentMeta?: { flags?: string[] } | null;
+}
+
+const ENRICH_BY_TMDB = existingEnrichments as Record<string, EnrichmentEntry>;
+
 function makeSeedMovie(input: SeedMovieInput): MovieRecord {
   const pulseVotes = (input.pulse_votes || []).map((score, idx) => ({
     score,
@@ -71,8 +83,57 @@ function makeSeedMovie(input: SeedMovieInput): MovieRecord {
     viewer_type: idx % 3 === 0 ? "Family viewers" : idx % 3 === 1 ? "Drama fans" : "General viewer",
   }));
 
+  const enrich = input.tmdb_id ? ENRICH_BY_TMDB[String(input.tmdb_id)] : undefined;
+  const awards = input.awards || enrich?.awards || [];
+  const isOscarWinner = input.is_oscar_winner || Boolean(enrich?.oscarWinner);
+  const franchise = input.franchise ?? enrich?.franchise ?? null;
+  const pg = input.parental_guide;
+
+  const contentFlags = new Set<string>(input.content_flags || enrich?.contentMeta?.flags || []);
+  if (input.age_group === "18+") contentFlags.add("18+");
+  if (pg?.violence === "Strong") contentFlags.add("Gore / Graphic Violence");
+  if (pg?.scary_scenes === "Strong" || input.genres.includes("Horror")) contentFlags.add("Horror / Scary Scenes");
+  if (pg?.romance_adult === "Strong") contentFlags.add("Sexual Content / Adult Romance");
+  else if (input.genres.includes("Romance")) contentFlags.add("Romantic Themes");
+  if (["1-3", "4-6", "7-12", "whole-family"].includes(input.age_group)) contentFlags.add("Family / Youth Friendly");
+
+  const titleType =
+    input.title_type ||
+    (input.genres.includes("Horror")
+      ? "Horror · Thriller"
+      : input.genres.includes("Animation")
+      ? "Animated Cinema"
+      : input.genres.includes("Action")
+      ? "Action Epic"
+      : input.genres.includes("Romance")
+      ? "Romantic Drama"
+      : input.genres.slice(0, 2).join(" · ") || "Feature Film");
+
+  const tagSet = new Set<string>([
+    ...input.genres,
+    input.region,
+    titleType,
+    ...contentFlags,
+    ...(isOscarWinner ? ["Oscar Winner"] : []),
+    ...(awards.length > 0 ? ["International Award"] : []),
+    ...(franchise ? [franchise] : []),
+    ...(input.tags || []),
+  ]);
+
+  const highlights = input.highlights || [
+    input.kur_review_verdict || `${input.region} ${input.genres.slice(0, 2).join(" / ")} showcase`,
+    input.age_suitability_note || "Curated with KurMovie age suitability context",
+  ];
+
   return {
     ...input,
+    is_oscar_winner: isOscarWinner,
+    title_type: titleType,
+    awards,
+    tags: [...tagSet].slice(0, 12),
+    content_flags: [...contentFlags],
+    highlights,
+    franchise,
     poster_image: null,
     backdrop_image: null,
     parental_guide: {
@@ -92,7 +153,7 @@ function makeSeedMovie(input: SeedMovieInput): MovieRecord {
   };
 }
 
-export const SEED_MOVIES: MovieRecord[] = [
+const CORE_SEED_MOVIES: MovieRecord[] = [
   makeSeedMovie({
     id: 1,
     tmdb_id: 27205,
@@ -1357,6 +1418,23 @@ export const SEED_MOVIES: MovieRecord[] = [
   }),
 ];
 
+export const SEED_MOVIES: MovieRecord[] = [
+  ...CORE_SEED_MOVIES,
+  ...(curatedSeed.movies as MovieRecord[]),
+];
+
+const MOVIE_BY_TMDB_ID = new Map<number, MovieRecord>();
+for (const m of SEED_MOVIES) {
+  if (m.tmdb_id) MOVIE_BY_TMDB_ID.set(m.tmdb_id, m);
+}
+
+function mapTmdbIdsToListItems(tmdbIds: number[]) {
+  return tmdbIds
+    .map((tid) => MOVIE_BY_TMDB_ID.get(tid))
+    .filter((m): m is MovieRecord => Boolean(m))
+    .map((m, idx) => ({ rank: idx + 1, movie_id: m.id, reason: "" }));
+}
+
 /**
  * All editorial lists start as DRAFT with empty reason fields per Section 14
  * until Raja orders, writes reasons, and publishes them from Admin.
@@ -1370,10 +1448,34 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     category: "kurmovie-100",
     status: "draft",
     version: 1,
-    updated_at: "2026-12-11",
+    updated_at: "2026-12-12",
     items: SEED_MOVIES.filter((m) => !m.is_upcoming)
       .sort((a, b) => (b.tmdb_rating || 0) - (a.tmdb_rating || 0))
+      .slice(0, 100)
       .map((m, idx) => ({ rank: idx + 1, movie_id: m.id, reason: "" })),
+  },
+  {
+    id: 6,
+    slug: "best-100-chinese-movies",
+    title: "Best 100 Chinese Movies",
+    description: "Original data-ranked starter draft of 100 Chinese-language classics (Mainland China, Hong Kong, Taiwan) with verified TMDB w500 posters, awards, genres & content advisories.",
+    category: "language",
+    language_code: "zh",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-12",
+    items: mapTmdbIdsToListItems(curatedSeed.chinese_list_tmdb_ids as number[]),
+  },
+  {
+    id: 7,
+    slug: "best-100-martial-arts-movies",
+    title: "Best 100 Martial Arts Movies",
+    description: "Original data-ranked starter draft of 100 Martial Arts, Wuxia, Kung Fu, Samurai, and Action classics with verified TMDB w500 posters, awards & 18+/gore tags.",
+    category: "martial-arts",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-12",
+    items: mapTmdbIdsToListItems(curatedSeed.martial_arts_list_tmdb_ids as number[]),
   },
   {
     id: 2,
@@ -1433,17 +1535,19 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
       .slice(0, 8)
       .map((m, idx) => ({ rank: idx + 1, movie_id: m.id, reason: "" })),
   },
-  ...["en", "hi", "te", "ta", "ml", "kn", "ko", "ja"].map((lang, index) => ({
+  ...["en", "hi", "te", "ta", "ml", "kn", "zh", "ko", "ja"].map((lang, index) => ({
     id: 10 + index,
     slug: `best-${lang}`,
-    title: `Best ${lang === "en" ? "English" : lang === "hi" ? "Hindi" : lang === "te" ? "Telugu" : lang === "ta" ? "Tamil" : lang === "ml" ? "Malayalam" : lang === "kn" ? "Kannada" : lang === "ko" ? "Korean" : "Japanese"} Cinema`,
+    title: `Best ${lang === "en" ? "English" : lang === "hi" ? "Hindi" : lang === "te" ? "Telugu" : lang === "ta" ? "Tamil" : lang === "ml" ? "Malayalam" : lang === "kn" ? "Kannada" : lang === "zh" ? "Chinese" : lang === "ko" ? "Korean" : "Japanese"} Cinema`,
     description: `Draft language-curated shelf ready for Raja's ranking and reasons.`,
     category: "language",
     language_code: lang,
     status: "draft" as const,
     version: 1,
-    updated_at: "2026-12-11",
-    items: SEED_MOVIES.filter((m) => m.original_language === lang).map((m, idx) => ({
+    updated_at: "2026-12-12",
+    items: SEED_MOVIES.filter((m) =>
+      lang === "zh" ? ["zh", "cn", "yue"].includes(m.original_language) : m.original_language === lang
+    ).slice(0, 25).map((m, idx) => ({
       rank: idx + 1,
       movie_id: m.id,
       reason: "",
