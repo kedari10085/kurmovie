@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Award, Search, Share2 } from "lucide-react";
+import { Award, Search, Share2, Star } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { KurScoreRing } from "@/components/ui/KurScoreRing";
 import { MoviePoster } from "@/components/movies/MoviePoster";
+import { QuickRateButton } from "@/components/movies/QuickRateModal";
 import type { EditorialListRecord, MovieRecord } from "@/types/kurmovie";
 
 export function ListDetailClient({
@@ -17,6 +18,7 @@ export function ListDetailClient({
 }) {
   const [langFilter, setLangFilter] = useState("all");
   const [tagFilter, setTagFilter] = useState("all");
+  const [yearFilter, setYearFilter] = useState("all");
   const [searchText, setSearchText] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -34,6 +36,14 @@ export function ListDetailClient({
             return false;
           }
         }
+        if (yearFilter !== "all") {
+          if (yearFilter === "2020s" && m.release_year < 2020) return false;
+          else if (yearFilter === "2010s" && (m.release_year < 2010 || m.release_year > 2019)) return false;
+          else if (yearFilter === "2000s" && (m.release_year < 2000 || m.release_year > 2009)) return false;
+          else if (yearFilter === "1990s" && (m.release_year < 1990 || m.release_year > 1999)) return false;
+          else if (yearFilter === "pre-1990" && m.release_year >= 1990) return false;
+          else if (/^\d{4}$/.test(yearFilter) && m.release_year !== Number(yearFilter)) return false;
+        }
         if (tagFilter === "oscar" && !m.is_oscar_winner && !(m.awards || []).some((a) => /oscar|academy/i.test(a))) return false;
         if (tagFilter === "award" && !(m.awards || []).length && !m.is_oscar_winner) return false;
         if (tagFilter === "18+" && m.age_group !== "18+") return false;
@@ -44,6 +54,7 @@ export function ListDetailClient({
           const blob = [
             m.title,
             m.original_title || "",
+            String(m.release_year),
             m.region,
             m.title_type || "",
             m.franchise || "",
@@ -51,6 +62,8 @@ export function ListDetailClient({
             ...(m.awards || []),
             ...(m.tags || []),
             ...(m.content_flags || []),
+            ...m.cast_members.map((c) => c.name),
+            ...m.crew_members.map((c) => c.name),
           ]
             .join(" ")
             .toLowerCase();
@@ -58,7 +71,7 @@ export function ListDetailClient({
         }
         return true;
       });
-  }, [list.items, moviesById, langFilter, tagFilter, searchText]);
+  }, [list.items, moviesById, langFilter, tagFilter, yearFilter, searchText]);
 
   const availableLangs = useMemo(() => {
     const set = new Set<string>();
@@ -124,6 +137,20 @@ export function ListDetailClient({
             <option value="horror">Horror</option>
             <option value="romance">Romance / Adult Romance</option>
           </select>
+
+          <select
+            aria-label="Filter by release year or decade"
+            value={yearFilter}
+            onChange={(e) => setYearFilter(e.target.value)}
+            className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-1.5 text-xs text-[var(--km-text)]"
+          >
+            <option value="all">All Years</option>
+            <option value="2020s">2020s</option>
+            <option value="2010s">2010s</option>
+            <option value="2000s">2000s</option>
+            <option value="1990s">1990s</option>
+            <option value="pre-1990">Pre-1990</option>
+          </select>
         </div>
 
         <button
@@ -156,6 +183,9 @@ export function ListDetailClient({
                 {movie.franchise && <Badge tone="info">{movie.franchise}</Badge>}
               </div>
               <div className="flex flex-wrap gap-1.5">
+                <Link href={`/browse?year=${movie.release_year}`}>
+                  <Badge tone="neutral">{movie.release_year}</Badge>
+                </Link>
                 <Badge tone="neutral">{movie.region}</Badge>
                 {movie.title_type && <Badge tone="info">{movie.title_type}</Badge>}
                 {movie.is_oscar_winner && (
@@ -181,6 +211,19 @@ export function ListDetailClient({
                   Why watch: {movie.highlights[0]}
                 </p>
               )}
+              {movie.tags && movie.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                  {movie.tags.slice(0, 6).map((tg) => (
+                    <Link
+                      key={tg}
+                      href={`/browse?q=${encodeURIComponent(tg)}`}
+                      className="rounded-md bg-[var(--km-bg-muted)] px-1.5 py-0.5 text-[10px] text-[var(--km-text-muted)] hover:text-[var(--km-accent)]"
+                    >
+                      #{tg}
+                    </Link>
+                  ))}
+                </div>
+              )}
               <p className="text-[11px] text-[var(--km-text-subtle)]">
                 {reason || "Raja's reason: Pending editorial note (edit in Admin)."}
               </p>
@@ -191,14 +234,36 @@ export function ListDetailClient({
               )}
             </div>
 
-            <div className="flex items-center gap-3">
-              <KurScoreRing score={movie.kur_score} size="sm" />
-              <Link
-                href={`/movies/${movie.slug}`}
-                className="rounded-xl border border-[var(--km-border)] px-3 py-1.5 text-xs font-semibold text-[var(--km-text)] hover:border-[var(--km-border-strong)]"
-              >
-                Watch Where
-              </Link>
+            <div className="flex flex-wrap items-center gap-2.5 sm:flex-col sm:items-end">
+              <div className="flex items-center gap-2">
+                <KurScoreRing score={movie.kur_score} size="sm" />
+                {movie.tmdb_rating !== null && (
+                  <span className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2 py-1 text-[11px] font-semibold text-sky-300">
+                    TMDB {movie.tmdb_rating.toFixed(1)}
+                  </span>
+                )}
+              </div>
+              {movie.member_rating_avg !== null && (
+                <div className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
+                  <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                  Audience {movie.member_rating_avg}/5 ({movie.member_rating_count})
+                </div>
+              )}
+              <div className="flex items-center gap-2">
+                <QuickRateButton
+                  movieId={movie.id}
+                  movieTitle={movie.title}
+                  releaseYear={movie.release_year}
+                  currentAvg={movie.member_rating_avg}
+                  currentCount={movie.member_rating_count}
+                />
+                <Link
+                  href={`/movies/${movie.slug}`}
+                  className="rounded-xl border border-[var(--km-border)] px-3 py-1.5 text-xs font-semibold text-[var(--km-text)] hover:border-[var(--km-border-strong)]"
+                >
+                  Details &amp; Reviews
+                </Link>
+              </div>
             </div>
           </li>
         ))}

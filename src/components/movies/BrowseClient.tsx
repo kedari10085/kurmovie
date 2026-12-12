@@ -185,24 +185,32 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
           className="w-full rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
         >
           <option value="all">All Tags</option>
-          {["Martial Arts", "Wuxia", "Kung Fu", "Chinese Cinema", "Horror", "Gore", "Sexual Content", "Romantic Themes", "18+", "Family"].map((t) => (
+          {["Martial Arts", "Wuxia", "Kung Fu", "Samurai", "Muay Thai", "Pencak Silat", "Chinese Cinema", "Hong Kong Cinema", "Horror", "Gore", "Sexual Content", "Emotional Romance", "18+", "Family Safe", "Art House & Festival", "Revenge Saga"].map((t) => (
             <option key={t} value={t}>{t}</option>
           ))}
         </select>
       </div>
 
       <div>
-        <label htmlFor="f-year" className="mb-1 block font-semibold text-[var(--km-text)]">Era / Year</label>
+        <label htmlFor="f-year" className="mb-1 block font-semibold text-[var(--km-text)]">Release Year / Era</label>
         <select
           id="f-year"
           value={year}
           onChange={(e) => setYear(e.target.value)}
           className="w-full rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
         >
-          <option value="all">Any Year</option>
+          <option value="all">Any Year or Era</option>
           <option value="2020s">2020s</option>
           <option value="2010s">2010s</option>
-          <option value="classic">Pre-2010 Classics</option>
+          <option value="2000s">2000s</option>
+          <option value="1990s">1990s</option>
+          <option value="1980s">1980s</option>
+          <option value="pre-1980">Pre-1980 Classics</option>
+          {Array.from(new Set(initialMovies.map((m) => m.release_year)))
+            .sort((a, b) => b - a)
+            .map((yr) => (
+              <option key={yr} value={String(yr)}>Year: {yr}</option>
+            ))}
         </select>
       </div>
 

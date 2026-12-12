@@ -34,10 +34,15 @@ export function Navbar() {
         <div className="flex items-center gap-6">
           <Link
             href="/"
-            className="flex items-baseline gap-1 text-xl font-bold tracking-tight text-[var(--km-text)]"
+            className="flex items-center gap-2 text-xl font-bold tracking-tight text-[var(--km-text)]"
           >
-            <span>Kur</span>
-            <span className="text-[var(--km-accent)]">Movie</span>
+            <span className="flex items-baseline gap-0.5">
+              <span>Kur</span>
+              <span className="text-[var(--km-accent)]">Movie</span>
+            </span>
+            <span className="hidden rounded-full border border-[var(--km-border-strong)] bg-[rgba(229,169,60,0.12)] px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[var(--km-accent)] sm:inline-flex">
+              Know Your Movies
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-4 text-sm text-[var(--km-text-muted)] lg:flex" aria-label="Main navigation">

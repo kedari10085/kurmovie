@@ -10,6 +10,7 @@ import { MemberActionsBar } from "@/components/movies/MemberActionsBar";
 import { MemberReviewsSection } from "@/components/movies/MemberReviewsSection";
 import { MovieCard } from "@/components/movies/MovieCard";
 import { MoviePoster } from "@/components/movies/MoviePoster";
+import { QuickRateButton } from "@/components/movies/QuickRateModal";
 import { TrailerModalButton } from "@/components/movies/TrailerModalButton";
 import { getMemberLists, getMovieReviews } from "@/lib/catalog-service";
 import { getHydratedMovieBySlug, getHydratedMovies } from "@/lib/tmdb-hydrate";
@@ -143,6 +144,9 @@ export default async function MovieDetailPage({
               </Link>
             )}
             {movie.runtime_minutes && <Badge tone="neutral">{movie.runtime_minutes} min</Badge>}
+            <Link href={`/browse?year=${movie.release_year}`}>
+              <Badge tone="neutral">Year: {movie.release_year}</Badge>
+            </Link>
             {movie.genres.map((g) => (
               <Badge key={g} tone="neutral">{g}</Badge>
             ))}
@@ -158,9 +162,26 @@ export default async function MovieDetailPage({
             )}
           </div>
 
-          {/* Scores Row — Strictly Separate */}
+          {/* Scores Row — Critic Rating (KurScore) strictly separated from Audience Rating & TMDB */}
           <div className="flex flex-wrap items-center gap-6 rounded-2xl border border-[var(--km-border)] bg-[var(--km-bg-card)] p-4">
-            <KurScoreRing score={movie.kur_score} size="md" />
+            <div className="flex items-center gap-3">
+              <KurScoreRing score={movie.kur_score} size="md" />
+              <div className="text-[11px] text-[var(--km-text-subtle)]">
+                Critic Rating (KurScore)
+              </div>
+            </div>
+
+            <div className="border-l border-[var(--km-border)] pl-5 leading-tight">
+              <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                Audience Rating (1–5 ★)
+              </div>
+              <div className="mt-0.5 text-base font-bold text-[var(--km-text)]">
+                {movie.member_rating_avg !== null ? `${movie.member_rating_avg}/5 ★` : "Be first to rate"}
+              </div>
+              <div className="text-[11px] text-[var(--km-text-subtle)]">
+                {movie.member_rating_count} viewer review{movie.member_rating_count === 1 ? "" : "s"}
+              </div>
+            </div>
 
             <div className="border-l border-[var(--km-border)] pl-5 leading-tight">
               <div className="text-xs font-semibold uppercase tracking-wider text-[var(--km-info)]">
@@ -175,20 +196,6 @@ export default async function MovieDetailPage({
                 {movie.audience_pulse.total_votes} votes
               </div>
             </div>
-
-            {movie.member_rating_avg !== null && (
-              <div className="border-l border-[var(--km-border)] pl-5 leading-tight">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[var(--km-text-muted)]">
-                  Member Reviews
-                </div>
-                <div className="mt-0.5 text-base font-bold text-[var(--km-text)]">
-                  {movie.member_rating_avg}/5 ★
-                </div>
-                <div className="text-[11px] text-[var(--km-text-subtle)]">
-                  {movie.member_rating_count} review{movie.member_rating_count === 1 ? "" : "s"}
-                </div>
-              </div>
-            )}
 
             {movie.tmdb_rating !== null && (
               <div className="border-l border-[var(--km-border)] pl-5 leading-tight">
@@ -271,8 +278,16 @@ export default async function MovieDetailPage({
             </div>
           )}
 
-          {/* Actions & Trailer */}
+          {/* Actions, Seen-It 5-Star Prompt & Trailer */}
           <div className="flex flex-wrap items-center gap-3">
+            <QuickRateButton
+              movieId={movie.id}
+              movieTitle={movie.title}
+              releaseYear={movie.release_year}
+              currentAvg={movie.member_rating_avg}
+              currentCount={movie.member_rating_count}
+              variant="button"
+            />
             <MemberActionsBar movieId={movie.id} initialLists={memberLists} />
             <TrailerModalButton youtubeKey={movie.trailer_youtube_key} movieTitle={movie.title} />
           </div>
@@ -299,26 +314,48 @@ export default async function MovieDetailPage({
               </p>
             )}
 
-            {/* Plain text links only — never copy IMDb/RT scores */}
+            {/* Plain text outbound links only — never copy IMDb/RT/Google/Douban scores */}
             <div className="flex flex-wrap gap-4 pt-2 text-xs">
-              {movie.imdb_id && (
+              <a
+                href={
+                  movie.imdb_id
+                    ? `https://www.imdb.com/title/${movie.imdb_id}/`
+                    : `https://www.imdb.com/find/?q=${encodeURIComponent(`${movie.title} ${movie.release_year}`)}`
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--km-text-muted)] hover:text-[var(--km-accent)] underline"
+              >
+                View on IMDb <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+              <a
+                href={
+                  movie.rottentomatoes_slug
+                    ? `https://www.rottentomatoes.com/m/${movie.rottentomatoes_slug}`
+                    : `https://www.rottentomatoes.com/search?search=${encodeURIComponent(movie.title)}`
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--km-text-muted)] hover:text-[var(--km-accent)] underline"
+              >
+                Critics on Rotten Tomatoes <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+              <a
+                href={`https://www.google.com/search?q=${encodeURIComponent(`${movie.title} ${movie.release_year} movie critic reviews`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[var(--km-text-muted)] hover:text-[var(--km-accent)] underline"
+              >
+                Google Critics Reviews <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
+              {["zh", "cn", "yue"].includes(movie.original_language) && (
                 <a
-                  href={`https://www.imdb.com/title/${movie.imdb_id}/`}
+                  href={`https://search.douban.com/movie/subject_search?search_text=${encodeURIComponent(movie.original_title || movie.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[var(--km-text-muted)] hover:text-[var(--km-accent)] underline"
                 >
-                  View on IMDb <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                </a>
-              )}
-              {movie.rottentomatoes_slug && (
-                <a
-                  href={`https://www.rottentomatoes.com/m/${movie.rottentomatoes_slug}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[var(--km-text-muted)] hover:text-[var(--km-accent)] underline"
-                >
-                  View on Rotten Tomatoes <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  View on Douban <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               )}
               <Link href="/copyright" className="text-[var(--km-text-subtle)] hover:text-[var(--km-accent)]">

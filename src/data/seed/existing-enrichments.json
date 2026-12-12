@@ -6,7 +6,10 @@
       "Berlinale Golden Bear Winner"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [],
+    "extraCast": [],
+    "imdbId": null
   },
   "194": {
     "oscarWinner": false,
@@ -16,19 +19,46 @@
       "4x César Award Winner (Best Film & Director)"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Jean-Pierre Jeunet"
+    ],
+    "extraCast": [
+      "Dominique Pinon",
+      "Yolande Moreau",
+      "Audrey Tautou",
+      "Jamel Debbouze",
+      "Maurice Bénichou",
+      "Frédéric Mitterrand"
+    ],
+    "imdbId": "tt0211915"
   },
   "8392": {
     "oscarWinner": false,
     "awards": [],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [],
+    "extraCast": [],
+    "imdbId": null
   },
   "20453": {
     "oscarWinner": false,
     "awards": [],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Rajkumar Hirani"
+    ],
+    "extraCast": [
+      "Aamir Khan",
+      "Javed Jaffrey",
+      "R. Madhavan",
+      "Boman Irani",
+      "Sharman Joshi",
+      "Mona Singh"
+    ],
+    "imdbId": "tt1187043"
   },
   "21334": {
     "oscarWinner": false,
@@ -36,7 +66,18 @@
       "Academy Award Nominee — Best Foreign Language Film (Children of Heaven)"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Majid Majidi"
+    ],
+    "extraCast": [
+      "Reza Naji",
+      "Mohammad Haj-Hosseini",
+      "Fereshte Sarabandi",
+      "Mir-Farrokh Hashemian",
+      "Christopher Maleki"
+    ],
+    "imdbId": "tt0118849"
   },
   "27205": {
     "oscarWinner": true,
@@ -49,7 +90,17 @@
       "Academy Award for Best Sound Editing"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [],
+    "extraCast": [
+      "Marion Cotillard",
+      "Leonardo DiCaprio",
+      "Elliot Page",
+      "Joseph Gordon-Levitt",
+      "Cillian Murphy",
+      "Pete Postlethwaite"
+    ],
+    "imdbId": "tt1375666"
   },
   "157336": {
     "oscarWinner": true,
@@ -60,13 +111,35 @@
       "Academy Award for Best Visual Effects"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [],
+    "extraCast": [
+      "Anne Hathaway",
+      "Mackenzie Foy",
+      "Josh Stewart",
+      "Ellen Burstyn",
+      "Brooke Smith",
+      "Casey Affleck"
+    ],
+    "imdbId": "tt0816692"
   },
   "244049": {
     "oscarWinner": false,
     "awards": [],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Jeethu Joseph"
+    ],
+    "extraCast": [
+      "Sidhique",
+      "Irshad",
+      "Kunchan",
+      "Meena",
+      "Jeethu Joseph",
+      "Kalabhavan Shajohn"
+    ],
+    "imdbId": "tt3417422"
   },
   "244786": {
     "oscarWinner": true,
@@ -79,13 +152,28 @@
       "Academy Award for Best Sound"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Damien Chazelle"
+    ],
+    "extraCast": [
+      "Melissa Benoist",
+      "J. K. Simmons",
+      "April Grace",
+      "Miles Teller",
+      "Paul Reiser",
+      "Chris Mulkey"
+    ],
+    "imdbId": "tt2582802"
   },
   "263109": {
     "oscarWinner": false,
     "awards": [],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [],
+    "extraCast": [],
+    "imdbId": null
   },
   "324857": {
     "oscarWinner": true,
@@ -95,7 +183,10 @@
       "BAFTA Winner"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [],
+    "extraCast": [],
+    "imdbId": null
   },
   "346648": {
     "oscarWinner": false,
@@ -105,7 +196,19 @@
       "BAFTA's Children & Young People Award - Feature Film"
     ],
     "franchise": "Paddington",
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Paul King"
+    ],
+    "extraCast": [
+      "Hugh Grant",
+      "Robbie Gee",
+      "Jim Broadbent",
+      "Michael Gambon",
+      "Brendan Gleeson",
+      "Joanna Lumley"
+    ],
+    "imdbId": "tt4468740"
   },
   "360814": {
     "oscarWinner": false,
@@ -114,13 +217,28 @@
       "64th National Film Award Winner"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Nitesh Tiwari"
+    ],
+    "extraCast": [
+      "Aamir Khan",
+      "Sakshi Tanwar",
+      "Girish Kulkarni",
+      "Vivan Bhatena",
+      "Fatima Sana Shaikh",
+      "Sanya Malhotra"
+    ],
+    "imdbId": "tt5074352"
   },
   "372058": {
     "oscarWinner": false,
     "awards": [],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [],
+    "extraCast": [],
+    "imdbId": null
   },
   "432011": {
     "oscarWinner": false,
@@ -129,7 +247,14 @@
       "Critics Choice India Winner"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Thiagarajan Kumararaja"
+    ],
+    "extraCast": [
+      "Vijay Sethupathi"
+    ],
+    "imdbId": "tt7019942"
   },
   "496243": {
     "oscarWinner": true,
@@ -142,7 +267,19 @@
       "Academy Award for Best Director"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Bong Joon-ho"
+    ],
+    "extraCast": [
+      "Cho Yeo-jeong",
+      "Choi Woo-shik",
+      "Jung Ziso",
+      "Park Seo-joon",
+      "Jeong E-suh",
+      "Lee Jung-eun"
+    ],
+    "imdbId": "tt6751668"
   },
   "538858": {
     "oscarWinner": false,
@@ -157,13 +294,31 @@
       "gore": "Strong",
       "romance": "None",
       "scary": "Strong"
-    }
+    },
+    "extraDirectors": [
+      "Rahi Anil Barve",
+      "Anand Gandhi"
+    ],
+    "extraCast": [
+      "Anita Date Kelkar",
+      "Rudra Soni",
+      "Mohammad Samad",
+      "Ronjini Chakraborty",
+      "Sohum Shah",
+      "Harish Khanna"
+    ],
+    "imdbId": "tt8239946"
   },
   "544795": {
     "oscarWinner": false,
     "awards": [],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Venkatesh Maha"
+    ],
+    "extraCast": [],
+    "imdbId": "tt7391996"
   },
   "575351": {
     "oscarWinner": false,
@@ -171,7 +326,19 @@
       "4x Kerala State Film Award Winner"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Madhu C. Narayanan"
+    ],
+    "extraCast": [
+      "Riya Saira",
+      "Sreenath Bhasi",
+      "Fahadh Faasil",
+      "Ramesh Thilak",
+      "Sheela Rajkumar",
+      "Baiju Ezhupunna"
+    ],
+    "imdbId": "tt8413338"
   },
   "579974": {
     "oscarWinner": true,
@@ -181,25 +348,63 @@
       "Critics Choice Winner"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "S. S. Rajamouli"
+    ],
+    "extraCast": [
+      "Ajay Devgn",
+      "Shriya Saran",
+      "Ray Stevenson",
+      "Alison Doody",
+      "Rajiv Kanakala",
+      "Samuthirakani"
+    ],
+    "imdbId": "tt8178634"
   },
   "587030": {
     "oscarWinner": false,
     "awards": [],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Lokesh Kanagaraj"
+    ],
+    "extraCast": [
+      "Karthik Siva kumar",
+      "Narain",
+      "Sai Dheena"
+    ],
+    "imdbId": "tt9900782"
   },
   "678466": {
     "oscarWinner": false,
     "awards": [],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Raj B. Shetty"
+    ],
+    "extraCast": [],
+    "imdbId": "tt11953248"
   },
   "743563": {
     "oscarWinner": false,
     "awards": [],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Lokesh Kanagaraj"
+    ],
+    "extraCast": [
+      "Kamal Haasan",
+      "Karthik Siva kumar",
+      "Suriya",
+      "Narain",
+      "Santhana Bharathi",
+      "Elango Kumaravel"
+    ],
+    "imdbId": "tt9179430"
   },
   "858485": {
     "oscarWinner": false,
@@ -207,13 +412,37 @@
       "2x National Film Award Winner (Best Popular Film, Best Actor)"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Rishab Shetty"
+    ],
+    "extraCast": [
+      "Kishore Kumar",
+      "Achyuth",
+      "Achyuth Kumar",
+      "Prakash Thuminad",
+      "Saptami Gowda",
+      "Naveen D Padil"
+    ],
+    "imdbId": "tt15327088"
   },
   "894803": {
     "oscarWinner": false,
     "awards": [],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Hanu Raghavapudi"
+    ],
+    "extraCast": [
+      "Rohini",
+      "Bhumika Chawla",
+      "Gautham Vasudev Menon",
+      "Indukuri Sunil Varma",
+      "Dulquer Salmaan",
+      "Prakash Raj"
+    ],
+    "imdbId": "tt20850406"
   },
   "940721": {
     "oscarWinner": true,
@@ -223,6 +452,18 @@
       "Academy Award for Best Visual Effects"
     ],
     "franchise": null,
-    "contentMeta": null
+    "contentMeta": null,
+    "extraDirectors": [
+      "Takashi Yamazaki"
+    ],
+    "extraCast": [
+      "Ryūnosuke Kamiki",
+      "Hidetaka Yoshioka",
+      "Yuki Yamada",
+      "Kuranosuke Sasaki",
+      "Munetaka Aoki",
+      "Sakura Andō"
+    ],
+    "imdbId": "tt23289160"
   }
 }

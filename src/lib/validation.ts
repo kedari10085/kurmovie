@@ -13,7 +13,7 @@ export const memberReviewSchema = z.object({
   movie_id: z.number().int().positive(),
   stars: z.number().int().min(1).max(5),
   title: z.string().min(2).max(120),
-  body: z.string().min(10).max(2000),
+  body: z.string().min(3).max(2000),
   contains_spoilers: z.boolean().default(false),
 });
 

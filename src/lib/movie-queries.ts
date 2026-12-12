@@ -64,6 +64,10 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
     if (params.year && params.year !== "all") {
       if (params.year === "2020s" && m.release_year < 2020) return false;
       else if (params.year === "2010s" && (m.release_year < 2010 || m.release_year > 2019)) return false;
+      else if (params.year === "2000s" && (m.release_year < 2000 || m.release_year > 2009)) return false;
+      else if (params.year === "1990s" && (m.release_year < 1990 || m.release_year > 1999)) return false;
+      else if (params.year === "1980s" && (m.release_year < 1980 || m.release_year > 1989)) return false;
+      else if (params.year === "pre-1980" && m.release_year >= 1980) return false;
       else if (params.year === "classic" && m.release_year >= 2010) return false;
       else if (/^\d{4}$/.test(params.year) && m.release_year !== Number(params.year)) return false;
     }
@@ -117,6 +121,7 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
       const haystack = [
         m.title,
         m.original_title || "",
+        String(m.release_year),
         m.region,
         m.original_language,
         m.title_type || "",

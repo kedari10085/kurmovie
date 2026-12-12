@@ -102,6 +102,10 @@ async function run() {
   if (!goreJson.count || goreJson.count < 5) {
     throw new Error(`Expected >= 5 Gore advisory films in search, got ${goreJson.count}`);
   }
+  const year2000Json = await (await fetch(`${base}/api/movies?year=2000`)).json();
+  if (!year2000Json.count || year2000Json.count < 2) {
+    throw new Error(`Expected >= 2 films for year=2000, got ${year2000Json.count}`);
+  }
 
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)
   const unauthMcp = await fetch(`${base}/mcp`, {

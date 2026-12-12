@@ -29,7 +29,7 @@ export default async function SearchPage({
           <input
             name="q"
             defaultValue={query}
-            placeholder="Try Telugu, Miyazaki, Sci-Fi, Paddington..."
+            placeholder="Try 2000, 1990s, Oscar, Gore, Kung Fu, Donnie Yen, Telugu..."
             className="w-full rounded-xl border border-[var(--km-border)] bg-[var(--km-bg-elevated)] px-4 py-2.5 text-sm text-[var(--km-text)]"
           />
           <button
@@ -39,6 +39,17 @@ export default async function SearchPage({
             Search
           </button>
         </form>
+        <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
+          {["2020s", "2000", "1990s", "Oscar", "Kung Fu", "Wuxia", "Gore", "18+", "Emotional Romance", "Family Safe"].map((term) => (
+            <Link
+              key={term}
+              href={`/search?q=${encodeURIComponent(term)}`}
+              className="rounded-full border border-[var(--km-border)] bg-[var(--km-bg-card)] px-2.5 py-1 text-[var(--km-text-muted)] hover:border-[var(--km-accent)] hover:text-[var(--km-accent)]"
+            >
+              {term}
+            </Link>
+          ))}
+        </div>
       </div>
 
       {query && (

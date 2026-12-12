@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Award, Bookmark, Check, Sparkles } from "lucide-react";
+import { Award, Bookmark, Check, Sparkles, Star } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { MoviePoster } from "@/components/movies/MoviePoster";
+import { QuickRateButton } from "@/components/movies/QuickRateModal";
 import type { MovieRecord } from "@/types/kurmovie";
 
 interface MovieCardProps {
@@ -16,6 +17,8 @@ interface MovieCardProps {
 export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: MovieCardProps) {
   const [watchlisted, setWatchlisted] = useState(initialWatchlisted);
   const [busy, setBusy] = useState(false);
+  const [audienceAvg, setAudienceAvg] = useState<number | null>(movie.member_rating_avg);
+  const [audienceCount, setAudienceCount] = useState<number>(movie.member_rating_count);
 
   async function toggleWatchlist(e: React.MouseEvent) {
     e.preventDefault();
@@ -42,46 +45,72 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
         <MoviePoster movie={movie} />
       </Link>
 
-      {/* Badges stay strictly beside/below the poster — never overlaid on poster art */}
+      {/* Scores stay strictly below poster; Critic/TMDB rating and Audience rating stay visibly separate */}
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1.5">
         <div className="flex flex-wrap items-center gap-1">
-          {movie.kur_score !== null && (
+          {movie.kur_score !== null ? (
             <Badge tone="gold" className="font-semibold">
-              Kur {movie.kur_score.toFixed(1)}
+              Critic {movie.kur_score.toFixed(1)}
+            </Badge>
+          ) : movie.tmdb_rating !== null ? (
+            <Badge tone="info" className="font-semibold">
+              TMDB {movie.tmdb_rating.toFixed(1)}
+            </Badge>
+          ) : null}
+
+          {audienceAvg !== null && (
+            <Badge tone="emerald">
+              <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+              {audienceAvg} ({audienceCount})
             </Badge>
           )}
+
           {movie.is_rajas_pick && (
             <Badge tone="crimson">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               Pick
             </Badge>
           )}
+
           {movie.is_oscar_winner ? (
             <Badge tone="gold">
               <Award className="h-3 w-3" aria-hidden="true" />
               Oscar
             </Badge>
-          ) : (movie.awards && movie.awards.length > 0 ? (
+          ) : movie.awards && movie.awards.length > 0 ? (
             <Badge tone="info">
               <Award className="h-3 w-3" aria-hidden="true" />
               Award
             </Badge>
-          ) : null)}
+          ) : null}
         </div>
 
-        <button
-          type="button"
-          onClick={toggleWatchlist}
-          disabled={busy}
-          aria-label={watchlisted ? `Remove ${movie.title} from watchlist` : `Add ${movie.title} to watchlist`}
-          className={`inline-flex h-7 w-7 items-center justify-center rounded-full border text-xs transition-colors cursor-pointer ${
-            watchlisted
-              ? "border-[var(--km-accent)] bg-[var(--km-accent)] text-[var(--km-accent-contrast)]"
-              : "border-[var(--km-border)] bg-[var(--km-bg-muted)] text-[var(--km-text-muted)] hover:text-[var(--km-text)]"
-          }`}
-        >
-          {watchlisted ? <Check className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
-        </button>
+        <div className="flex items-center gap-1">
+          <QuickRateButton
+            movieId={movie.id}
+            movieTitle={movie.title}
+            releaseYear={movie.release_year}
+            currentAvg={audienceAvg}
+            currentCount={audienceCount}
+            onRated={(avg, cnt) => {
+              setAudienceAvg(avg);
+              setAudienceCount(cnt);
+            }}
+          />
+          <button
+            type="button"
+            onClick={toggleWatchlist}
+            disabled={busy}
+            aria-label={watchlisted ? `Remove ${movie.title} from watchlist` : `Add ${movie.title} to watchlist`}
+            className={`inline-flex h-7 w-7 items-center justify-center rounded-full border text-xs transition-colors cursor-pointer ${
+              watchlisted
+                ? "border-[var(--km-accent)] bg-[var(--km-accent)] text-[var(--km-accent-contrast)]"
+                : "border-[var(--km-border)] bg-[var(--km-bg-muted)] text-[var(--km-text-muted)] hover:text-[var(--km-text)]"
+            }`}
+          >
+            {watchlisted ? <Check className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}
+          </button>
+        </div>
       </div>
 
       <Link href={`/movies/${movie.slug}`} className="mt-2 block">

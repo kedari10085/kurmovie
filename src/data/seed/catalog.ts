@@ -71,6 +71,9 @@ interface EnrichmentEntry {
   awards?: string[];
   franchise?: string | null;
   contentMeta?: { flags?: string[] } | null;
+  extraDirectors?: string[];
+  extraCast?: string[];
+  imdbId?: string | null;
 }
 
 const ENRICH_BY_TMDB = existingEnrichments as Record<string, EnrichmentEntry>;
@@ -88,6 +91,7 @@ function makeSeedMovie(input: SeedMovieInput): MovieRecord {
   const isOscarWinner = input.is_oscar_winner || Boolean(enrich?.oscarWinner);
   const franchise = input.franchise ?? enrich?.franchise ?? null;
   const pg = input.parental_guide;
+  const decade = `${Math.floor(input.release_year / 10) * 10}s`;
 
   const contentFlags = new Set<string>(input.content_flags || enrich?.contentMeta?.flags || []);
   if (input.age_group === "18+") contentFlags.add("18+");
@@ -95,7 +99,7 @@ function makeSeedMovie(input: SeedMovieInput): MovieRecord {
   if (pg?.scary_scenes === "Strong" || input.genres.includes("Horror")) contentFlags.add("Horror / Scary Scenes");
   if (pg?.romance_adult === "Strong") contentFlags.add("Sexual Content / Adult Romance");
   else if (input.genres.includes("Romance")) contentFlags.add("Romantic Themes");
-  if (["1-3", "4-6", "7-12", "whole-family"].includes(input.age_group)) contentFlags.add("Family / Youth Friendly");
+  if (["1-3", "4-6", "7-12", "whole-family"].includes(input.age_group)) contentFlags.add("Family Safe");
 
   const titleType =
     input.title_type ||
@@ -109,14 +113,38 @@ function makeSeedMovie(input: SeedMovieInput): MovieRecord {
       ? "Romantic Drama"
       : input.genres.slice(0, 2).join(" · ") || "Feature Film");
 
+  const castMembers =
+    input.cast_members.length > 0
+      ? input.cast_members
+      : (enrich?.extraCast || []).map((name, i) => ({
+          id: input.id * 100 + i,
+          name,
+          character: "Lead Cast",
+          order: i,
+        }));
+
+  const crewMembers =
+    input.crew_members.length > 0
+      ? input.crew_members
+      : (enrich?.extraDirectors || []).map((name, i) => ({
+          id: input.id * 10 + i,
+          name,
+          job: "Director",
+          department: "Directing",
+        }));
+
   const tagSet = new Set<string>([
+    String(input.release_year),
+    decade,
     ...input.genres,
     input.region,
     titleType,
     ...contentFlags,
-    ...(isOscarWinner ? ["Oscar Winner"] : []),
+    ...(isOscarWinner ? ["Oscar Winner", "Oscar"] : []),
     ...(awards.length > 0 ? ["International Award"] : []),
     ...(franchise ? [franchise] : []),
+    ...crewMembers.slice(0, 2).map((c) => c.name),
+    ...castMembers.slice(0, 2).map((c) => c.name),
     ...(input.tags || []),
   ]);
 
@@ -127,10 +155,13 @@ function makeSeedMovie(input: SeedMovieInput): MovieRecord {
 
   return {
     ...input,
+    imdb_id: input.imdb_id || enrich?.imdbId || null,
+    cast_members: castMembers,
+    crew_members: crewMembers,
     is_oscar_winner: isOscarWinner,
     title_type: titleType,
     awards,
-    tags: [...tagSet].slice(0, 12),
+    tags: [...tagSet].slice(0, 18),
     content_flags: [...contentFlags],
     highlights,
     franchise,

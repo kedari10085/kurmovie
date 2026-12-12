@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { Award, Film, Flame, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { Award, Film, Flame, Search, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { KurScoreRing } from "@/components/ui/KurScoreRing";
 import { MoviePoster } from "@/components/movies/MoviePoster";
@@ -82,106 +82,103 @@ export default async function HomePage({
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:px-6 sm:py-8">
-      {/* Main Hero Masthead */}
-      <section className="rounded-3xl border border-[var(--km-border)] bg-gradient-to-r from-[var(--km-bg-elevated)] via-[var(--km-bg-card)] to-[var(--km-bg)] px-6 py-7 sm:px-10 sm:py-8">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="space-y-2">
-            <Badge tone="gold">
-              <Award className="h-3 w-3" aria-hidden="true" />
-              Original Cinema Guide &amp; Discovery
-            </Badge>
-            <h1 className="text-4xl font-bold tracking-tight text-[var(--km-text)] sm:text-5xl">
-              Know Your Movies
-            </h1>
-            <p className="max-w-2xl text-sm leading-relaxed text-[var(--km-text-muted)]">
-              Curated film discovery across world and Indian cinema with KurScore ratings, international festival &amp; Oscar honors, franchise links, and clear 18+, gore, horror, and romance content advisories.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/lists/best-100-chinese-movies"
-              className="rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--km-accent)] hover:bg-[var(--km-bg-muted)]"
-            >
-              Best 100 Chinese Movies →
-            </Link>
-            <Link
-              href="/lists/best-100-martial-arts-movies"
-              className="rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--km-accent)] hover:bg-[var(--km-bg-muted)]"
-            >
-              Best 100 Martial Arts Movies →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Spotlight */}
-      {heroMovie && (
-        <section className="relative overflow-hidden rounded-3xl border border-[var(--km-border)] bg-gradient-to-br from-[var(--km-bg-elevated)] via-[var(--km-bg-card)] to-[var(--km-bg)] p-6 sm:p-10">
-          <div className="grid items-center gap-8 md:grid-cols-[1fr_220px]">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="crimson">
-                  <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  Raja&apos;s Spotlight
-                </Badge>
-                <Badge tone="neutral">{heroMovie.region}</Badge>
-                <Badge tone="info">{heroMovie.age_group === "whole-family" ? "Whole Family" : `Age ${heroMovie.age_group}`}</Badge>
-                {heroMovie.is_oscar_winner && <Badge tone="gold">Oscar Winner</Badge>}
-              </div>
-
-              <h2 className="text-3xl font-bold leading-tight text-[var(--km-text)] sm:text-4xl">
-                {heroMovie.title}{" "}
-                <span className="text-xl font-normal text-[var(--km-text-subtle)] sm:text-2xl">
-                  ({heroMovie.release_year})
-                </span>
-              </h2>
-
-              <p className="max-w-2xl text-sm leading-relaxed text-[var(--km-text-muted)] sm:text-base">
-                {heroMovie.synopsis}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-5 pt-1">
-                <KurScoreRing score={heroMovie.kur_score} size="md" />
-                {heroMovie.audience_pulse.is_visible && heroMovie.audience_pulse.smoothed_average && (
-                  <div className="sm:border-l sm:border-[var(--km-border)] sm:pl-4 leading-tight">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[var(--km-info)]">
-                      Audience Pulse
-                    </div>
-                    <div className="text-lg font-bold text-[var(--km-text)]">
-                      {heroMovie.audience_pulse.smoothed_average}/10
-                      <span className="ml-1.5 text-xs font-normal text-[var(--km-text-subtle)]">
-                        ({heroMovie.audience_pulse.total_votes} votes)
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Link
-                  href={`/movies/${heroMovie.slug}`}
-                  className="rounded-xl bg-[var(--km-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--km-accent-contrast)] hover:brightness-110"
-                >
-                  Read Full Review &amp; Guide
-                </Link>
-                <Link
-                  href="/browse"
-                  className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg-elevated)] px-5 py-2.5 text-sm font-medium text-[var(--km-text)] hover:border-[var(--km-border-strong)]"
-                >
-                  Explore All Films
-                </Link>
-              </div>
+      {/* Unified Sleek Cinematic Hero ("Know Your Movies" + Quick Discovery + Spotlight) */}
+      <section className="relative overflow-hidden rounded-3xl border border-[var(--km-border-strong)] bg-gradient-to-br from-[var(--km-bg-elevated)] via-[var(--km-bg-card)] to-[var(--km-bg)] p-6 shadow-xl sm:p-9">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.25fr_0.95fr]">
+          <div className="space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge tone="gold">
+                <Award className="h-3 w-3" aria-hidden="true" />
+                KurMovie Cinema Intelligence
+              </Badge>
+              <Badge tone="info">192 Curated Films</Badge>
             </div>
 
-            <div className="mx-auto w-44 sm:w-52">
-              <Link href={`/movies/${heroMovie.slug}`}>
+            <div>
+              <h1 className="text-4xl font-bold tracking-tight text-[var(--km-text)] sm:text-6xl">
+                Know Your <span className="text-[var(--km-accent)]">Movies</span>
+              </h1>
+              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[var(--km-text-muted)] sm:text-base">
+                Separate Critic (KurScore) and Audience ratings, international festival &amp; Oscar honors, release year tags, and transparent 18+, gore, horror, and romance advisories before you watch.
+              </p>
+            </div>
+
+            <form action="/browse" method="get" className="flex max-w-xl gap-2" role="search">
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--km-text-subtle)]" aria-hidden="true" />
+                <input
+                  type="search"
+                  name="q"
+                  placeholder="Search title, year (e.g. 2000), actor, Oscar, 18+, Gore..."
+                  className="w-full rounded-xl border border-[var(--km-border-strong)] bg-[var(--km-bg)] py-2.5 pl-10 pr-3 text-sm text-[var(--km-text)] placeholder:text-[var(--km-text-subtle)] focus:border-[var(--km-accent)] focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="shrink-0 rounded-xl bg-[var(--km-accent)] px-4 py-2.5 text-sm font-semibold text-[var(--km-accent-contrast)] hover:brightness-110 cursor-pointer"
+              >
+                Search
+              </button>
+            </form>
+
+            <div className="flex flex-wrap gap-2 text-xs">
+              {[
+                { href: "/lists/best-100-chinese-movies", label: "Best 100 Chinese Movies" },
+                { href: "/lists/best-100-martial-arts-movies", label: "Best 100 Martial Arts" },
+                { href: "/browse?award=oscar", label: "Oscar Winners" },
+                { href: "/browse?year=2020s", label: "2020s" },
+                { href: "/browse?year=2000s", label: "2000s" },
+                { href: "/browse?year=1990s", label: "1990s" },
+                { href: "/browse?tag=Gore", label: "18+ & Gore Warnings" },
+              ].map((pill) => (
+                <Link
+                  key={pill.href}
+                  href={pill.href}
+                  className="rounded-full border border-[var(--km-border)] bg-[var(--km-bg-elevated)] px-3 py-1 font-medium text-[var(--km-text-muted)] hover:border-[var(--km-accent)] hover:text-[var(--km-accent)]"
+                >
+                  {pill.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {heroMovie && (
+            <div className="grid items-center gap-4 rounded-2xl border border-[var(--km-border)] bg-[var(--km-bg)]/70 p-4 sm:grid-cols-[1fr_145px]">
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Badge tone="crimson">
+                    <Sparkles className="h-3 w-3" aria-hidden="true" />
+                    Raja&apos;s Spotlight
+                  </Badge>
+                  {heroMovie.is_oscar_winner && <Badge tone="gold">Oscar</Badge>}
+                </div>
+                <h2 className="text-xl font-bold leading-snug text-[var(--km-text)]">
+                  {heroMovie.title}{" "}
+                  <span className="text-sm font-normal text-[var(--km-text-subtle)]">
+                    ({heroMovie.release_year})
+                  </span>
+                </h2>
+                <p className="line-clamp-3 text-xs leading-relaxed text-[var(--km-text-muted)]">
+                  {heroMovie.synopsis}
+                </p>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <KurScoreRing score={heroMovie.kur_score} size="sm" />
+                  <Link
+                    href={`/movies/${heroMovie.slug}`}
+                    className="rounded-xl bg-[var(--km-accent)] px-3.5 py-2 text-xs font-semibold text-[var(--km-accent-contrast)] hover:brightness-110"
+                  >
+                    Read Review &amp; Rate
+                  </Link>
+                </div>
+              </div>
+
+              <Link href={`/movies/${heroMovie.slug}`} className="mx-auto block w-32 sm:w-full">
                 <MoviePoster movie={heroMovie} priority />
               </Link>
             </div>
-          </div>
-        </section>
-      )}
+          )}
+        </div>
+      </section>
 
       {/* One-time Taste Onboarding */}
       <TasteOnboardingCard catalogMovies={movies} initialTaste={taste} />
