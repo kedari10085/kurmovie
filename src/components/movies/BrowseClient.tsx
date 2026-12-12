@@ -185,7 +185,7 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
           className="w-full rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
         >
           <option value="all">All Tags</option>
-          {["Martial Arts", "Wuxia", "Kung Fu", "Samurai", "Muay Thai", "Pencak Silat", "Chinese Cinema", "Hong Kong Cinema", "Horror", "Gore", "Not for Mild Heart", "People's Choice", "Religious Gore", "Banned Film", "Sexual Content", "Emotional Romance", "18+", "Family Safe", "Art House & Festival", "Revenge Saga"].map((t) => (
+          {["Martial Arts", "Wuxia", "Kung Fu", "Samurai", "Muay Thai", "Pencak Silat", "Chinese Cinema", "Hong Kong Cinema", "Horror", "Gore", "Unsettling", "Not for Mild Heart", "People's Choice", "Religious Gore", "Banned Film", "Sexual Content", "Emotional Romance", "18+", "Family Safe", "Art House & Festival", "Revenge Saga"].map((t) => (
             <option key={t} value={t}>{t}</option>
           ))}
         </select>
@@ -289,6 +289,7 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
               className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-1.5 text-xs text-[var(--km-text)]"
             >
               <option value="kurscore">Sort: KurScore</option>
+              <option value="unsettlement">Sort: Most Unsettling (High → Low)</option>
               <option value="banned">Sort: Most Banned Countries</option>
               <option value="gore">Sort: Gore Level (High → Low)</option>
               <option value="pulse">Sort: Audience Pulse</option>

@@ -154,6 +154,18 @@ async function run() {
   if (!horrorListHtml.includes("The Shining") || !horrorListHtml.includes("Psycho")) {
     throw new Error("/lists/best-100-horror-movies missing expected Horror classics");
   }
+  const disturbingListRes = await fetch(`${base}/lists/most-disturbing-and-unsettling-movies`);
+  if (disturbingListRes.status !== 200) {
+    throw new Error(`/lists/most-disturbing-and-unsettling-movies returned HTTP ${disturbingListRes.status}`);
+  }
+  const disturbingListHtml = await disturbingListRes.text();
+  if (!disturbingListHtml.includes("Come and See") || !disturbingListHtml.includes("Unsettling")) {
+    throw new Error("/lists/most-disturbing-and-unsettling-movies missing expected Unsettling titles/badges");
+  }
+  const unsettleSortedJson = await (await fetch(`${base}/api/movies?sort=unsettlement&tag=Unsettling`)).json();
+  if (!unsettleSortedJson.count || unsettleSortedJson.count < 140 || (unsettleSortedJson.movies?.[0]?.unsettlement_level || 0) < 9.8) {
+    throw new Error(`Expected >= 140 Unsettling films with top unsettlement >= 9.8, got ${unsettleSortedJson.count}`);
+  }
 
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)
   const unauthMcp = await fetch(`${base}/mcp`, {

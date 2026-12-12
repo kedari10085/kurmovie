@@ -129,6 +129,9 @@ export default async function MovieDetailPage({
             {typeof movie.gore_level === "number" && (
               <Badge tone="crimson">Gore {movie.gore_level.toFixed(1)}/10</Badge>
             )}
+            {typeof movie.unsettlement_level === "number" && (
+              <Badge tone="violet">Unsettling {movie.unsettlement_level.toFixed(1)}/10</Badge>
+            )}
             {movie.not_for_faint_heart && (
               <Badge tone="crimson">Not for Mild Heart</Badge>
             )}
@@ -270,18 +273,27 @@ export default async function MovieDetailPage({
           )}
 
           {(typeof movie.gore_level === "number" ||
+            typeof movie.unsettlement_level === "number" ||
             movie.not_for_faint_heart ||
             (movie.banned_countries_count ?? 0) > 0 ||
             movie.gore_reason ||
-            movie.ban_reason) && (
+            movie.ban_reason ||
+            movie.unsettlement_reason) && (
             <div className="space-y-2 rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-bold uppercase tracking-wider text-rose-300">
                   {typeof movie.gore_level === "number" && movie.gore_level >= 7.0
-                    ? "Gore, Censorship & Ban Dossier (18+)"
+                    ? "Gore, Unsettlement & Ban Dossier (18+)"
+                    : typeof movie.unsettlement_level === "number"
+                    ? "Unsettlement, Bleakness & Censorship Dossier"
                     : "Global Ban & Censorship Dossier"}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
+                  {typeof movie.unsettlement_level === "number" && (
+                    <Badge tone="violet">
+                      Unsettlement: {movie.unsettlement_level.toFixed(1)} / 10
+                    </Badge>
+                  )}
                   {typeof movie.gore_level === "number" && (
                     <Badge tone="crimson">
                       Gore Intensity: {movie.gore_level.toFixed(1)} / 10
@@ -295,20 +307,28 @@ export default async function MovieDetailPage({
                   )}
                 </div>
               </div>
+              {movie.unsettlement_reason && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-violet-300">Unsettlement / Scar-on-Memory Breakdown: </strong>
+                  {movie.unsettlement_reason}
+                </p>
+              )}
               {movie.ban_reason && (
                 <p className="text-[var(--km-text)]">
                   <strong className="text-red-300">Ban / Censorship Reason: </strong>
                   {movie.ban_reason}
                 </p>
               )}
-              {movie.gore_reason && movie.gore_reason !== movie.ban_reason && (
-                <p className="text-[var(--km-text)]">
-                  <strong className="text-rose-200">
-                    {movie.is_religious_gore ? "Religious / Cult & Gore Context: " : "Gore / Content Breakdown: "}
-                  </strong>
-                  {movie.gore_reason}
-                </p>
-              )}
+              {movie.gore_reason &&
+                movie.gore_reason !== movie.ban_reason &&
+                (!movie.unsettlement_reason || !movie.gore_reason.startsWith(movie.unsettlement_reason)) && (
+                  <p className="text-[var(--km-text)]">
+                    <strong className="text-rose-200">
+                      {movie.is_religious_gore ? "Religious / Cult & Gore Context: " : "Gore / Content Breakdown: "}
+                    </strong>
+                    {movie.gore_reason}
+                  </p>
+                )}
               {(movie.banned_countries_count ?? 0) > 0 && movie.banned_countries && (
                 <p className="text-[var(--km-text)]">
                   <strong className="text-red-300">

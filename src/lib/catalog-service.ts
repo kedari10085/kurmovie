@@ -768,6 +768,7 @@ export async function analyzeRedditGoreMentions(options: {
     const feeds = [
       "https://www.reddit.com/r/Goremovies/hot.json?limit=50&raw_json=1",
       "https://www.reddit.com/search.json?q=banned+movie&sort=relevance&limit=40&raw_json=1",
+      "https://www.reddit.com/search.json?q=most+disturbing+unsettling+movie&sort=relevance&limit=40&raw_json=1",
     ];
     for (const feedUrl of feeds) {
       try {

@@ -93,6 +93,7 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
       if (params.list === "gore" && !(typeof m.gore_level === "number" && m.gore_level > 0)) return false;
       if (params.list === "banned" && !((m.banned_countries_count ?? 0) > 0)) return false;
       if (params.list === "horror-100" && !m.genres.includes("Horror")) return false;
+      if (params.list === "unsettling" && !m.is_unsettling && typeof m.unsettlement_level !== "number") return false;
     }
 
     if (params.award && params.award !== "all") {
@@ -122,12 +123,15 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         if (!m.is_religious_gore) return false;
       } else if (targetTag === "banned film" || targetTag === "banned") {
         if (!((m.banned_countries_count ?? 0) > 0)) return false;
+      } else if (targetTag === "unsettling" || targetTag === "disturbing" || targetTag === "scar on memory") {
+        if (!m.is_unsettling && typeof m.unsettlement_level !== "number") return false;
       } else {
         const tagPool = [
           m.title_type || "",
           m.franchise || "",
           m.gore_reason || "",
           m.ban_reason || "",
+          m.unsettlement_reason || "",
           ...m.genres,
           ...(m.tags || []),
           ...(m.content_flags || []),
@@ -151,10 +155,12 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         m.synopsis,
         m.gore_reason || "",
         m.ban_reason || "",
+        m.unsettlement_reason || "",
         m.not_for_faint_heart ? "not for mild heart" : "",
         m.audience_choice ? "people's choice peoples choice audience choice reddit consensus r/goremovies" : "",
         m.is_religious_gore ? "religious gore cult" : "",
         (m.banned_countries_count ?? 0) > 0 ? "banned film censored" : "",
+        m.is_unsettling || typeof m.unsettlement_level === "number" ? "unsettling disturbing bleak scar on memory" : "",
         ...m.genres,
         ...(m.tags || []),
         ...(m.awards || []),
@@ -173,6 +179,11 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
 
   const sort = params.sort || "kurscore";
   list = [...list].sort((a, b) => {
+    if (sort === "unsettlement") {
+      const diff = (b.unsettlement_level ?? -1) - (a.unsettlement_level ?? -1);
+      if (diff !== 0) return diff;
+      return (b.reddit_mentions ?? 0) - (a.reddit_mentions ?? 0);
+    }
     if (sort === "banned") {
       const diff = (b.banned_countries_count ?? 0) - (a.banned_countries_count ?? 0);
       if (diff !== 0) return diff;

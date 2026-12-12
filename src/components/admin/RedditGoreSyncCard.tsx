@@ -78,7 +78,7 @@ export function RedditGoreSyncCard({ onStatus }: { onStatus?: (msg: string) => v
       </div>
 
       <p className="text-xs text-[var(--km-text-muted)]">
-        Checks public Reddit feeds (<code>r/Goremovies</code> &amp; <code>banned movie</code> discussions) when permitted (or paste thread titles/comments below if Reddit blocks unauthenticated JSON with HTTP 403) and promotes repeated picks (&ge;12 total mentions or &ge;3 repeats) to <strong>People&apos;s Choice ★</strong>.
+        Checks public Reddit feeds (<code>r/Goremovies</code>, <code>banned movie</code>, &amp; <code>most disturbing / unsettling</code> discussions) when permitted (or paste thread titles/comments below if Reddit blocks unauthenticated JSON with HTTP 403) and promotes repeated picks (&ge;12 total mentions or &ge;3 repeats) to <strong>People&apos;s Choice ★</strong>.
       </p>
 
       <label className="flex items-center gap-2 text-xs text-[var(--km-text-muted)]">

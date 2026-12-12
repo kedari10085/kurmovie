@@ -11,6 +11,8 @@ import goreSeed from "./gore-catalog.json";
 import goreEnrichments from "./gore-enrichments.json";
 import bannedHorrorSeed from "./banned-horror-catalog.json";
 import bannedEnrichments from "./banned-enrichments.json";
+import disturbingSeed from "./disturbing-catalog.json";
+import disturbingEnrichments from "./disturbing-enrichments.json";
 
 export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "en", label: "English", tmdb_lang: "en", display_order: 1, min_vote_count: 3000, is_active: true },
@@ -1589,11 +1591,54 @@ function applyBanEnrichment(movie: MovieRecord): MovieRecord {
   };
 }
 
+type DisturbingEnrichmentEntry = {
+  is_unsettling: boolean;
+  unsettlement_level: number;
+  unsettlement_reason: string;
+  reddit_mentions: number;
+  audience_choice: boolean;
+};
+
+const DISTURBING_ENRICH_BY_TMDB = disturbingEnrichments as Record<string, DisturbingEnrichmentEntry>;
+
+function applyDisturbingEnrichment(movie: MovieRecord): MovieRecord {
+  const de = movie.tmdb_id ? DISTURBING_ENRICH_BY_TMDB[String(movie.tmdb_id)] : undefined;
+  if (!de) return movie;
+
+  const contentFlags = new Set<string>(movie.content_flags || []);
+  contentFlags.add("Unsettling / Disturbing");
+  contentFlags.add(`Unsettlement ${de.unsettlement_level.toFixed(1)}/10`);
+  if (de.audience_choice) contentFlags.add("People's Choice");
+
+  const tags = new Set<string>([
+    ...(movie.tags || []),
+    "Unsettling",
+    "Disturbing",
+    "Scar on Memory",
+    ...(de.audience_choice ? ["People's Choice", "Audience Choice", "Reddit Consensus"] : []),
+  ]);
+
+  const highlights = Array.from(new Set([de.unsettlement_reason, ...(movie.highlights || [])]));
+
+  return {
+    ...movie,
+    is_unsettling: true,
+    unsettlement_level: de.unsettlement_level,
+    unsettlement_reason: de.unsettlement_reason,
+    reddit_mentions: Math.max(movie.reddit_mentions || 0, de.reddit_mentions || 0),
+    audience_choice: Boolean(movie.audience_choice || de.audience_choice),
+    content_flags: [...contentFlags],
+    tags: [...tags].slice(0, 22),
+    highlights: highlights.slice(0, 4),
+  };
+}
+
 export const SEED_MOVIES: MovieRecord[] = [
-  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment),
-  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment),
-  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment),
-  ...(bannedHorrorSeed.movies as MovieRecord[]),
+  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment),
+  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment),
+  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment),
+  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment),
+  ...(disturbingSeed.movies as MovieRecord[]),
 ];
 
 const MOVIE_BY_TMDB_ID = new Map<number, MovieRecord>();
@@ -1654,23 +1699,48 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     id: 8,
     slug: "top-100-gore-movies",
     title: "Top 100+ Gore & Extreme Horror Movies (Highest to Lowest)",
-    description: "160 extreme horror and gore features ranked highest to lowest gore intensity with Not for Mild Heart warnings, country ban counts, religious/cult reasons, People's Choice highlights, TMDB w500 posters & trailers (18+).",
+    description: "182 extreme horror, splatter & high-gore disturbing features ranked highest to lowest gore intensity with Not for Mild Heart warnings, country ban counts, religious/cult reasons, People's Choice ★ highlights, TMDB w500 posters & trailers (18+).",
     category: "gore",
     status: "draft",
     version: 1,
     updated_at: "2026-12-12",
-    items: mapTmdbIdsToListItems(bannedHorrorSeed.full_gore_ranked_tmdb_ids as number[]),
+    items: mapTmdbIdsToListItems(
+      Array.from(
+        new Set([
+          ...(bannedHorrorSeed.full_gore_ranked_tmdb_ids as number[]),
+          ...(disturbingSeed.disturbing_high_gore_tmdb_ids as number[]),
+        ])
+      ).sort((tidA, tidB) => {
+        const a = MOVIE_BY_TMDB_ID.get(tidA);
+        const b = MOVIE_BY_TMDB_ID.get(tidB);
+        return (
+          (b?.gore_level ?? -1) - (a?.gore_level ?? -1) ||
+          (b?.reddit_mentions ?? 0) - (a?.reddit_mentions ?? 0)
+        );
+      })
+    ),
   },
   {
     id: 9,
     slug: "most-banned-movies",
     title: "Most Banned & Censored Movies Worldwide (By Country)",
-    description: "97 historically banned, pulled, or refused-classification films worldwide ranked Highest country count to Lowest across Horror, Political, Religious, LGBTQ+, War, Satire, Indian & World Cinema (conjoins with Gore & Horror 100).",
+    description: "98 historically banned, pulled, or refused-classification films worldwide ranked Highest country count to Lowest across Horror, Political, Religious, LGBTQ+, War, Satire, Indian & World Cinema (conjoins with Gore & Horror 100).",
     category: "banned",
     status: "draft",
     version: 1,
     updated_at: "2026-12-12",
-    items: mapTmdbIdsToListItems(bannedHorrorSeed.most_banned_tmdb_ids as number[]),
+    items: mapTmdbIdsToListItems(
+      Array.from(new Set([...(bannedHorrorSeed.most_banned_tmdb_ids as number[]), 123678])).sort(
+        (tidA, tidB) => {
+          const a = MOVIE_BY_TMDB_ID.get(tidA);
+          const b = MOVIE_BY_TMDB_ID.get(tidB);
+          return (
+            (b?.banned_countries_count ?? 0) - (a?.banned_countries_count ?? 0) ||
+            (b?.reddit_mentions ?? 0) - (a?.reddit_mentions ?? 0)
+          );
+        }
+      )
+    ),
   },
   {
     id: 50,
@@ -1682,6 +1752,17 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     version: 1,
     updated_at: "2026-12-12",
     items: mapTmdbIdsToListItems(bannedHorrorSeed.horror_100_tmdb_ids as number[]),
+  },
+  {
+    id: 51,
+    slug: "most-disturbing-and-unsettling-movies",
+    title: "Most Disturbing & Unsettling Movies (Scar on Memory)",
+    description: "156 deeply bleak, psychologically scarring, existential & mind-bending films compiled from Reddit (r/horror, r/movies, r/Letterboxd, r/Film) & world cinema — ranked highest Unsettlement to lowest with People's Choice ★, Gore & Ban attributes.",
+    category: "unsettling",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-12",
+    items: mapTmdbIdsToListItems(disturbingSeed.disturbing_ranked_tmdb_ids as number[]),
   },
   {
     id: 2,
