@@ -9,7 +9,7 @@ import { AudiencePulseWidget } from "@/components/movies/AudiencePulseWidget";
 import { MemberActionsBar } from "@/components/movies/MemberActionsBar";
 import { MemberReviewsSection } from "@/components/movies/MemberReviewsSection";
 import { MovieCard } from "@/components/movies/MovieCard";
-import { MoviePoster } from "@/components/movies/MoviePoster";
+import { MoviePoster, PeoplesChoiceStrip } from "@/components/movies/MoviePoster";
 import { QuickRateButton } from "@/components/movies/QuickRateModal";
 import { TrailerModalButton } from "@/components/movies/TrailerModalButton";
 import { getMemberLists, getMovieReviews } from "@/lib/catalog-service";
@@ -99,6 +99,7 @@ export default async function MovieDetailPage({
       <section className="grid gap-8 rounded-3xl border border-[var(--km-border)] bg-[var(--km-bg-elevated)] p-6 md:grid-cols-[240px_1fr] md:p-8">
         <div>
           <MoviePoster movie={movie} priority />
+          <PeoplesChoiceStrip visible={Boolean(movie.audience_choice)} mentions={movie.reddit_mentions} />
           <p className="mt-2 text-center text-[11px] text-[var(--km-text-subtle)]">
             {movie.poster_image ? movie.poster_image.credit_text : "Title card · TMDB data"}
             {movie.poster_image?.image_source === "itunes" && movie.poster_image.source_link && (
@@ -133,7 +134,7 @@ export default async function MovieDetailPage({
             )}
             {movie.audience_choice && (
               <Badge tone="gold">
-                Audience Choice{movie.reddit_mentions ? ` (${movie.reddit_mentions} mentions)` : ""}
+                People&apos;s Choice ★{movie.reddit_mentions ? ` (${movie.reddit_mentions} mentions)` : ""}
               </Badge>
             )}
             {movie.is_religious_gore && (
@@ -271,20 +272,36 @@ export default async function MovieDetailPage({
           {(typeof movie.gore_level === "number" ||
             movie.not_for_faint_heart ||
             (movie.banned_countries_count ?? 0) > 0 ||
-            movie.gore_reason) && (
+            movie.gore_reason ||
+            movie.ban_reason) && (
             <div className="space-y-2 rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-bold uppercase tracking-wider text-rose-300">
-                  Gore, Censorship &amp; Trigger Dossier (18+)
+                  {typeof movie.gore_level === "number" && movie.gore_level >= 7.0
+                    ? "Gore, Censorship & Ban Dossier (18+)"
+                    : "Global Ban & Censorship Dossier"}
                 </div>
-                {typeof movie.gore_level === "number" && (
-                  <Badge tone="crimson">
-                    Gore Intensity: {movie.gore_level.toFixed(1)} / 10
-                    {movie.not_for_faint_heart ? " · NOT FOR MILD HEART" : ""}
-                  </Badge>
-                )}
+                <div className="flex flex-wrap gap-1.5">
+                  {typeof movie.gore_level === "number" && (
+                    <Badge tone="crimson">
+                      Gore Intensity: {movie.gore_level.toFixed(1)} / 10
+                      {movie.not_for_faint_heart ? " · NOT FOR MILD HEART" : ""}
+                    </Badge>
+                  )}
+                  {(movie.banned_countries_count ?? 0) > 0 && (
+                    <Badge tone="crimson">
+                      Banned in {movie.banned_countries_count} Countr{movie.banned_countries_count === 1 ? "y" : "ies"}
+                    </Badge>
+                  )}
+                </div>
               </div>
-              {movie.gore_reason && (
+              {movie.ban_reason && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-red-300">Ban / Censorship Reason: </strong>
+                  {movie.ban_reason}
+                </p>
+              )}
+              {movie.gore_reason && movie.gore_reason !== movie.ban_reason && (
                 <p className="text-[var(--km-text)]">
                   <strong className="text-rose-200">
                     {movie.is_religious_gore ? "Religious / Cult & Gore Context: " : "Gore / Content Breakdown: "}
@@ -302,7 +319,7 @@ export default async function MovieDetailPage({
               )}
               {movie.audience_choice && (
                 <p className="text-amber-300">
-                  <strong>Audience Choice (r/Goremovies):</strong> Repeatedly cited across community recommendations
+                  <strong>★ People&apos;s Choice (Reddit Consensus):</strong> Repeatedly cited across community discussions
                   {movie.reddit_mentions ? ` (${movie.reddit_mentions} indexed mentions)` : ""}.
                 </p>
               )}

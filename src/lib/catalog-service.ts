@@ -765,32 +765,41 @@ export async function analyzeRedditGoreMentions(options: {
   let livePostsChecked = 0;
 
   if (options.tryLiveFeed !== false) {
-    try {
-      const res = await fetch("https://www.reddit.com/r/Goremovies/hot.json?limit=50&raw_json=1", {
-        headers: {
-          "User-Agent": "kurmovie-catalog-sync/1.0 (+https://kurmovie.com)",
-          Accept: "application/json",
-        },
-        signal: AbortSignal.timeout(5000),
-      });
-      liveHttpStatus = res.status;
-      if (res.ok) {
-        const json = (await res.json()) as {
-          data?: { children?: Array<{ data?: { title?: string; selftext?: string } }> };
-        };
-        const posts = json.data?.children || [];
-        livePostsChecked = posts.length;
-        for (const child of posts) {
-          const t = child.data?.title || "";
-          const b = child.data?.selftext || "";
-          if (t || b) corpusChunks.push(`${t}\n${b}`);
+    const feeds = [
+      "https://www.reddit.com/r/Goremovies/hot.json?limit=50&raw_json=1",
+      "https://www.reddit.com/search.json?q=banned+movie&sort=relevance&limit=40&raw_json=1",
+    ];
+    for (const feedUrl of feeds) {
+      try {
+        const res = await fetch(feedUrl, {
+          headers: {
+            "User-Agent": "kurmovie-catalog-sync/1.0 (+https://kurmovie.com)",
+            Accept: "application/json",
+          },
+          signal: AbortSignal.timeout(4500),
+        });
+        liveHttpStatus = liveHttpStatus ?? res.status;
+        if (res.ok) {
+          const json = (await res.json()) as {
+            data?: { children?: Array<{ data?: { title?: string; selftext?: string } }> };
+          };
+          const posts = json.data?.children || [];
+          livePostsChecked += posts.length;
+          for (const child of posts) {
+            const t = child.data?.title || "";
+            const b = child.data?.selftext || "";
+            if (t || b) corpusChunks.push(`${t}\n${b}`);
+          }
+          liveFeedStatus = "fetched";
+        } else if (liveFeedStatus !== "fetched") {
+          liveFeedStatus = "blocked_or_unavailable";
+          liveHttpStatus = res.status;
         }
-        liveFeedStatus = "fetched";
-      } else {
-        liveFeedStatus = "blocked_or_unavailable";
+      } catch {
+        if (liveFeedStatus !== "fetched") {
+          liveFeedStatus = "blocked_or_unavailable";
+        }
       }
-    } catch {
-      liveFeedStatus = "blocked_or_unavailable";
     }
   }
 
@@ -812,8 +821,7 @@ export async function analyzeRedditGoreMentions(options: {
       let hits = 0;
       for (const name of candidates) {
         const clean = name.trim();
-        // Avoid accidental single-word collisions for <4 char titles unless paired with year or uppercase/title-case match
-        if (clean.length < 4 && !(movie.gore_level && movie.gore_level >= 5)) continue;
+        // Require year/parentheses context for short titles (<4 chars like "M", "Us", "Saw") to prevent false matches
         const pattern =
           clean.length < 4
             ? new RegExp(`\\b${escapeRegex(clean)}\\b(?=.*\\b${movie.release_year}\\b|\\s*\\(${movie.release_year}\\))`, "g")
@@ -832,7 +840,9 @@ export async function analyzeRedditGoreMentions(options: {
           promotedCount++;
         }
         if (movie.audience_choice) {
-          movie.tags = Array.from(new Set([...(movie.tags || []), "Audience Choice", "r/Goremovies"])).slice(0, 22);
+          movie.tags = Array.from(
+            new Set([...(movie.tags || []), "People's Choice", "Audience Choice", "Reddit Consensus"])
+          ).slice(0, 22);
         }
         updatedCount++;
         matched.push({

@@ -128,9 +128,31 @@ async function run() {
   if (!bannedGoreJson.count || bannedGoreJson.count < 20) {
     throw new Error(`Expected >= 20 Banned films, got ${bannedGoreJson.count}`);
   }
-  const audienceGoreJson = await (await fetch(`${base}/api/movies?tag=Audience%20Choice`)).json();
-  if (!audienceGoreJson.count || audienceGoreJson.count < 50) {
-    throw new Error(`Expected >= 50 Audience Choice gore films, got ${audienceGoreJson.count}`);
+  const audienceGoreJson = await (await fetch(`${base}/api/movies?tag=People%27s%20Choice`)).json();
+  if (!audienceGoreJson.count || audienceGoreJson.count < 100) {
+    throw new Error(`Expected >= 100 People's Choice films, got ${audienceGoreJson.count}`);
+  }
+
+  // Most Banned Worldwide & Best 100 Horror list checks
+  const bannedListRes = await fetch(`${base}/lists/most-banned-movies`);
+  if (bannedListRes.status !== 200) {
+    throw new Error(`/lists/most-banned-movies returned HTTP ${bannedListRes.status}`);
+  }
+  const bannedListHtml = await bannedListRes.text();
+  if (!bannedListHtml.includes("Lightyear") || !bannedListHtml.includes("People&#x27;s")) {
+    throw new Error("/lists/most-banned-movies missing expected banned films or People's Choice strip");
+  }
+  const bannedSortedJson = await (await fetch(`${base}/api/movies?sort=banned`)).json();
+  if (!bannedSortedJson.count || (bannedSortedJson.movies?.[0]?.banned_countries_count || 0) < 10) {
+    throw new Error("Expected sort=banned top item to have >= 10 banned countries");
+  }
+  const horrorListRes = await fetch(`${base}/lists/best-100-horror-movies`);
+  if (horrorListRes.status !== 200) {
+    throw new Error(`/lists/best-100-horror-movies returned HTTP ${horrorListRes.status}`);
+  }
+  const horrorListHtml = await horrorListRes.text();
+  if (!horrorListHtml.includes("The Shining") || !horrorListHtml.includes("Psycho")) {
+    throw new Error("/lists/best-100-horror-movies missing expected Horror classics");
   }
 
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)

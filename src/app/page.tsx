@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { Award, Film, Flame, Search, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { Award, Film, Flame, Search, ShieldAlert, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { KurScoreRing } from "@/components/ui/KurScoreRing";
 import { MoviePoster } from "@/components/movies/MoviePoster";
@@ -57,6 +57,8 @@ export default async function HomePage({
   const chinese100List = getEditorialListBySlug("best-100-chinese-movies");
   const martial100List = getEditorialListBySlug("best-100-martial-arts-movies");
   const gore100List = getEditorialListBySlug("top-100-gore-movies");
+  const bannedList = getEditorialListBySlug("most-banned-movies");
+  const horror100List = getEditorialListBySlug("best-100-horror-movies");
   const chineseShowcase = (chinese100List?.items || [])
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
@@ -66,6 +68,14 @@ export default async function HomePage({
     .map((it) => moviesById.get(it.movie_id))
     .filter((m): m is NonNullable<typeof m> => Boolean(m));
   const goreShowcase = (gore100List?.items || [])
+    .slice(0, 12)
+    .map((it) => moviesById.get(it.movie_id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const bannedShowcase = (bannedList?.items || [])
+    .slice(0, 12)
+    .map((it) => moviesById.get(it.movie_id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const horrorShowcase = (horror100List?.items || [])
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
     .filter((m): m is NonNullable<typeof m> => Boolean(m));
@@ -128,13 +138,13 @@ export default async function HomePage({
 
             <div className="flex flex-wrap gap-2 text-xs">
               {[
+                { href: "/lists/most-banned-movies", label: "Most Banned Movies (By Country)" },
+                { href: "/lists/best-100-horror-movies", label: "Best 100 Horror Movies" },
                 { href: "/lists/top-100-gore-movies", label: "Top 100+ Gore Movies" },
                 { href: "/lists/best-100-chinese-movies", label: "Best 100 Chinese Movies" },
                 { href: "/lists/best-100-martial-arts-movies", label: "Best 100 Martial Arts" },
+                { href: "/browse?tag=People%27s%20Choice", label: "★ People's Choice" },
                 { href: "/browse?award=oscar", label: "Oscar Winners" },
-                { href: "/browse?year=2020s", label: "2020s" },
-                { href: "/browse?year=2000s", label: "2000s" },
-                { href: "/browse?year=1990s", label: "1990s" },
                 { href: "/browse?tag=Not%20for%20Mild%20Heart", label: "Not for Mild Heart" },
               ].map((pill) => (
                 <Link
@@ -297,6 +307,24 @@ export default async function HomePage({
         />
       )}
 
+      {bannedShowcase.length > 0 && (
+        <MovieRow
+          title="Most Banned & Censored Movies Globally (By Country Count)"
+          seeAllHref="/lists/most-banned-movies"
+          items={bannedShowcase.map((movie) => ({ movie }))}
+          watchlistIds={watchlistIds}
+        />
+      )}
+
+      {horrorShowcase.length > 0 && (
+        <MovieRow
+          title="Best 100 Horror Movies of All Time — Essentials"
+          seeAllHref="/lists/best-100-horror-movies"
+          items={horrorShowcase.map((movie) => ({ movie }))}
+          watchlistIds={watchlistIds}
+        />
+      )}
+
       {/* Best Of Strip (Section 14) */}
       <section className="rounded-3xl border border-[var(--km-border)] bg-[var(--km-bg-elevated)] p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -313,7 +341,9 @@ export default async function HomePage({
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { href: "/lists/top-100-gore-movies", title: "Top 100+ Gore Movies", sub: "144 extreme picks (High → Low), r/Goremovies & bans", Icon: Flame },
+            { href: "/lists/most-banned-movies", title: "Most Banned Movies Globally", sub: "97 films ranked by country bans (Religious, Political, Horror & More)", Icon: ShieldAlert },
+            { href: "/lists/best-100-horror-movies", title: "Best 100 Horror Movies", sub: "100 classic, folk, supernatural, Asian & gore horror icons", Icon: Flame },
+            { href: "/lists/top-100-gore-movies", title: "Top 100+ Gore Movies", sub: "160 extreme picks (High → Low), ★ People's Choice & bans", Icon: Flame },
             { href: "/lists/best-100-chinese-movies", title: "Best 100 Chinese Movies", sub: "Mainland, Hong Kong & Taiwan classics", Icon: Award },
             { href: "/lists/best-100-martial-arts-movies", title: "Best 100 Martial Arts Movies", sub: "Wuxia, Kung Fu, Samurai & action canons", Icon: Flame },
             { href: "/lists/kurmovie-100", title: "KurMovie 100", sub: "All-time draft across languages", Icon: Film },

@@ -148,6 +148,7 @@ export interface MovieRecord {
   banned_countries_count?: number;
   banned_countries?: string[];
   gore_reason?: string | null;
+  ban_reason?: string | null;
   is_religious_gore?: boolean;
   poster_image: MovieImageRecord | null;
   backdrop_image: MovieImageRecord | null;

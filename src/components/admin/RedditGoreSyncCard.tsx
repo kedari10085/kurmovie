@@ -71,14 +71,14 @@ export function RedditGoreSyncCard({ onStatus }: { onStatus?: (msg: string) => v
         <div className="flex items-center gap-2">
           <Flame className="h-4 w-4 text-rose-400" aria-hidden="true" />
           <h3 className="text-sm font-bold text-[var(--km-text)]">
-            r/Goremovies Mention Scanner &amp; Audience Choice Promoter
+            Reddit Scanner &amp; ★ People&apos;s Choice Promoter (r/Goremovies &amp; Banned Films)
           </h3>
         </div>
         <Badge tone="crimson">Community Signal</Badge>
       </div>
 
       <p className="text-xs text-[var(--km-text-muted)]">
-        Checks public <code>r/Goremovies</code> feed when permitted (if Reddit blocks unauthenticated JSON with HTTP 403, paste post titles/comments below) and promotes repeatedly mentioned films (&ge;12 total mentions or &ge;3 thread repeats) to <strong>Audience Choice</strong>.
+        Checks public Reddit feeds (<code>r/Goremovies</code> &amp; <code>banned movie</code> discussions) when permitted (or paste thread titles/comments below if Reddit blocks unauthenticated JSON with HTTP 403) and promotes repeated picks (&ge;12 total mentions or &ge;3 repeats) to <strong>People&apos;s Choice ★</strong>.
       </p>
 
       <label className="flex items-center gap-2 text-xs text-[var(--km-text-muted)]">
@@ -87,20 +87,20 @@ export function RedditGoreSyncCard({ onStatus }: { onStatus?: (msg: string) => v
           checked={tryLiveFeed}
           onChange={(e) => setTryLiveFeed(e.target.checked)}
         />
-        Attempt live check on r/Goremovies/hot.json (respects Reddit HTTP responses without bypassing blocks)
+        Attempt live check on r/Goremovies &amp; Reddit banned-movie search JSON (respects HTTP responses without bypassing blocks)
       </label>
 
       <textarea
         rows={4}
         value={rawText}
         onChange={(e) => setRawText(e.target.value)}
-        placeholder="Paste r/Goremovies thread titles or comments here (e.g. 'Martyrs, The Sadness, Terrifier 2, Braindead, Bone Tomahawk, Martyrs again...')"
+        placeholder="Paste Reddit banned movie or gore thread titles/comments here (e.g. 'Cannibal Holocaust, A Clockwork Orange, Lightyear, Martyrs, Life of Brian...')"
         className="w-full rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
       />
 
       <Button type="submit" size="sm" disabled={busy}>
         <RefreshCw className={`h-3.5 w-3.5 ${busy ? "animate-spin" : ""}`} aria-hidden="true" />
-        {busy ? "Scanning r/Goremovies Signals..." : "Scan & Promote Audience Choice"}
+        {busy ? "Scanning Reddit Signals..." : "Scan & Promote People's Choice ★"}
       </Button>
 
       {summary && (
@@ -130,7 +130,7 @@ export function RedditGoreSyncCard({ onStatus }: { onStatus?: (msg: string) => v
 
           {summary.top_audience_choice_titles.length > 0 && (
             <div className="space-y-1">
-              <div className="font-semibold text-[var(--km-text)]">Top Audience Choice Leaderboard:</div>
+              <div className="font-semibold text-[var(--km-text)]">Top People&apos;s Choice ★ Leaderboard:</div>
               <div className="text-[11px] text-[var(--km-text-muted)]">
                 {summary.top_audience_choice_titles
                   .slice(0, 10)

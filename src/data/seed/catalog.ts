@@ -9,6 +9,8 @@ import curatedSeed from "./curated-100.json";
 import existingEnrichments from "./existing-enrichments.json";
 import goreSeed from "./gore-catalog.json";
 import goreEnrichments from "./gore-enrichments.json";
+import bannedHorrorSeed from "./banned-horror-catalog.json";
+import bannedEnrichments from "./banned-enrichments.json";
 
 export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "en", label: "English", tmdb_lang: "en", display_order: 1, min_vote_count: 3000, is_active: true },
@@ -1539,10 +1541,59 @@ function applyGoreEnrichment(movie: MovieRecord): MovieRecord {
   };
 }
 
+type BanEnrichmentEntry = {
+  banned_countries_count: number;
+  banned_countries: string[];
+  ban_reason: string;
+  reddit_mentions: number;
+  audience_choice: boolean;
+  is_religious_gore?: boolean;
+};
+
+const BAN_ENRICH_BY_TMDB = bannedEnrichments as Record<string, BanEnrichmentEntry>;
+
+function applyBanEnrichment(movie: MovieRecord): MovieRecord {
+  const be = movie.tmdb_id ? BAN_ENRICH_BY_TMDB[String(movie.tmdb_id)] : undefined;
+  if (!be) return movie;
+
+  const contentFlags = new Set<string>(movie.content_flags || []);
+  if (be.banned_countries_count > 0) {
+    contentFlags.add(`Banned/Censored (${be.banned_countries_count})`);
+  }
+  if (be.audience_choice) contentFlags.add("People's Choice");
+  if (be.is_religious_gore) contentFlags.add("Religious / Cult Theme");
+
+  const tags = new Set<string>([
+    ...(movie.tags || []),
+    "Banned Film",
+    ...be.banned_countries.map((c) => c.replace(/\s*\(.*\)/, "")),
+    ...(be.audience_choice ? ["People's Choice", "Audience Choice", "Reddit Consensus"] : []),
+    ...(be.is_religious_gore ? ["Religious Gore", "Religious / Cult"] : []),
+  ]);
+
+  const highlights = Array.from(
+    new Set([be.ban_reason, ...(movie.highlights || [])])
+  );
+
+  return {
+    ...movie,
+    banned_countries_count: be.banned_countries_count,
+    banned_countries: be.banned_countries,
+    ban_reason: be.ban_reason,
+    reddit_mentions: Math.max(movie.reddit_mentions || 0, be.reddit_mentions || 0),
+    audience_choice: Boolean(movie.audience_choice || be.audience_choice),
+    is_religious_gore: Boolean(movie.is_religious_gore || be.is_religious_gore),
+    content_flags: [...contentFlags],
+    tags: [...tags].slice(0, 22),
+    highlights: highlights.slice(0, 4),
+  };
+}
+
 export const SEED_MOVIES: MovieRecord[] = [
-  ...CORE_SEED_MOVIES.map(applyGoreEnrichment),
-  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment),
-  ...(goreSeed.movies as MovieRecord[]),
+  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment),
+  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment),
+  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment),
+  ...(bannedHorrorSeed.movies as MovieRecord[]),
 ];
 
 const MOVIE_BY_TMDB_ID = new Map<number, MovieRecord>();
@@ -1603,12 +1654,34 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     id: 8,
     slug: "top-100-gore-movies",
     title: "Top 100+ Gore & Extreme Horror Movies (Highest to Lowest)",
-    description: "144 extreme horror and gore features ranked highest to lowest gore intensity with Not for Mild Heart warnings, country ban counts, religious/cult reasons, r/Goremovies Audience Choice highlights, TMDB w500 posters & trailers (18+).",
+    description: "160 extreme horror and gore features ranked highest to lowest gore intensity with Not for Mild Heart warnings, country ban counts, religious/cult reasons, People's Choice highlights, TMDB w500 posters & trailers (18+).",
     category: "gore",
     status: "draft",
     version: 1,
     updated_at: "2026-12-12",
-    items: mapTmdbIdsToListItems(goreSeed.gore_ranked_tmdb_ids as number[]),
+    items: mapTmdbIdsToListItems(bannedHorrorSeed.full_gore_ranked_tmdb_ids as number[]),
+  },
+  {
+    id: 9,
+    slug: "most-banned-movies",
+    title: "Most Banned & Censored Movies Worldwide (By Country)",
+    description: "97 historically banned, pulled, or refused-classification films worldwide ranked Highest country count to Lowest across Horror, Political, Religious, LGBTQ+, War, Satire, Indian & World Cinema (conjoins with Gore & Horror 100).",
+    category: "banned",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-12",
+    items: mapTmdbIdsToListItems(bannedHorrorSeed.most_banned_tmdb_ids as number[]),
+  },
+  {
+    id: 50,
+    slug: "best-100-horror-movies",
+    title: "Best 100 Horror Movies of All Time",
+    description: "100 essential psychological, folk, supernatural, sci-fi, slasher, Indian & Asian horror masterpieces (conjoins with Top 100+ Gore & Most Banned lists, zero duplicate catalog entries).",
+    category: "horror-100",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-12",
+    items: mapTmdbIdsToListItems(bannedHorrorSeed.horror_100_tmdb_ids as number[]),
   },
   {
     id: 2,

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Star } from "lucide-react";
 import { useState } from "react";
 import type { MovieRecord } from "@/types/kurmovie";
 
@@ -61,6 +62,38 @@ export function MoviePoster({ movie, priority = false, className = "" }: MoviePo
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * Signature Amazon's-Choice-style banner rendered strictly below/at the end of
+ * the poster frame (never overlaying the TMDB artwork) with a filled star mark.
+ */
+export function PeoplesChoiceStrip({
+  visible,
+  mentions,
+}: {
+  visible?: boolean;
+  mentions?: number;
+}) {
+  if (!visible) return null;
+  return (
+    <div
+      className="mt-1 flex items-center justify-between gap-1.5 rounded-lg border border-amber-400/50 bg-[#0f172a] px-2.5 py-1 text-[10px] font-bold tracking-wide text-white shadow-xs"
+      title={
+        mentions
+          ? `People's Choice · Repeatedly recommended across ${mentions} community discussions`
+          : "People's Choice"
+      }
+    >
+      <span className="truncate">
+        People&apos;s <span className="text-amber-400">Choice</span>
+        {typeof mentions === "number" && mentions > 0 ? (
+          <span className="ml-1 font-normal text-slate-300">({mentions})</span>
+        ) : null}
+      </span>
+      <Star className="h-3 w-3 shrink-0 fill-amber-400 text-amber-400" aria-hidden="true" />
     </div>
   );
 }

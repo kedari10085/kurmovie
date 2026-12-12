@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Award, Bookmark, Check, Sparkles, Star } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { MoviePoster } from "@/components/movies/MoviePoster";
+import { MoviePoster, PeoplesChoiceStrip } from "@/components/movies/MoviePoster";
 import { QuickRateButton } from "@/components/movies/QuickRateModal";
 import type { MovieRecord } from "@/types/kurmovie";
 
@@ -43,6 +43,7 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
     <article className="group flex w-full flex-col rounded-2xl border border-[var(--km-border)] bg-[var(--km-bg-card)] p-2.5 transition-transform duration-150 hover:-translate-y-0.5 hover:border-[var(--km-border-strong)]">
       <Link href={`/movies/${movie.slug}`} className="block">
         <MoviePoster movie={movie} />
+        <PeoplesChoiceStrip visible={Boolean(movie.audience_choice)} />
       </Link>
 
       {/* Scores stay strictly below poster; Critic/TMDB rating and Audience rating stay visibly separate */}
@@ -76,10 +77,6 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
             <Badge tone="crimson" className="font-semibold">
               Gore {movie.gore_level.toFixed(1)}/10
             </Badge>
-          )}
-
-          {movie.audience_choice && (
-            <Badge tone="gold">Audience Choice</Badge>
           )}
 
           {movie.is_oscar_winner ? (

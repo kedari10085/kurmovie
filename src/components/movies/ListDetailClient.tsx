@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { Award, Search, Share2, Star } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { KurScoreRing } from "@/components/ui/KurScoreRing";
-import { MoviePoster } from "@/components/movies/MoviePoster";
+import { MoviePoster, PeoplesChoiceStrip } from "@/components/movies/MoviePoster";
 import { QuickRateButton } from "@/components/movies/QuickRateModal";
 import { TrailerModalButton } from "@/components/movies/TrailerModalButton";
 import type { EditorialListRecord, MovieRecord } from "@/types/kurmovie";
@@ -65,6 +65,7 @@ export function ListDetailClient({
             m.title_type || "",
             m.franchise || "",
             m.gore_reason || "",
+            m.ban_reason || "",
             ...m.genres,
             ...(m.awards || []),
             ...(m.tags || []),
@@ -159,7 +160,7 @@ export function ListDetailClient({
             <option value="award">International Award Winners</option>
             <option value="18+">Adults 18+</option>
             <option value="mild-heart">Not for Mild Heart</option>
-            <option value="audience-choice">Audience Choice (r/Goremovies)</option>
+            <option value="audience-choice">★ People&apos;s Choice (Reddit)</option>
             <option value="religious">Religious / Cult Gore</option>
             <option value="banned">Banned / Censored Films</option>
             <option value="gore">Gore / Violence Warning</option>
@@ -175,8 +176,8 @@ export function ListDetailClient({
           >
             <option value="rank">Order: List Rank</option>
             <option value="gore">Sort: Gore Level (High → Low)</option>
-            <option value="mentions">Sort: r/Goremovies Mentions</option>
-            <option value="banned">Sort: Most Country Bans</option>
+            <option value="mentions">Sort: Reddit Mentions (People&apos;s Choice)</option>
+            <option value="banned">Sort: Most Banned Countries</option>
             <option value="rating">Sort: Highest Rated</option>
           </select>
 
@@ -215,6 +216,7 @@ export function ListDetailClient({
 
             <Link href={`/movies/${movie.slug}`} className="w-24">
               <MoviePoster movie={movie} />
+              <PeoplesChoiceStrip visible={Boolean(movie.audience_choice)} />
             </Link>
 
             <div className="space-y-2">
@@ -246,11 +248,11 @@ export function ListDetailClient({
                 )}
                 {movie.audience_choice && (
                   <Badge tone="gold">
-                    Audience Choice{movie.reddit_mentions ? ` (${movie.reddit_mentions})` : ""}
+                    People&apos;s Choice ★{movie.reddit_mentions ? ` (${movie.reddit_mentions})` : ""}
                   </Badge>
                 )}
                 {movie.is_religious_gore && (
-                  <Badge tone="gold">Religious / Cult Gore</Badge>
+                  <Badge tone="gold">Religious / Cult</Badge>
                 )}
                 {(movie.banned_countries_count ?? 0) > 0 && (
                   <Badge tone="crimson">
@@ -275,10 +277,16 @@ export function ListDetailClient({
                   Why watch: {movie.highlights[0]}
                 </p>
               )}
-              {(movie.gore_reason || (movie.banned_countries && movie.banned_countries.length > 0)) && (
+              {(movie.ban_reason || movie.gore_reason || (movie.banned_countries && movie.banned_countries.length > 0)) && (
                 <div className="rounded-xl border border-rose-500/25 bg-rose-500/5 px-3 py-2 text-[11px] text-[var(--km-text-muted)]">
-                  {movie.gore_reason && (
+                  {movie.ban_reason && (
                     <div>
+                      <strong className="text-red-300">Ban / Censorship Reason: </strong>
+                      {movie.ban_reason}
+                    </div>
+                  )}
+                  {movie.gore_reason && movie.gore_reason !== movie.ban_reason && (
+                    <div className={movie.ban_reason ? "mt-0.5" : ""}>
                       <strong className="text-rose-300">
                         {movie.is_religious_gore ? "Religious / Gore Trigger: " : "Gore Intensity Reason: "}
                       </strong>
