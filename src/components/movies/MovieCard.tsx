@@ -85,6 +85,12 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
             </Badge>
           )}
 
+          {typeof movie.visual_beauty_score === "number" && (
+            <Badge tone="teal" className="font-semibold">
+              Breathtaking {movie.visual_beauty_score.toFixed(1)}/10
+            </Badge>
+          )}
+
           {movie.is_oscar_winner ? (
             <Badge tone="gold">
               <Award className="h-3 w-3" aria-hidden="true" />

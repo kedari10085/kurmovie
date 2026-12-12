@@ -94,6 +94,12 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
       if (params.list === "banned" && !((m.banned_countries_count ?? 0) > 0)) return false;
       if (params.list === "horror-100" && !m.genres.includes("Horror")) return false;
       if (params.list === "unsettling" && !m.is_unsettling && typeof m.unsettlement_level !== "number") return false;
+      if (
+        (params.list === "breathtaking" || params.list === "visual-beauty") &&
+        !m.is_breathtaking &&
+        typeof m.visual_beauty_score !== "number"
+      )
+        return false;
     }
 
     if (params.award && params.award !== "all") {
@@ -125,6 +131,14 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         if (!((m.banned_countries_count ?? 0) > 0)) return false;
       } else if (targetTag === "unsettling" || targetTag === "disturbing" || targetTag === "scar on memory") {
         if (!m.is_unsettling && typeof m.unsettlement_level !== "number") return false;
+      } else if (
+        targetTag === "breathtaking" ||
+        targetTag === "visual beauty" ||
+        targetTag === "visually stunning" ||
+        targetTag === "cinematography" ||
+        targetTag === "every frame a painting"
+      ) {
+        if (!m.is_breathtaking && typeof m.visual_beauty_score !== "number") return false;
       } else {
         const tagPool = [
           m.title_type || "",
@@ -132,6 +146,7 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
           m.gore_reason || "",
           m.ban_reason || "",
           m.unsettlement_reason || "",
+          m.visual_beauty_reason || "",
           ...m.genres,
           ...(m.tags || []),
           ...(m.content_flags || []),
@@ -156,11 +171,15 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         m.gore_reason || "",
         m.ban_reason || "",
         m.unsettlement_reason || "",
+        m.visual_beauty_reason || "",
         m.not_for_faint_heart ? "not for mild heart" : "",
         m.audience_choice ? "people's choice peoples choice audience choice reddit consensus r/goremovies" : "",
         m.is_religious_gore ? "religious gore cult" : "",
         (m.banned_countries_count ?? 0) > 0 ? "banned film censored" : "",
         m.is_unsettling || typeof m.unsettlement_level === "number" ? "unsettling disturbing bleak scar on memory" : "",
+        m.is_breathtaking || typeof m.visual_beauty_score === "number"
+          ? "breathtaking beautiful visually stunning cinematography every frame a painting"
+          : "",
         ...m.genres,
         ...(m.tags || []),
         ...(m.awards || []),
@@ -179,6 +198,13 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
 
   const sort = params.sort || "kurscore";
   list = [...list].sort((a, b) => {
+    if (sort === "breathtaking" || sort === "visual") {
+      const diff = (b.visual_beauty_score ?? -1) - (a.visual_beauty_score ?? -1);
+      if (diff !== 0) return diff;
+      const mDiff = (b.reddit_mentions ?? 0) - (a.reddit_mentions ?? 0);
+      if (mDiff !== 0) return mDiff;
+      return (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0);
+    }
     if (sort === "unsettlement") {
       const diff = (b.unsettlement_level ?? -1) - (a.unsettlement_level ?? -1);
       if (diff !== 0) return diff;

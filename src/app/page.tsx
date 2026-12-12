@@ -60,6 +60,7 @@ export default async function HomePage({
   const bannedList = getEditorialListBySlug("most-banned-movies");
   const horror100List = getEditorialListBySlug("best-100-horror-movies");
   const disturbingList = getEditorialListBySlug("most-disturbing-and-unsettling-movies");
+  const breathtakingList = getEditorialListBySlug("most-beautiful-and-breathtaking-movies");
   const chineseShowcase = (chinese100List?.items || [])
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
@@ -81,6 +82,10 @@ export default async function HomePage({
     .map((it) => moviesById.get(it.movie_id))
     .filter((m): m is NonNullable<typeof m> => Boolean(m));
   const disturbingShowcase = (disturbingList?.items || [])
+    .slice(0, 12)
+    .map((it) => moviesById.get(it.movie_id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const breathtakingShowcase = (breathtakingList?.items || [])
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
     .filter((m): m is NonNullable<typeof m> => Boolean(m));
@@ -143,6 +148,7 @@ export default async function HomePage({
 
             <div className="flex flex-wrap gap-2 text-xs">
               {[
+                { href: "/lists/most-beautiful-and-breathtaking-movies", label: "Most Beautiful & Breathtaking" },
                 { href: "/lists/most-disturbing-and-unsettling-movies", label: "Most Disturbing & Unsettling" },
                 { href: "/lists/most-banned-movies", label: "Most Banned Movies (By Country)" },
                 { href: "/lists/best-100-horror-movies", label: "Best 100 Horror Movies" },
@@ -150,6 +156,7 @@ export default async function HomePage({
                 { href: "/lists/best-100-chinese-movies", label: "Best 100 Chinese Movies" },
                 { href: "/lists/best-100-martial-arts-movies", label: "Best 100 Martial Arts" },
                 { href: "/browse?tag=People%27s%20Choice", label: "★ People's Choice" },
+                { href: "/browse?tag=Breathtaking", label: "Breathtaking Visuals" },
                 { href: "/browse?tag=Unsettling", label: "Unsettling / Bleak" },
               ].map((pill) => (
                 <Link
@@ -330,6 +337,15 @@ export default async function HomePage({
         />
       )}
 
+      {breathtakingShowcase.length > 0 && (
+        <MovieRow
+          title="Most Beautiful & Breathtaking Cinema — Every Frame a Painting"
+          seeAllHref="/lists/most-beautiful-and-breathtaking-movies"
+          items={breathtakingShowcase.map((movie) => ({ movie }))}
+          watchlistIds={watchlistIds}
+        />
+      )}
+
       {disturbingShowcase.length > 0 && (
         <MovieRow
           title="Most Disturbing & Unsettling Movies — Scar on Memory"
@@ -355,6 +371,7 @@ export default async function HomePage({
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
+            { href: "/lists/most-beautiful-and-breathtaking-movies", title: "Most Beautiful & Breathtaking", sub: "191 painterly, breathtaking & cinematography icons", Icon: Sparkles },
             { href: "/lists/most-disturbing-and-unsettling-movies", title: "Most Disturbing & Unsettling", sub: "156 scar-on-memory bleak, psychological & extreme picks", Icon: ShieldAlert },
             { href: "/lists/most-banned-movies", title: "Most Banned Movies Globally", sub: "98 films ranked by country bans (Religious, Political, Horror & More)", Icon: ShieldAlert },
             { href: "/lists/best-100-horror-movies", title: "Best 100 Horror Movies", sub: "100 classic, folk, supernatural, Asian & gore horror icons", Icon: Flame },

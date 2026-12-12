@@ -18,6 +18,8 @@
   --km-secondary-soft: rgba(217, 59, 78, 0.16);
   --km-emerald: #22c55e;
   --km-info: #38bdf8;
+  --km-teal: #2dd4bf;
+  --km-teal-soft: rgba(45, 212, 191, 0.14);
 
   /* Kids Friendly Accents */
   --km-kids-accent: #f59e0b;
@@ -47,6 +49,8 @@
   --km-secondary-soft: rgba(190, 18, 60, 0.1);
   --km-emerald: #15803d;
   --km-info: #0369a1;
+  --km-teal: #0f766e;
+  --km-teal-soft: rgba(15, 118, 110, 0.12);
 
   --km-kids-accent: #d97706;
   --km-kids-mint: #059669;

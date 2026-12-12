@@ -132,6 +132,9 @@ export default async function MovieDetailPage({
             {typeof movie.unsettlement_level === "number" && (
               <Badge tone="violet">Unsettling {movie.unsettlement_level.toFixed(1)}/10</Badge>
             )}
+            {typeof movie.visual_beauty_score === "number" && (
+              <Badge tone="teal">Breathtaking {movie.visual_beauty_score.toFixed(1)}/10</Badge>
+            )}
             {movie.not_for_faint_heart && (
               <Badge tone="crimson">Not for Mild Heart</Badge>
             )}
@@ -258,7 +261,16 @@ export default async function MovieDetailPage({
                 {movie.content_flags && movie.content_flags.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {movie.content_flags.map((cf) => (
-                      <Badge key={cf} tone={/18\+|gore|horror|sex|nc-17/i.test(cf) ? "crimson" : "neutral"}>
+                      <Badge
+                        key={cf}
+                        tone={
+                          /18\+|gore|horror|sex|nc-17/i.test(cf)
+                            ? "crimson"
+                            : /breathtaking|visual masterpiece/i.test(cf)
+                            ? "teal"
+                            : "neutral"
+                        }
+                      >
                         {cf}
                       </Badge>
                     ))}
@@ -270,6 +282,27 @@ export default async function MovieDetailPage({
             <p className="rounded-xl bg-[var(--km-bg-muted)] px-3.5 py-2.5 text-xs text-[var(--km-text-muted)]">
               <strong className="text-[var(--km-text)]">Age Suitability:</strong> {movie.age_suitability_note}
             </p>
+          )}
+
+          {(typeof movie.visual_beauty_score === "number" || movie.visual_beauty_reason) && (
+            <div className="space-y-2 rounded-2xl border border-teal-500/35 bg-[var(--km-teal-soft)] p-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold uppercase tracking-wider text-[var(--km-teal)]">
+                  Cinematography &amp; Visual Craft Highlights
+                </div>
+                {typeof movie.visual_beauty_score === "number" && (
+                  <Badge tone="teal">
+                    Visual Beauty: {movie.visual_beauty_score.toFixed(1)} / 10
+                  </Badge>
+                )}
+              </div>
+              {movie.visual_beauty_reason && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-[var(--km-teal)]">Every-Frame-a-Painting Craft: </strong>
+                  {movie.visual_beauty_reason}
+                </p>
+              )}
+            </div>
           )}
 
           {(typeof movie.gore_level === "number" ||

@@ -166,6 +166,18 @@ async function run() {
   if (!unsettleSortedJson.count || unsettleSortedJson.count < 140 || (unsettleSortedJson.movies?.[0]?.unsettlement_level || 0) < 9.8) {
     throw new Error(`Expected >= 140 Unsettling films with top unsettlement >= 9.8, got ${unsettleSortedJson.count}`);
   }
+  const visualListRes = await fetch(`${base}/lists/most-beautiful-and-breathtaking-movies`);
+  if (visualListRes.status !== 200) {
+    throw new Error(`/lists/most-beautiful-and-breathtaking-movies returned HTTP ${visualListRes.status}`);
+  }
+  const visualListHtml = await visualListRes.text();
+  if (!visualListHtml.includes("The Fall") || !visualListHtml.includes("Breathtaking")) {
+    throw new Error("/lists/most-beautiful-and-breathtaking-movies missing expected Visual Beauty titles/badges");
+  }
+  const visualSortedJson = await (await fetch(`${base}/api/movies?sort=breathtaking&tag=Breathtaking`)).json();
+  if (!visualSortedJson.count || visualSortedJson.count < 180 || (visualSortedJson.movies?.[0]?.visual_beauty_score || 0) < 9.9) {
+    throw new Error(`Expected >= 180 Breathtaking films with top score >= 9.9, got ${visualSortedJson.count}`);
+  }
 
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)
   const unauthMcp = await fetch(`${base}/mcp`, {

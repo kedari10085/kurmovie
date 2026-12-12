@@ -13,6 +13,8 @@ import bannedHorrorSeed from "./banned-horror-catalog.json";
 import bannedEnrichments from "./banned-enrichments.json";
 import disturbingSeed from "./disturbing-catalog.json";
 import disturbingEnrichments from "./disturbing-enrichments.json";
+import visualSeed from "./visual-beauty-catalog.json";
+import visualEnrichments from "./visual-beauty-enrichments.json";
 
 export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "en", label: "English", tmdb_lang: "en", display_order: 1, min_vote_count: 3000, is_active: true },
@@ -1633,12 +1635,57 @@ function applyDisturbingEnrichment(movie: MovieRecord): MovieRecord {
   };
 }
 
+type VisualEnrichmentEntry = {
+  is_breathtaking: boolean;
+  visual_beauty_score: number;
+  visual_beauty_reason: string;
+  reddit_mentions: number;
+  audience_choice: boolean;
+};
+
+const VISUAL_ENRICH_BY_TMDB = visualEnrichments as Record<string, VisualEnrichmentEntry>;
+
+function applyVisualEnrichment(movie: MovieRecord): MovieRecord {
+  const ve = movie.tmdb_id ? VISUAL_ENRICH_BY_TMDB[String(movie.tmdb_id)] : undefined;
+  if (!ve) return movie;
+
+  const contentFlags = new Set<string>(movie.content_flags || []);
+  contentFlags.add("Visual Masterpiece");
+  contentFlags.add(`Breathtaking ${ve.visual_beauty_score.toFixed(1)}/10`);
+  if (ve.audience_choice) contentFlags.add("People's Choice");
+
+  const tags = new Set<string>([
+    ...(movie.tags || []),
+    "Breathtaking",
+    "Visual Beauty",
+    "Visually Stunning",
+    "Cinematography",
+    "Every Frame a Painting",
+    ...(ve.audience_choice ? ["People's Choice", "Audience Choice", "Reddit Consensus"] : []),
+  ]);
+
+  const highlights = Array.from(new Set([...(movie.highlights || []), ve.visual_beauty_reason]));
+
+  return {
+    ...movie,
+    is_breathtaking: true,
+    visual_beauty_score: ve.visual_beauty_score,
+    visual_beauty_reason: ve.visual_beauty_reason,
+    reddit_mentions: Math.max(movie.reddit_mentions || 0, ve.reddit_mentions || 0),
+    audience_choice: Boolean(movie.audience_choice || ve.audience_choice),
+    content_flags: [...contentFlags],
+    tags: [...tags].slice(0, 22),
+    highlights: highlights.slice(0, 4),
+  };
+}
+
 export const SEED_MOVIES: MovieRecord[] = [
-  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment),
-  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment),
-  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment),
-  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment),
-  ...(disturbingSeed.movies as MovieRecord[]),
+  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment),
+  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment),
+  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment),
+  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment),
+  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment),
+  ...(visualSeed.movies as MovieRecord[]),
 ];
 
 const MOVIE_BY_TMDB_ID = new Map<number, MovieRecord>();
@@ -1763,6 +1810,17 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     version: 1,
     updated_at: "2026-12-12",
     items: mapTmdbIdsToListItems(disturbingSeed.disturbing_ranked_tmdb_ids as number[]),
+  },
+  {
+    id: 52,
+    slug: "most-beautiful-and-breathtaking-movies",
+    title: "Most Beautiful & Breathtaking Cinema (Every Frame a Painting)",
+    description: "191 visually transcendent, painterly & awe-inspiring films compiled from Reddit (r/movies, r/TrueFilm, r/cinematography, r/Letterboxd, r/IndianCinema) & global masters — ranked highest Visual Beauty Score to lowest with People's Choice ★ & cinematography breakdowns.",
+    category: "visual-beauty",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-12",
+    items: mapTmdbIdsToListItems(visualSeed.visual_ranked_tmdb_ids as number[]),
   },
   {
     id: 2,

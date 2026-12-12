@@ -152,6 +152,9 @@ export interface MovieRecord {
   is_unsettling?: boolean;
   unsettlement_level?: number | null;
   unsettlement_reason?: string | null;
+  is_breathtaking?: boolean;
+  visual_beauty_score?: number | null;
+  visual_beauty_reason?: string | null;
   is_religious_gore?: boolean;
   poster_image: MovieImageRecord | null;
   backdrop_image: MovieImageRecord | null;

@@ -78,7 +78,7 @@ export function RedditGoreSyncCard({ onStatus }: { onStatus?: (msg: string) => v
       </div>
 
       <p className="text-xs text-[var(--km-text-muted)]">
-        Checks public Reddit feeds (<code>r/Goremovies</code>, <code>banned movie</code>, &amp; <code>most disturbing / unsettling</code> discussions) when permitted (or paste thread titles/comments below if Reddit blocks unauthenticated JSON with HTTP 403) and promotes repeated picks (&ge;12 total mentions or &ge;3 repeats) to <strong>People&apos;s Choice ★</strong>.
+        Checks public Reddit feeds (<code>r/Goremovies</code>, <code>banned movie</code>, <code>most disturbing / unsettling</code>, &amp; <code>most beautiful / breathtaking cinema</code> discussions) when permitted (or paste thread titles/comments below if Reddit blocks unauthenticated JSON with HTTP 403) and promotes repeated picks (&ge;12 total mentions or &ge;3 repeats) to <strong>People&apos;s Choice ★</strong>.
       </p>
 
       <label className="flex items-center gap-2 text-xs text-[var(--km-text-muted)]">
@@ -87,7 +87,7 @@ export function RedditGoreSyncCard({ onStatus }: { onStatus?: (msg: string) => v
           checked={tryLiveFeed}
           onChange={(e) => setTryLiveFeed(e.target.checked)}
         />
-        Attempt live check on r/Goremovies &amp; Reddit banned-movie search JSON (respects HTTP responses without bypassing blocks)
+        Attempt live check on r/Goremovies &amp; Reddit search JSON feeds (respects HTTP responses without bypassing blocks)
       </label>
 
       <textarea

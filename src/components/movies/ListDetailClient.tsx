@@ -55,6 +55,7 @@ export function ListDetailClient({
         if (tagFilter === "religious" && !m.is_religious_gore) return false;
         if (tagFilter === "banned" && !((m.banned_countries_count ?? 0) > 0)) return false;
         if (tagFilter === "unsettling" && !m.is_unsettling && typeof m.unsettlement_level !== "number") return false;
+        if (tagFilter === "breathtaking" && !m.is_breathtaking && typeof m.visual_beauty_score !== "number") return false;
         if (tagFilter === "horror" && !m.genres.includes("Horror") && !(m.content_flags || []).some((f) => /horror/i.test(f))) return false;
         if (tagFilter === "romance" && !m.genres.includes("Romance") && !(m.content_flags || []).some((f) => /romanc|sex/i.test(f))) return false;
         if (q) {
@@ -68,6 +69,7 @@ export function ListDetailClient({
             m.gore_reason || "",
             m.ban_reason || "",
             m.unsettlement_reason || "",
+            m.visual_beauty_reason || "",
             ...m.genres,
             ...(m.awards || []),
             ...(m.tags || []),
@@ -82,6 +84,11 @@ export function ListDetailClient({
         }
         return true;
       });
+    if (sortBy === "breathtaking") {
+      return [...filtered].sort(
+        (a, b) => (b.movie.visual_beauty_score ?? -1) - (a.movie.visual_beauty_score ?? -1)
+      );
+    }
     if (sortBy === "unsettlement") {
       return [...filtered].sort(
         (a, b) => (b.movie.unsettlement_level ?? -1) - (a.movie.unsettlement_level ?? -1)
@@ -168,6 +175,7 @@ export function ListDetailClient({
             <option value="18+">Adults 18+</option>
             <option value="mild-heart">Not for Mild Heart</option>
             <option value="audience-choice">★ People&apos;s Choice (Reddit)</option>
+            <option value="breathtaking">Breathtaking / Every Frame a Painting</option>
             <option value="religious">Religious / Cult Gore</option>
             <option value="unsettling">Unsettling / Scar on Memory</option>
             <option value="banned">Banned / Censored Films</option>
@@ -183,6 +191,7 @@ export function ListDetailClient({
             className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-1.5 text-xs text-[var(--km-text)]"
           >
             <option value="rank">Order: List Rank</option>
+            <option value="breathtaking">Sort: Visual Beauty (High → Low)</option>
             <option value="unsettlement">Sort: Unsettlement (High → Low)</option>
             <option value="gore">Sort: Gore Level (High → Low)</option>
             <option value="mentions">Sort: Reddit Mentions (People&apos;s Choice)</option>
@@ -255,6 +264,9 @@ export function ListDetailClient({
                 {typeof movie.unsettlement_level === "number" && (
                   <Badge tone="violet">Unsettling {movie.unsettlement_level.toFixed(1)}/10</Badge>
                 )}
+                {typeof movie.visual_beauty_score === "number" && (
+                  <Badge tone="teal">Breathtaking {movie.visual_beauty_score.toFixed(1)}/10</Badge>
+                )}
                 {movie.not_for_faint_heart && (
                   <Badge tone="crimson">Not for Mild Heart</Badge>
                 )}
@@ -272,7 +284,7 @@ export function ListDetailClient({
                   </Badge>
                 )}
                 {(movie.content_flags || [])
-                  .filter((cf) => !/not for mild heart|gore level|banned\/censored|religious|unsettlement|unsettling/i.test(cf))
+                  .filter((cf) => !/not for mild heart|gore level|banned\/censored|religious|unsettlement|unsettling|breathtaking|visual masterpiece/i.test(cf))
                   .slice(0, 2)
                   .map((cf) => (
                     <Badge key={cf} tone={/18\+|gore|horror|sex/i.test(cf) ? "crimson" : "neutral"}>{cf}</Badge>
@@ -288,6 +300,12 @@ export function ListDetailClient({
                 <p className="text-[11px] text-[var(--km-accent)]">
                   Why watch: {movie.highlights[0]}
                 </p>
+              )}
+              {movie.visual_beauty_reason && (
+                <div className="rounded-xl border border-teal-500/30 bg-teal-500/5 px-3 py-2 text-[11px] text-[var(--km-text-muted)]">
+                  <strong className="text-[var(--km-teal)]">Visual Craft &amp; Cinematography: </strong>
+                  {movie.visual_beauty_reason}
+                </div>
               )}
               {(movie.ban_reason ||
                 movie.unsettlement_reason ||
