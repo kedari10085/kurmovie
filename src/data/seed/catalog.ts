@@ -7,6 +7,8 @@ import type {
 import { computeAudiencePulse } from "@/lib/pulse";
 import curatedSeed from "./curated-100.json";
 import existingEnrichments from "./existing-enrichments.json";
+import goreSeed from "./gore-catalog.json";
+import goreEnrichments from "./gore-enrichments.json";
 
 export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "en", label: "English", tmdb_lang: "en", display_order: 1, min_vote_count: 3000, is_active: true },
@@ -1449,9 +1451,98 @@ const CORE_SEED_MOVIES: MovieRecord[] = [
   }),
 ];
 
+type GoreEnrichmentEntry = {
+  gore_level: number;
+  not_for_faint_heart: boolean;
+  audience_choice: boolean;
+  reddit_mentions: number;
+  banned_countries_count: number;
+  banned_countries: string[];
+  gore_reason: string;
+  is_religious_gore: boolean;
+  poster_url?: string | null;
+  trailer_youtube_key: string | null;
+  watch_providers: MovieRecord["watch_providers"];
+  runtime_minutes: number | null;
+  extra_awards: string[];
+};
+
+const GORE_ENRICH_BY_TMDB = goreEnrichments as Record<string, GoreEnrichmentEntry>;
+
+function applyGoreEnrichment(movie: MovieRecord): MovieRecord {
+  const ge = movie.tmdb_id ? GORE_ENRICH_BY_TMDB[String(movie.tmdb_id)] : undefined;
+  if (!ge) return movie;
+
+  const contentFlags = new Set<string>(movie.content_flags || []);
+  contentFlags.add("18+");
+  contentFlags.add("Gore / Graphic Violence");
+  if (ge.not_for_faint_heart) contentFlags.add("Not for Mild Heart");
+  if (ge.gore_level) contentFlags.add(`Gore Level ${ge.gore_level}/10`);
+  if (ge.is_religious_gore) contentFlags.add("Religious / Cult Horror");
+  if (ge.banned_countries_count > 0) {
+    contentFlags.add(`Banned/Censored (${ge.banned_countries_count})`);
+  }
+
+  const tags = new Set<string>([
+    ...(movie.tags || []),
+    "Extreme Horror",
+    "Gore",
+    ...(ge.not_for_faint_heart ? ["Not for Mild Heart"] : []),
+    ...(ge.audience_choice ? ["Audience Choice", "r/Goremovies"] : []),
+    ...(ge.is_religious_gore ? ["Religious Gore", "Cult Horror"] : []),
+    ...(ge.banned_countries_count > 0 ? ["Banned Film", ...ge.banned_countries] : []),
+  ]);
+
+  const highlights = Array.from(
+    new Set([
+      ...(movie.highlights || []),
+      ge.gore_reason,
+      ...(ge.audience_choice ? [`Audience Choice on r/Goremovies (Gore ${ge.gore_level}/10)`] : []),
+    ])
+  );
+
+  const fallbackPoster =
+    !movie.poster_image && ge.poster_url
+      ? {
+          id: movie.id * 1000 + 1,
+          movie_id: movie.id,
+          role: "poster" as const,
+          image_url: ge.poster_url,
+          image_source: "tmdb" as const,
+          credit_text: "Poster image: TMDB",
+          licence_note: "Displayed via TMDB API (non-endorsed w500 identification only)",
+          added_by: "system:tmdb-gore-curation",
+          added_at: "2026-12-12T00:00:00.000Z",
+          is_hidden: false,
+        }
+      : movie.poster_image;
+
+  return {
+    ...movie,
+    age_group: "18+",
+    gore_level: ge.gore_level ?? movie.gore_level ?? null,
+    not_for_faint_heart: ge.not_for_faint_heart ?? movie.not_for_faint_heart ?? false,
+    audience_choice: ge.audience_choice ?? movie.audience_choice ?? false,
+    reddit_mentions: ge.reddit_mentions ?? movie.reddit_mentions ?? 0,
+    banned_countries_count: ge.banned_countries_count ?? movie.banned_countries_count ?? 0,
+    banned_countries: ge.banned_countries ?? movie.banned_countries ?? [],
+    gore_reason: ge.gore_reason ?? movie.gore_reason ?? null,
+    is_religious_gore: ge.is_religious_gore ?? movie.is_religious_gore ?? false,
+    poster_image: fallbackPoster,
+    trailer_youtube_key: movie.trailer_youtube_key || ge.trailer_youtube_key || null,
+    watch_providers: movie.watch_providers.length > 0 ? movie.watch_providers : ge.watch_providers || [],
+    runtime_minutes: movie.runtime_minutes || ge.runtime_minutes || null,
+    awards: Array.from(new Set([...(movie.awards || []), ...(ge.extra_awards || [])])),
+    content_flags: [...contentFlags],
+    tags: [...tags].slice(0, 22),
+    highlights: highlights.slice(0, 4),
+  };
+}
+
 export const SEED_MOVIES: MovieRecord[] = [
-  ...CORE_SEED_MOVIES,
-  ...(curatedSeed.movies as MovieRecord[]),
+  ...CORE_SEED_MOVIES.map(applyGoreEnrichment),
+  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment),
+  ...(goreSeed.movies as MovieRecord[]),
 ];
 
 const MOVIE_BY_TMDB_ID = new Map<number, MovieRecord>();
@@ -1507,6 +1598,17 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     version: 1,
     updated_at: "2026-12-12",
     items: mapTmdbIdsToListItems(curatedSeed.martial_arts_list_tmdb_ids as number[]),
+  },
+  {
+    id: 8,
+    slug: "top-100-gore-movies",
+    title: "Top 100+ Gore & Extreme Horror Movies (Highest to Lowest)",
+    description: "144 extreme horror and gore features ranked highest to lowest gore intensity with Not for Mild Heart warnings, country ban counts, religious/cult reasons, r/Goremovies Audience Choice highlights, TMDB w500 posters & trailers (18+).",
+    category: "gore",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-12",
+    items: mapTmdbIdsToListItems(goreSeed.gore_ranked_tmdb_ids as number[]),
   },
   {
     id: 2,

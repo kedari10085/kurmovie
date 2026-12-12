@@ -90,6 +90,7 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
       if (params.list === "oscar-winners" && !m.is_oscar_winner) return false;
       if (params.list === "family-kids" && !["1-3", "4-6", "7-12", "whole-family"].includes(m.age_group)) return false;
       if (params.list === "new-releases" && m.release_year < 2022) return false;
+      if (params.list === "gore" && !(typeof m.gore_level === "number" && m.gore_level > 0)) return false;
     }
 
     if (params.award && params.award !== "all") {
@@ -105,16 +106,28 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
 
     if (params.tag && params.tag !== "all") {
       const targetTag = params.tag.toLowerCase();
-      const tagPool = [
-        m.title_type || "",
-        m.franchise || "",
-        ...m.genres,
-        ...(m.tags || []),
-        ...(m.content_flags || []),
-      ]
-        .join(" ")
-        .toLowerCase();
-      if (!tagPool.includes(targetTag)) return false;
+      if (targetTag === "not for mild heart" || targetTag === "not-for-mild-heart") {
+        if (!m.not_for_faint_heart) return false;
+      } else if (targetTag === "audience choice" || targetTag === "audience-choice") {
+        if (!m.audience_choice) return false;
+      } else if (targetTag === "religious gore" || targetTag === "religious-gore") {
+        if (!m.is_religious_gore) return false;
+      } else if (targetTag === "banned film" || targetTag === "banned") {
+        if (!((m.banned_countries_count ?? 0) > 0)) return false;
+      } else {
+        const tagPool = [
+          m.title_type || "",
+          m.franchise || "",
+          m.gore_reason || "",
+          ...m.genres,
+          ...(m.tags || []),
+          ...(m.content_flags || []),
+          ...(m.banned_countries || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!tagPool.includes(targetTag)) return false;
+      }
     }
 
     if (query) {
@@ -127,10 +140,16 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         m.title_type || "",
         m.franchise || "",
         m.synopsis,
+        m.gore_reason || "",
+        m.not_for_faint_heart ? "not for mild heart" : "",
+        m.audience_choice ? "audience choice r/goremovies" : "",
+        m.is_religious_gore ? "religious gore cult" : "",
+        (m.banned_countries_count ?? 0) > 0 ? "banned film censored" : "",
         ...m.genres,
         ...(m.tags || []),
         ...(m.awards || []),
         ...(m.content_flags || []),
+        ...(m.banned_countries || []),
         ...m.cast_members.map((c) => c.name),
         ...m.crew_members.map((c) => c.name),
       ]
@@ -144,6 +163,11 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
 
   const sort = params.sort || "kurscore";
   list = [...list].sort((a, b) => {
+    if (sort === "gore") {
+      const diff = (b.gore_level ?? -1) - (a.gore_level ?? -1);
+      if (diff !== 0) return diff;
+      return (b.reddit_mentions ?? 0) - (a.reddit_mentions ?? 0);
+    }
     if (sort === "kurscore") return (b.kur_score ?? -1) - (a.kur_score ?? -1);
     if (sort === "member") return (b.member_rating_avg ?? -1) - (a.member_rating_avg ?? -1);
     if (sort === "pulse") return (b.audience_pulse.smoothed_average ?? -1) - (a.audience_pulse.smoothed_average ?? -1);

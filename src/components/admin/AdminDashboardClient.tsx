@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AlertTriangle, CheckCircle2, EyeOff, Search, ShieldAlert, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { RedditGoreSyncCard } from "@/components/admin/RedditGoreSyncCard";
 import type {
   CopyrightReportRecord,
   EditorialListRecord,
@@ -739,6 +740,8 @@ export function AdminDashboardClient({ initial }: { initial: AdminInitialData })
             </div>
             <Button type="submit" size="sm" variant="secondary">Save Verified Poster Fallback</Button>
           </form>
+
+          <RedditGoreSyncCard onStatus={setStatusMsg} />
         </div>
       )}
 

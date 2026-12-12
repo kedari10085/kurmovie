@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/Badge";
 import { KurScoreRing } from "@/components/ui/KurScoreRing";
 import { MoviePoster } from "@/components/movies/MoviePoster";
 import { QuickRateButton } from "@/components/movies/QuickRateModal";
+import { TrailerModalButton } from "@/components/movies/TrailerModalButton";
 import type { EditorialListRecord, MovieRecord } from "@/types/kurmovie";
 
 export function ListDetailClient({
@@ -19,12 +20,13 @@ export function ListDetailClient({
   const [langFilter, setLangFilter] = useState("all");
   const [tagFilter, setTagFilter] = useState("all");
   const [yearFilter, setYearFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("rank");
   const [searchText, setSearchText] = useState("");
   const [copied, setCopied] = useState(false);
 
   const entries = useMemo(() => {
     const q = searchText.trim().toLowerCase();
-    return list.items
+    const filtered = list.items
       .map((item) => ({ ...item, movie: moviesById[item.movie_id] }))
       .filter((entry) => Boolean(entry.movie))
       .filter((entry) => {
@@ -48,6 +50,10 @@ export function ListDetailClient({
         if (tagFilter === "award" && !(m.awards || []).length && !m.is_oscar_winner) return false;
         if (tagFilter === "18+" && m.age_group !== "18+") return false;
         if (tagFilter === "gore" && !(m.content_flags || []).some((f) => /gore|violence/i.test(f))) return false;
+        if (tagFilter === "mild-heart" && !m.not_for_faint_heart) return false;
+        if (tagFilter === "audience-choice" && !m.audience_choice) return false;
+        if (tagFilter === "religious" && !m.is_religious_gore) return false;
+        if (tagFilter === "banned" && !((m.banned_countries_count ?? 0) > 0)) return false;
         if (tagFilter === "horror" && !m.genres.includes("Horror") && !(m.content_flags || []).some((f) => /horror/i.test(f))) return false;
         if (tagFilter === "romance" && !m.genres.includes("Romance") && !(m.content_flags || []).some((f) => /romanc|sex/i.test(f))) return false;
         if (q) {
@@ -58,10 +64,12 @@ export function ListDetailClient({
             m.region,
             m.title_type || "",
             m.franchise || "",
+            m.gore_reason || "",
             ...m.genres,
             ...(m.awards || []),
             ...(m.tags || []),
             ...(m.content_flags || []),
+            ...(m.banned_countries || []),
             ...m.cast_members.map((c) => c.name),
             ...m.crew_members.map((c) => c.name),
           ]
@@ -71,7 +79,24 @@ export function ListDetailClient({
         }
         return true;
       });
-  }, [list.items, moviesById, langFilter, tagFilter, yearFilter, searchText]);
+    if (sortBy === "gore") {
+      return [...filtered].sort((a, b) => (b.movie.gore_level ?? -1) - (a.movie.gore_level ?? -1));
+    }
+    if (sortBy === "mentions") {
+      return [...filtered].sort((a, b) => (b.movie.reddit_mentions ?? 0) - (a.movie.reddit_mentions ?? 0));
+    }
+    if (sortBy === "banned") {
+      return [...filtered].sort(
+        (a, b) => (b.movie.banned_countries_count ?? 0) - (a.movie.banned_countries_count ?? 0)
+      );
+    }
+    if (sortBy === "rating") {
+      return [...filtered].sort(
+        (a, b) => (b.movie.kur_score ?? b.movie.tmdb_rating ?? 0) - (a.movie.kur_score ?? a.movie.tmdb_rating ?? 0)
+      );
+    }
+    return filtered;
+  }, [list.items, moviesById, langFilter, tagFilter, yearFilter, sortBy, searchText]);
 
   const availableLangs = useMemo(() => {
     const set = new Set<string>();
@@ -133,9 +158,26 @@ export function ListDetailClient({
             <option value="oscar">Oscar Winners / Nominees</option>
             <option value="award">International Award Winners</option>
             <option value="18+">Adults 18+</option>
+            <option value="mild-heart">Not for Mild Heart</option>
+            <option value="audience-choice">Audience Choice (r/Goremovies)</option>
+            <option value="religious">Religious / Cult Gore</option>
+            <option value="banned">Banned / Censored Films</option>
             <option value="gore">Gore / Violence Warning</option>
             <option value="horror">Horror</option>
             <option value="romance">Romance / Adult Romance</option>
+          </select>
+
+          <select
+            aria-label="Sort list items"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-1.5 text-xs text-[var(--km-text)]"
+          >
+            <option value="rank">Order: List Rank</option>
+            <option value="gore">Sort: Gore Level (High → Low)</option>
+            <option value="mentions">Sort: r/Goremovies Mentions</option>
+            <option value="banned">Sort: Most Country Bans</option>
+            <option value="rating">Sort: Highest Rated</option>
           </select>
 
           <select
@@ -196,9 +238,31 @@ export function ListDetailClient({
                 {(movie.awards || []).slice(0, 2).map((aw) => (
                   <Badge key={aw} tone="gold">{aw}</Badge>
                 ))}
-                {(movie.content_flags || []).slice(0, 3).map((cf) => (
-                  <Badge key={cf} tone={/18\+|gore|horror|sex/i.test(cf) ? "crimson" : "neutral"}>{cf}</Badge>
-                ))}
+                {typeof movie.gore_level === "number" && (
+                  <Badge tone="crimson">Gore {movie.gore_level.toFixed(1)}/10</Badge>
+                )}
+                {movie.not_for_faint_heart && (
+                  <Badge tone="crimson">Not for Mild Heart</Badge>
+                )}
+                {movie.audience_choice && (
+                  <Badge tone="gold">
+                    Audience Choice{movie.reddit_mentions ? ` (${movie.reddit_mentions})` : ""}
+                  </Badge>
+                )}
+                {movie.is_religious_gore && (
+                  <Badge tone="gold">Religious / Cult Gore</Badge>
+                )}
+                {(movie.banned_countries_count ?? 0) > 0 && (
+                  <Badge tone="crimson">
+                    Banned: {movie.banned_countries_count} countr{movie.banned_countries_count === 1 ? "y" : "ies"}
+                  </Badge>
+                )}
+                {(movie.content_flags || [])
+                  .filter((cf) => !/not for mild heart|gore level|banned\/censored|religious/i.test(cf))
+                  .slice(0, 2)
+                  .map((cf) => (
+                    <Badge key={cf} tone={/18\+|gore|horror|sex/i.test(cf) ? "crimson" : "neutral"}>{cf}</Badge>
+                  ))}
                 {movie.genres.map((g) => (
                   <Badge key={g} tone="neutral">{g}</Badge>
                 ))}
@@ -210,6 +274,26 @@ export function ListDetailClient({
                 <p className="text-[11px] text-[var(--km-accent)]">
                   Why watch: {movie.highlights[0]}
                 </p>
+              )}
+              {(movie.gore_reason || (movie.banned_countries && movie.banned_countries.length > 0)) && (
+                <div className="rounded-xl border border-rose-500/25 bg-rose-500/5 px-3 py-2 text-[11px] text-[var(--km-text-muted)]">
+                  {movie.gore_reason && (
+                    <div>
+                      <strong className="text-rose-300">
+                        {movie.is_religious_gore ? "Religious / Gore Trigger: " : "Gore Intensity Reason: "}
+                      </strong>
+                      {movie.gore_reason}
+                    </div>
+                  )}
+                  {movie.banned_countries && movie.banned_countries.length > 0 && (
+                    <div className="mt-0.5">
+                      <strong className="text-red-300">
+                        Banned / Censored Countries ({movie.banned_countries_count}):{" "}
+                      </strong>
+                      {movie.banned_countries.join(", ")}
+                    </div>
+                  )}
+                </div>
               )}
               {movie.tags && movie.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1">
@@ -249,7 +333,8 @@ export function ListDetailClient({
                   Audience {movie.member_rating_avg}/5 ({movie.member_rating_count})
                 </div>
               )}
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <TrailerModalButton youtubeKey={movie.trailer_youtube_key} movieTitle={movie.title} />
                 <QuickRateButton
                   movieId={movie.id}
                   movieTitle={movie.title}

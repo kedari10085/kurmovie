@@ -724,3 +724,155 @@ export function recordMcpAuditLog(entry: Omit<McpAuditLogEntry, "id" | "created_
 export function getMcpAuditLogs(limit = 30): McpAuditLogEntry[] {
   return (readState().mcp_audit_logs || []).slice(0, limit);
 }
+
+export interface RedditGoreSyncResult {
+  live_feed_status: "fetched" | "blocked_or_unavailable" | "skipped";
+  live_http_status: number | null;
+  live_posts_checked: number;
+  pasted_text_checked: boolean;
+  matched_movies: Array<{
+    movie_id: number;
+    title: string;
+    release_year: number;
+    previous_mentions: number;
+    new_mentions_found: number;
+    total_mentions: number;
+    audience_choice_promoted: boolean;
+    gore_level: number | null;
+  }>;
+  updated_count: number;
+  promoted_audience_choice_count: number;
+  top_audience_choice_titles: Array<{
+    title: string;
+    gore_level: number | null;
+    reddit_mentions: number;
+  }>;
+}
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export async function analyzeRedditGoreMentions(options: {
+  rawText?: string;
+  tryLiveFeed?: boolean;
+}): Promise<RedditGoreSyncResult> {
+  const state = readState();
+  const corpusChunks: string[] = [];
+
+  let liveFeedStatus: RedditGoreSyncResult["live_feed_status"] = "skipped";
+  let liveHttpStatus: number | null = null;
+  let livePostsChecked = 0;
+
+  if (options.tryLiveFeed !== false) {
+    try {
+      const res = await fetch("https://www.reddit.com/r/Goremovies/hot.json?limit=50&raw_json=1", {
+        headers: {
+          "User-Agent": "kurmovie-catalog-sync/1.0 (+https://kurmovie.com)",
+          Accept: "application/json",
+        },
+        signal: AbortSignal.timeout(5000),
+      });
+      liveHttpStatus = res.status;
+      if (res.ok) {
+        const json = (await res.json()) as {
+          data?: { children?: Array<{ data?: { title?: string; selftext?: string } }> };
+        };
+        const posts = json.data?.children || [];
+        livePostsChecked = posts.length;
+        for (const child of posts) {
+          const t = child.data?.title || "";
+          const b = child.data?.selftext || "";
+          if (t || b) corpusChunks.push(`${t}\n${b}`);
+        }
+        liveFeedStatus = "fetched";
+      } else {
+        liveFeedStatus = "blocked_or_unavailable";
+      }
+    } catch {
+      liveFeedStatus = "blocked_or_unavailable";
+    }
+  }
+
+  const pastedText = (options.rawText || "").trim();
+  if (pastedText) {
+    corpusChunks.push(pastedText);
+  }
+
+  const combinedText = corpusChunks.join("\n");
+  const matched: RedditGoreSyncResult["matched_movies"] = [];
+  let updatedCount = 0;
+  let promotedCount = 0;
+
+  if (combinedText.length > 0) {
+    for (const movie of state.movies) {
+      const candidates = Array.from(
+        new Set([movie.title, movie.original_title || ""].filter((s) => s && s.trim().length >= 3))
+      );
+      let hits = 0;
+      for (const name of candidates) {
+        const clean = name.trim();
+        // Avoid accidental single-word collisions for <4 char titles unless paired with year or uppercase/title-case match
+        if (clean.length < 4 && !(movie.gore_level && movie.gore_level >= 5)) continue;
+        const pattern =
+          clean.length < 4
+            ? new RegExp(`\\b${escapeRegex(clean)}\\b(?=.*\\b${movie.release_year}\\b|\\s*\\(${movie.release_year}\\))`, "g")
+            : new RegExp(`\\b${escapeRegex(clean)}\\b`, "gi");
+        const found = combinedText.match(pattern);
+        if (found) hits += found.length;
+      }
+
+      if (hits > 0) {
+        const prev = movie.reddit_mentions || 0;
+        const wasChoice = Boolean(movie.audience_choice);
+        movie.reddit_mentions = prev + hits;
+        const shouldPromote = !wasChoice && (movie.reddit_mentions >= 12 || hits >= 3);
+        if (shouldPromote) {
+          movie.audience_choice = true;
+          promotedCount++;
+        }
+        if (movie.audience_choice) {
+          movie.tags = Array.from(new Set([...(movie.tags || []), "Audience Choice", "r/Goremovies"])).slice(0, 22);
+        }
+        updatedCount++;
+        matched.push({
+          movie_id: movie.id,
+          title: movie.title,
+          release_year: movie.release_year,
+          previous_mentions: prev,
+          new_mentions_found: hits,
+          total_mentions: movie.reddit_mentions,
+          audience_choice_promoted: shouldPromote,
+          gore_level: movie.gore_level ?? null,
+        });
+      }
+    }
+  }
+
+  if (updatedCount > 0) {
+    saveState(state);
+  }
+
+  matched.sort((a, b) => b.new_mentions_found - a.new_mentions_found || b.total_mentions - a.total_mentions);
+
+  const topChoice = state.movies
+    .filter((m) => m.audience_choice || (m.reddit_mentions ?? 0) > 0)
+    .sort((a, b) => (b.reddit_mentions ?? 0) - (a.reddit_mentions ?? 0))
+    .slice(0, 15)
+    .map((m) => ({
+      title: m.title,
+      gore_level: m.gore_level ?? null,
+      reddit_mentions: m.reddit_mentions ?? 0,
+    }));
+
+  return {
+    live_feed_status: liveFeedStatus,
+    live_http_status: liveHttpStatus,
+    live_posts_checked: livePostsChecked,
+    pasted_text_checked: Boolean(pastedText),
+    matched_movies: matched,
+    updated_count: updatedCount,
+    promoted_audience_choice_count: promotedCount,
+    top_audience_choice_titles: topChoice,
+  };
+}

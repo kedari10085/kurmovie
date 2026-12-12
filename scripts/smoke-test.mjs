@@ -107,6 +107,32 @@ async function run() {
     throw new Error(`Expected >= 2 films for year=2000, got ${year2000Json.count}`);
   }
 
+  // Gore Top 100+ & r/Goremovies filter verification
+  const goreListRes = await fetch(`${base}/lists/top-100-gore-movies`);
+  if (goreListRes.status !== 200) {
+    throw new Error(`/lists/top-100-gore-movies returned HTTP ${goreListRes.status}`);
+  }
+  const goreListHtml = await goreListRes.text();
+  if (!goreListHtml.includes("Martyrs") || !goreListHtml.includes("Not for Mild Heart")) {
+    throw new Error("/lists/top-100-gore-movies missing expected Gore titles/badges");
+  }
+  const goreSortedJson = await (await fetch(`${base}/api/movies?sort=gore`)).json();
+  if (!goreSortedJson.count || goreSortedJson.count < 200 || (goreSortedJson.movies?.[0]?.gore_level || 0) < 9.5) {
+    throw new Error(`Expected >= 200 movies with sort=gore top >= 9.5`);
+  }
+  const relGoreJson = await (await fetch(`${base}/api/movies?tag=Religious%20Gore`)).json();
+  if (!relGoreJson.count || relGoreJson.count < 30) {
+    throw new Error(`Expected >= 30 Religious Gore films, got ${relGoreJson.count}`);
+  }
+  const bannedGoreJson = await (await fetch(`${base}/api/movies?tag=Banned%20Film`)).json();
+  if (!bannedGoreJson.count || bannedGoreJson.count < 20) {
+    throw new Error(`Expected >= 20 Banned films, got ${bannedGoreJson.count}`);
+  }
+  const audienceGoreJson = await (await fetch(`${base}/api/movies?tag=Audience%20Choice`)).json();
+  if (!audienceGoreJson.count || audienceGoreJson.count < 50) {
+    throw new Error(`Expected >= 50 Audience Choice gore films, got ${audienceGoreJson.count}`);
+  }
+
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)
   const unauthMcp = await fetch(`${base}/mcp`, {
     method: "POST",

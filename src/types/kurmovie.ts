@@ -141,6 +141,14 @@ export interface MovieRecord {
   content_flags?: string[];
   highlights?: string[];
   franchise?: string | null;
+  gore_level?: number | null;
+  not_for_faint_heart?: boolean;
+  audience_choice?: boolean;
+  reddit_mentions?: number;
+  banned_countries_count?: number;
+  banned_countries?: string[];
+  gore_reason?: string | null;
+  is_religious_gore?: boolean;
   poster_image: MovieImageRecord | null;
   backdrop_image: MovieImageRecord | null;
   parental_guide: ParentalGuide;

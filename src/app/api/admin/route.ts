@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   addImportedTmdbMovie,
+  analyzeRedditGoreMentions,
   createPromotion,
   getAggregatedAdminStats,
   getCopyrightReports,
@@ -245,6 +246,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Movie not found" }, { status: 404 });
     }
     return NextResponse.json({ ok: true, movie: updated });
+  }
+
+  if (action === "sync_reddit_gore") {
+    const rawText = typeof body.raw_text === "string" ? body.raw_text : "";
+    const tryLiveFeed = body.try_live_feed !== false;
+    const summary = await analyzeRedditGoreMentions({ rawText, tryLiveFeed });
+    return NextResponse.json({ ok: true, summary });
   }
 
   return NextResponse.json({ error: "Unsupported admin action" }, { status: 400 });

@@ -72,6 +72,16 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
             </Badge>
           )}
 
+          {typeof movie.gore_level === "number" && (
+            <Badge tone="crimson" className="font-semibold">
+              Gore {movie.gore_level.toFixed(1)}/10
+            </Badge>
+          )}
+
+          {movie.audience_choice && (
+            <Badge tone="gold">Audience Choice</Badge>
+          )}
+
           {movie.is_oscar_winner ? (
             <Badge tone="gold">
               <Award className="h-3 w-3" aria-hidden="true" />
@@ -122,18 +132,44 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
         </p>
       </Link>
 
-      {(movie.title_type || (movie.content_flags && movie.content_flags.length > 0)) && (
+      {(movie.title_type ||
+        movie.not_for_faint_heart ||
+        movie.is_religious_gore ||
+        (movie.banned_countries_count ?? 0) > 0 ||
+        (movie.content_flags && movie.content_flags.length > 0)) && (
         <div className="mt-1.5 flex flex-wrap gap-1">
           {movie.title_type && (
             <span className="line-clamp-1 rounded-md bg-[var(--km-bg-muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--km-text-muted)]">
               {movie.title_type}
             </span>
           )}
-          {movie.content_flags?.find((f) => /gore|sex|horror|nc-17|adult/i.test(f)) && (
-            <span className="line-clamp-1 rounded-md border border-rose-500/30 bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-300">
-              {movie.content_flags.find((f) => /gore|sex|horror|nc-17|adult/i.test(f))}
+          {movie.not_for_faint_heart && (
+            <span className="line-clamp-1 rounded-md border border-rose-500/40 bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-rose-300">
+              Not for Mild Heart
             </span>
           )}
+          {movie.is_religious_gore && (
+            <span className="line-clamp-1 rounded-md border border-amber-500/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-300">
+              Religious / Cult
+            </span>
+          )}
+          {(movie.banned_countries_count ?? 0) > 0 && (
+            <span className="line-clamp-1 rounded-md border border-red-500/40 bg-red-500/15 px-1.5 py-0.5 text-[10px] font-medium text-red-300">
+              Banned: {movie.banned_countries_count}
+            </span>
+          )}
+          {(() => {
+            const flag = movie.content_flags?.find(
+              (f) =>
+                /gore|sex|horror|nc-17|adult/i.test(f) &&
+                !/not for mild heart|gore level|banned\/censored|religious/i.test(f)
+            );
+            return flag ? (
+              <span className="line-clamp-1 rounded-md border border-rose-500/30 bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-300">
+                {flag}
+              </span>
+            ) : null;
+          })()}
         </div>
       )}
 

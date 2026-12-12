@@ -125,6 +125,25 @@ export default async function MovieDetailPage({
                 Raja&apos;s Pick
               </Badge>
             )}
+            {typeof movie.gore_level === "number" && (
+              <Badge tone="crimson">Gore {movie.gore_level.toFixed(1)}/10</Badge>
+            )}
+            {movie.not_for_faint_heart && (
+              <Badge tone="crimson">Not for Mild Heart</Badge>
+            )}
+            {movie.audience_choice && (
+              <Badge tone="gold">
+                Audience Choice{movie.reddit_mentions ? ` (${movie.reddit_mentions} mentions)` : ""}
+              </Badge>
+            )}
+            {movie.is_religious_gore && (
+              <Badge tone="gold">Religious / Cult Gore</Badge>
+            )}
+            {(movie.banned_countries_count ?? 0) > 0 && (
+              <Badge tone="crimson">
+                Banned in {movie.banned_countries_count} countr{movie.banned_countries_count === 1 ? "y" : "ies"}
+              </Badge>
+            )}
             {movie.is_oscar_winner && (
               <Badge tone="gold">
                 <Award className="h-3 w-3" aria-hidden="true" />
@@ -247,6 +266,47 @@ export default async function MovieDetailPage({
             <p className="rounded-xl bg-[var(--km-bg-muted)] px-3.5 py-2.5 text-xs text-[var(--km-text-muted)]">
               <strong className="text-[var(--km-text)]">Age Suitability:</strong> {movie.age_suitability_note}
             </p>
+          )}
+
+          {(typeof movie.gore_level === "number" ||
+            movie.not_for_faint_heart ||
+            (movie.banned_countries_count ?? 0) > 0 ||
+            movie.gore_reason) && (
+            <div className="space-y-2 rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold uppercase tracking-wider text-rose-300">
+                  Gore, Censorship &amp; Trigger Dossier (18+)
+                </div>
+                {typeof movie.gore_level === "number" && (
+                  <Badge tone="crimson">
+                    Gore Intensity: {movie.gore_level.toFixed(1)} / 10
+                    {movie.not_for_faint_heart ? " · NOT FOR MILD HEART" : ""}
+                  </Badge>
+                )}
+              </div>
+              {movie.gore_reason && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-rose-200">
+                    {movie.is_religious_gore ? "Religious / Cult & Gore Context: " : "Gore / Content Breakdown: "}
+                  </strong>
+                  {movie.gore_reason}
+                </p>
+              )}
+              {(movie.banned_countries_count ?? 0) > 0 && movie.banned_countries && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-red-300">
+                    Documented Bans / Censored Releases ({movie.banned_countries_count} countries):{" "}
+                  </strong>
+                  {movie.banned_countries.join(", ")}
+                </p>
+              )}
+              {movie.audience_choice && (
+                <p className="text-amber-300">
+                  <strong>Audience Choice (r/Goremovies):</strong> Repeatedly cited across community recommendations
+                  {movie.reddit_mentions ? ` (${movie.reddit_mentions} indexed mentions)` : ""}.
+                </p>
+              )}
+            </div>
           )}
 
           {movie.awards && movie.awards.length > 0 && (
