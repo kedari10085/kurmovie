@@ -86,7 +86,12 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
       if (params.list === "trending" && m.popularity_score < 70) return false;
       if (params.list === "rajas-picks" && !m.is_rajas_pick) return false;
       if (params.list === "classics" && !m.is_classic) return false;
-      if (params.list === "hidden-gems" && !m.is_hidden_gem) return false;
+      if (params.list === "hidden-gems") {
+        if (!m.is_hidden_gem && !m.is_underrated_gem) return false;
+      }
+      if (params.list === "underrated" || params.list === "underrated-gems") {
+        if (!m.is_underrated_gem && typeof m.underrated_score !== "number") return false;
+      }
       if (params.list === "oscar-winners" && !m.is_oscar_winner) return false;
       if (params.list === "family-kids" && !["1-3", "4-6", "7-12", "whole-family"].includes(m.age_group)) return false;
       if (params.list === "new-releases" && m.release_year < 2022) return false;
@@ -164,6 +169,17 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         targetTag === "puzzle box"
       ) {
         if (!m.is_mind_bending && typeof m.mind_bending_score !== "number") return false;
+      } else if (
+        targetTag === "underrated" ||
+        targetTag === "underrated gem" ||
+        targetTag === "overlooked"
+      ) {
+        if (!m.is_underrated_gem && typeof m.underrated_score !== "number") return false;
+      } else if (
+        targetTag === "hidden gem" ||
+        targetTag === "hidden gems"
+      ) {
+        if (!m.is_underrated_gem && !m.is_hidden_gem && typeof m.underrated_score !== "number") return false;
       } else {
         const tagPool = [
           m.title_type || "",
@@ -175,6 +191,7 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
           m.thriller_reason || "",
           m.thriller_subgenre || "",
           m.mind_bending_reason || "",
+          m.underrated_reason || "",
           ...m.genres,
           ...(m.tags || []),
           ...(m.content_flags || []),
@@ -203,6 +220,7 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         m.thriller_reason || "",
         m.thriller_subgenre || "",
         m.mind_bending_reason || "",
+        m.underrated_reason || "",
         m.not_for_faint_heart ? "not for mild heart" : "",
         m.audience_choice ? "people's choice peoples choice audience choice reddit consensus r/goremovies" : "",
         m.is_religious_gore ? "religious gore cult" : "",
@@ -216,6 +234,9 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
           : "",
         m.is_mind_bending || typeof m.mind_bending_score === "number"
           ? "mind-bending mind bender plot twist puzzle box time loop"
+          : "",
+        m.is_underrated_gem || m.is_hidden_gem || typeof m.underrated_score === "number"
+          ? "underrated hidden gem overlooked sleeper cult classic"
           : "",
         ...m.genres,
         ...(m.tags || []),
@@ -235,6 +256,13 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
 
   const sort = params.sort || "kurscore";
   list = [...list].sort((a, b) => {
+    if (sort === "underrated" || sort === "hidden-gems") {
+      const diff = (b.underrated_score ?? -1) - (a.underrated_score ?? -1);
+      if (diff !== 0) return diff;
+      const mDiff = (b.reddit_mentions ?? 0) - (a.reddit_mentions ?? 0);
+      if (mDiff !== 0) return mDiff;
+      return (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0);
+    }
     if (sort === "thriller" || sort === "thrillers") {
       const diff = (b.thriller_score ?? -1) - (a.thriller_score ?? -1);
       if (diff !== 0) return diff;

@@ -17,6 +17,8 @@ import visualSeed from "./visual-beauty-catalog.json";
 import visualEnrichments from "./visual-beauty-enrichments.json";
 import thrillerSeed from "./thriller-catalog.json";
 import thrillerEnrichments from "./thriller-enrichments.json";
+import underratedSeed from "./underrated-catalog.json";
+import underratedEnrichments from "./underrated-enrichments.json";
 
 export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "en", label: "English", tmdb_lang: "en", display_order: 1, min_vote_count: 3000, is_active: true },
@@ -1739,14 +1741,85 @@ function applyThrillerEnrichment(movie: MovieRecord): MovieRecord {
   };
 }
 
+type UnderratedEnrichmentEntry = {
+  is_hidden_gem: boolean;
+  is_underrated_gem: boolean;
+  underrated_score: number | null;
+  underrated_reason: string | null;
+  audience_choice: boolean;
+  reddit_mentions: number;
+  underrated_sources?: string[];
+  awards?: string[];
+  tags?: string[];
+  highlights?: string[];
+};
+
+const UNDERRATED_ENRICH_BY_TMDB = (underratedEnrichments as { enrichments: Record<string, UnderratedEnrichmentEntry> }).enrichments;
+
+function applyUnderratedEnrichment(movie: MovieRecord): MovieRecord {
+  const ue = movie.tmdb_id ? UNDERRATED_ENRICH_BY_TMDB[String(movie.tmdb_id)] : undefined;
+  if (!ue) return movie;
+
+  const srcCount = ue.underrated_sources?.length ?? 1;
+  const calibratedScore =
+    typeof movie.tmdb_rating === "number"
+      ? Number(
+          Math.min(
+            9.7,
+            Math.max(
+              7.0,
+              6.65 +
+                (movie.tmdb_rating - 6.0) * 0.8 +
+                (srcCount >= 3 ? 1.0 : srcCount === 2 ? 0.6 : 0.25) +
+                ((ue.reddit_mentions || 0) >= 16 ? 0.35 : 0)
+            )
+          ).toFixed(1)
+        )
+      : ue.underrated_score ?? movie.underrated_score ?? null;
+
+  const contentFlags = new Set<string>(movie.content_flags || []);
+  contentFlags.add("Underrated Gem");
+  if (typeof calibratedScore === "number") {
+    contentFlags.add(`Underrated ${calibratedScore.toFixed(1)}/10`);
+  }
+  if (ue.audience_choice) contentFlags.add("People's Choice");
+
+  const tags = new Set<string>([
+    ...(movie.tags || []),
+    "Underrated",
+    "Hidden Gem",
+    ...(ue.tags || []),
+    ...(ue.audience_choice ? ["People's Choice", "Audience Choice"] : []),
+  ]);
+
+  const highlights = Array.from(
+    new Set([...(movie.highlights || []), ...(ue.highlights || []), ue.underrated_reason || ""].filter(Boolean))
+  );
+
+  return {
+    ...movie,
+    is_hidden_gem: true,
+    is_underrated_gem: true,
+    underrated_score: calibratedScore,
+    underrated_reason: ue.underrated_reason ?? movie.underrated_reason ?? null,
+    reddit_mentions: Math.max(movie.reddit_mentions || 0, ue.reddit_mentions || 0),
+    audience_choice: Boolean(movie.audience_choice || ue.audience_choice),
+    awards: Array.from(new Set([...(movie.awards || []), ...(ue.awards || [])])),
+    content_flags: [...contentFlags],
+    tags: [...tags].slice(0, 24),
+    highlights: highlights.slice(0, 4),
+  };
+}
+
 export const SEED_MOVIES: MovieRecord[] = [
-  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment),
-  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment),
-  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment),
-  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment),
-  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment).map(applyThrillerEnrichment),
-  ...(visualSeed.movies as MovieRecord[]).map(applyThrillerEnrichment),
-  ...(thrillerSeed.movies as MovieRecord[]),
+  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
+  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
+  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
+  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
+  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
+  ...(visualSeed.movies as MovieRecord[]).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
+  ...(thrillerSeed.movies as MovieRecord[]).map(applyUnderratedEnrichment),
+  ...(underratedSeed.movies as MovieRecord[]),
 ];
 
 const MOVIE_BY_TMDB_ID = new Map<number, MovieRecord>();
@@ -1906,6 +1979,24 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     items: mapTmdbIdsToListItems(thrillerSeed.mind_bending_ranked_tmdb_ids as number[]),
   },
   {
+    id: 55,
+    slug: "best-underrated-movies",
+    title: "Most Underrated & Overlooked Movies (Hidden Gems)",
+    description: "253+ genuinely overlooked gems compiled across BuzzFeed, PureWow, Marie Claire, Introvrs, FilmVerdict, Rotten Tomatoes Hidden Gems, TIME 50, Reddit (r/MovieSuggestions, r/Cinema) & Indian Cinema — vetted above 6.0 with multi-source People's Choice ★ badges.",
+    category: "underrated",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-13",
+    items: SEED_MOVIES.filter((m) => m.is_underrated_gem || typeof m.underrated_score === "number")
+      .sort(
+        (a, b) =>
+          (b.underrated_score ?? -1) - (a.underrated_score ?? -1) ||
+          (b.reddit_mentions ?? 0) - (a.reddit_mentions ?? 0) ||
+          (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0)
+      )
+      .map((m, idx) => ({ rank: idx + 1, movie_id: m.id, reason: "" })),
+  },
+  {
     id: 2,
     slug: "best-oscar-winners",
     title: "Best Oscar Winners",
@@ -1938,16 +2029,23 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     id: 4,
     slug: "hidden-gems",
     title: "Hidden Gems",
-    description: "High-craft films with modest mainstream awareness across regional and world cinema.",
+    description: "High-craft, overlooked films with strong critical & community consensus across regional and world cinema.",
     category: "hidden-gems",
     status: "draft",
     version: 1,
-    updated_at: "2026-12-11",
-    items: SEED_MOVIES.filter((m) => m.is_hidden_gem).map((m, idx) => ({
-      rank: idx + 1,
-      movie_id: m.id,
-      reason: "",
-    })),
+    updated_at: "2026-12-13",
+    items: SEED_MOVIES.filter((m) => m.is_hidden_gem || m.is_underrated_gem)
+      .sort(
+        (a, b) =>
+          (b.underrated_score ?? -1) - (a.underrated_score ?? -1) ||
+          (b.reddit_mentions ?? 0) - (a.reddit_mentions ?? 0) ||
+          (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0)
+      )
+      .map((m, idx) => ({
+        rank: idx + 1,
+        movie_id: m.id,
+        reason: "",
+      })),
   },
   {
     id: 5,

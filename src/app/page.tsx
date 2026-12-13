@@ -63,6 +63,7 @@ export default async function HomePage({
   const breathtakingList = getEditorialListBySlug("most-beautiful-and-breathtaking-movies");
   const thrillerList = getEditorialListBySlug("best-thrillers-of-all-time");
   const mindBendingList = getEditorialListBySlug("best-mind-bending-movies");
+  const underratedList = getEditorialListBySlug("best-underrated-movies");
   const chineseShowcase = (chinese100List?.items || [])
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
@@ -99,6 +100,10 @@ export default async function HomePage({
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
     .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const underratedShowcase = (underratedList?.items || [])
+    .slice(0, 12)
+    .map((it) => moviesById.get(it.movie_id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
 
   const kidsAndFamily = movies
     .filter((m) => ["1-3", "4-6", "7-12", "whole-family"].includes(m.age_group) && m.parental_guide.status === "approved")
@@ -112,6 +117,7 @@ export default async function HomePage({
     { label: "Kids Safe (1–12)", href: "/browse?age=kids" },
     { label: "Teens (13–17)", href: "/browse?age=13-17" },
     { label: "Whole Family", href: "/browse?age=whole-family" },
+    { label: "Underrated Gems", href: "/lists/best-underrated-movies" },
     { label: "Oscar Winners", href: "/lists/best-oscar-winners" },
   ];
 
@@ -368,6 +374,15 @@ export default async function HomePage({
         />
       )}
 
+      {underratedShowcase.length > 0 && (
+        <MovieRow
+          title="Most Underrated & Overlooked Gems — Good But Not Known to All"
+          seeAllHref="/lists/best-underrated-movies"
+          items={underratedShowcase.map((movie) => ({ movie }))}
+          watchlistIds={watchlistIds}
+        />
+      )}
+
       {breathtakingShowcase.length > 0 && (
         <MovieRow
           title="Most Beautiful & Breathtaking Cinema — Every Frame a Painting"
@@ -402,6 +417,7 @@ export default async function HomePage({
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
+            { href: "/lists/best-underrated-movies", title: "Most Underrated & Overlooked Gems", sub: "253+ vetted overlooked standouts from BuzzFeed, PureWow, RT, TIME & Reddit", Icon: Sparkles },
             { href: "/lists/best-thrillers-of-all-time", title: "Best Thrillers of All Time", sub: "240 Hitchcock, Neo-Noir, Korean, Indian & global suspense classics", Icon: Flame },
             { href: "/lists/best-mind-bending-movies", title: "Best Mind-Bending Cinema", sub: "137 puzzle-box, time-loop, unreliable narrator & twist picks", Icon: Sparkles },
             { href: "/lists/most-beautiful-and-breathtaking-movies", title: "Most Beautiful & Breathtaking", sub: "191 painterly, breathtaking & cinematography icons", Icon: Sparkles },

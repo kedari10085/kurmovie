@@ -11,7 +11,7 @@ export function Badge({ tone = "neutral", children, className = "" }: BadgeProps
     neutral: "bg-[var(--km-bg-muted)] text-[var(--km-text-muted)] border-[var(--km-border)]",
     gold: "bg-[rgba(229,169,60,0.16)] text-[var(--km-accent)] border-[var(--km-border-strong)]",
     crimson: "bg-[var(--km-secondary-soft)] text-[var(--km-secondary)] border-[rgba(217,59,78,0.35)]",
-    emerald: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+    emerald: "bg-[var(--km-emerald-soft)] text-[var(--km-emerald)] border-emerald-500/35",
     info: "bg-sky-500/15 text-sky-400 border-sky-500/30",
     kids: "bg-amber-500/15 text-amber-400 border-amber-500/35",
     violet: "bg-violet-500/15 text-violet-400 border-violet-500/35",

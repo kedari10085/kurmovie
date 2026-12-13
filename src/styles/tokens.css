@@ -17,6 +17,7 @@
   --km-secondary: #d93b4e;
   --km-secondary-soft: rgba(217, 59, 78, 0.16);
   --km-emerald: #22c55e;
+  --km-emerald-soft: rgba(34, 197, 94, 0.14);
   --km-info: #38bdf8;
   --km-teal: #2dd4bf;
   --km-teal-soft: rgba(45, 212, 191, 0.14);
@@ -52,6 +53,7 @@
   --km-secondary: #be123c;
   --km-secondary-soft: rgba(190, 18, 60, 0.1);
   --km-emerald: #15803d;
+  --km-emerald-soft: rgba(21, 128, 61, 0.12);
   --km-info: #0369a1;
   --km-teal: #0f766e;
   --km-teal-soft: rgba(15, 118, 110, 0.12);

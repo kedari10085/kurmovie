@@ -103,6 +103,12 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
             </Badge>
           )}
 
+          {typeof movie.underrated_score === "number" && (
+            <Badge tone="emerald" className="font-semibold">
+              Underrated {movie.underrated_score.toFixed(1)}/10
+            </Badge>
+          )}
+
           {movie.is_oscar_winner ? (
             <Badge tone="gold">
               <Award className="h-3 w-3" aria-hidden="true" />
@@ -183,7 +189,7 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
             const flag = movie.content_flags?.find(
               (f) =>
                 /gore|sex|horror|nc-17|adult/i.test(f) &&
-                !/not for mild heart|gore level|banned\/censored|religious|unsettlement/i.test(f)
+                !/not for mild heart|gore level|banned\/censored|religious|unsettlement|underrated/i.test(f)
             );
             return flag ? (
               <span className="line-clamp-1 rounded-md border border-rose-500/30 bg-rose-500/10 px-1.5 py-0.5 text-[10px] font-medium text-rose-300">

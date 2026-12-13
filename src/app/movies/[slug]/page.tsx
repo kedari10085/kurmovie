@@ -141,6 +141,9 @@ export default async function MovieDetailPage({
             {typeof movie.mind_bending_score === "number" && (
               <Badge tone="indigo">Mind-Bender {movie.mind_bending_score.toFixed(1)}/10</Badge>
             )}
+            {typeof movie.underrated_score === "number" && (
+              <Badge tone="emerald">Underrated {movie.underrated_score.toFixed(1)}/10</Badge>
+            )}
             {movie.not_for_faint_heart && (
               <Badge tone="crimson">Not for Mild Heart</Badge>
             )}
@@ -278,6 +281,8 @@ export default async function MovieDetailPage({
                             ? "indigo"
                             : /breathtaking|visual masterpiece/i.test(cf)
                             ? "teal"
+                            : /underrated|hidden gem/i.test(cf)
+                            ? "emerald"
                             : "neutral"
                         }
                       >
@@ -292,6 +297,27 @@ export default async function MovieDetailPage({
             <p className="rounded-xl bg-[var(--km-bg-muted)] px-3.5 py-2.5 text-xs text-[var(--km-text-muted)]">
               <strong className="text-[var(--km-text)]">Age Suitability:</strong> {movie.age_suitability_note}
             </p>
+          )}
+
+          {(typeof movie.underrated_score === "number" || movie.underrated_reason) && (
+            <div className="space-y-2 rounded-2xl border border-emerald-500/35 bg-[var(--km-emerald-soft)] p-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold uppercase tracking-wider text-[var(--km-emerald)]">
+                  Underrated &amp; Overlooked Gem Consensus
+                </div>
+                {typeof movie.underrated_score === "number" && (
+                  <Badge tone="emerald">
+                    Underrated Score: {movie.underrated_score.toFixed(1)} / 10
+                  </Badge>
+                )}
+              </div>
+              {movie.underrated_reason && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-[var(--km-emerald)]">Why It Belongs on Your Watchlist: </strong>
+                  {movie.underrated_reason}
+                </p>
+              )}
+            </div>
           )}
 
           {(typeof movie.thriller_score === "number" ||

@@ -163,6 +163,9 @@ export interface MovieRecord {
   mind_bending_score?: number | null;
   mind_bending_reason?: string | null;
   is_religious_gore?: boolean;
+  is_underrated_gem?: boolean;
+  underrated_score?: number | null;
+  underrated_reason?: string | null;
   poster_image: MovieImageRecord | null;
   backdrop_image: MovieImageRecord | null;
   parental_guide: ParentalGuide;

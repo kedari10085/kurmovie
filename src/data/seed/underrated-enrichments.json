@@ -1,0 +1,1087 @@
+{
+  "generated_at": "2026-12-13T10:30:00Z",
+  "count": 43,
+  "enrichments": {
+    "55": {
+      "tmdb_id": 55,
+      "title": "Amores Perros",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 38,
+      "underrated_sources": [
+        "FilmVerdict"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "FilmVerdict"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "104": {
+      "tmdb_id": 104,
+      "title": "Run Lola Run",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across PureWow underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 40,
+      "underrated_sources": [
+        "PureWow"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "PureWow"
+      ],
+      "highlights": [
+        "Frequently cited across PureWow underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "445": {
+      "tmdb_id": 445,
+      "title": "Caché",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.9,
+      "underrated_reason": "Frequently cited across FilmVerdict, Reddit, Letterboxd underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 24,
+      "underrated_sources": [
+        "FilmVerdict",
+        "Reddit",
+        "Letterboxd"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "FilmVerdict",
+        "Reddit",
+        "Letterboxd"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict, Reddit, Letterboxd underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "582": {
+      "tmdb_id": 582,
+      "title": "The Lives of Others",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Introvrs, IMDb Consensus underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 42,
+      "underrated_sources": [
+        "Introvrs",
+        "IMDb Consensus"
+      ],
+      "awards": [
+        "Academy Award (Best Foreign Language Film)"
+      ],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Introvrs",
+        "IMDb Consensus"
+      ],
+      "highlights": [
+        "Frequently cited across Introvrs, IMDb Consensus underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "1091": {
+      "tmdb_id": 1091,
+      "title": "The Thing",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 30,
+      "underrated_sources": [
+        "FilmVerdict"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "FilmVerdict"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "2649": {
+      "tmdb_id": 2649,
+      "title": "The Game",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 40,
+      "underrated_sources": [
+        "FilmVerdict"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "FilmVerdict"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "2666": {
+      "tmdb_id": 2666,
+      "title": "Dark City",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 41,
+      "underrated_sources": [
+        "FilmVerdict"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "FilmVerdict"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "4512": {
+      "tmdb_id": 4512,
+      "title": "The Assassination of Jesse James by the Coward Robert Ford",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across FilmVerdict, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 42,
+      "underrated_sources": [
+        "FilmVerdict",
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "FilmVerdict",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "4960": {
+      "tmdb_id": 4960,
+      "title": "Synecdoche, New York",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 28,
+      "underrated_sources": [
+        "FilmVerdict"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "FilmVerdict"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "5876": {
+      "tmdb_id": 5876,
+      "title": "The Mist",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 29,
+      "underrated_sources": [
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "highlights": [
+        "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "6537": {
+      "tmdb_id": 6537,
+      "title": "The Orphanage",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 21,
+      "underrated_sources": [
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "highlights": [
+        "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "9539": {
+      "tmdb_id": 9539,
+      "title": "Martyrs",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across BuzzFeed underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 42,
+      "underrated_sources": [
+        "BuzzFeed"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "BuzzFeed"
+      ],
+      "highlights": [
+        "Frequently cited across BuzzFeed underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "10315": {
+      "tmdb_id": 10315,
+      "title": "Fantastic Mr. Fox",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across TIME 50 underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 34,
+      "underrated_sources": [
+        "TIME 50"
+      ],
+      "awards": [
+        "2 Academy Award Nominations (Animated Feature, Score)"
+      ],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "TIME 50"
+      ],
+      "highlights": [
+        "Frequently cited across TIME 50 underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "11206": {
+      "tmdb_id": 11206,
+      "title": "Wait Until Dark",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across PureWow underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 37,
+      "underrated_sources": [
+        "PureWow"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Actress - Audrey Hepburn)"
+      ],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "PureWow"
+      ],
+      "highlights": [
+        "Frequently cited across PureWow underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "11400": {
+      "tmdb_id": 11400,
+      "title": "The New World",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 28,
+      "underrated_sources": [
+        "FilmVerdict"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "FilmVerdict"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "12289": {
+      "tmdb_id": 12289,
+      "title": "Red Cliff",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across BuzzFeed underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 4,
+      "underrated_sources": [
+        "BuzzFeed"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "BuzzFeed"
+      ],
+      "highlights": [
+        "Frequently cited across BuzzFeed underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "14139": {
+      "tmdb_id": 14139,
+      "title": "Timecrimes",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 38,
+      "underrated_sources": [
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "highlights": [
+        "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "14337": {
+      "tmdb_id": 14337,
+      "title": "Primer",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 30,
+      "underrated_sources": [
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "highlights": [
+        "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "14784": {
+      "tmdb_id": 14784,
+      "title": "The Fall",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 9.2,
+      "underrated_reason": "Frequently cited across PureWow, FilmVerdict, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 50,
+      "underrated_sources": [
+        "PureWow",
+        "FilmVerdict",
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "PureWow",
+        "FilmVerdict",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across PureWow, FilmVerdict, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "17365": {
+      "tmdb_id": 17365,
+      "title": "The Parallax View",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 37,
+      "underrated_sources": [
+        "FilmVerdict"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "FilmVerdict"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "17431": {
+      "tmdb_id": 17431,
+      "title": "Moon",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 9.2,
+      "underrated_reason": "Frequently cited across BuzzFeed, Rotten Tomatoes, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 28,
+      "underrated_sources": [
+        "BuzzFeed",
+        "Rotten Tomatoes",
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "BuzzFeed",
+        "Rotten Tomatoes",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across BuzzFeed, Rotten Tomatoes, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "21334": {
+      "tmdb_id": 21334,
+      "title": "Children of Heaven",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 4,
+      "underrated_sources": [
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "25376": {
+      "tmdb_id": 25376,
+      "title": "The Secret in Their Eyes",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Introvrs, Thriller Consensus underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 42,
+      "underrated_sources": [
+        "Introvrs",
+        "Thriller Consensus"
+      ],
+      "awards": [
+        "Academy Award (Best Foreign Language Film)"
+      ],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Introvrs",
+        "Thriller Consensus"
+      ],
+      "highlights": [
+        "Frequently cited across Introvrs, Thriller Consensus underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "26466": {
+      "tmdb_id": 26466,
+      "title": "Triangle",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 33,
+      "underrated_sources": [
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "highlights": [
+        "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "27374": {
+      "tmdb_id": 27374,
+      "title": "Lake Mungo",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 34,
+      "underrated_sources": [
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "highlights": [
+        "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "38985": {
+      "tmdb_id": 38985,
+      "title": "Sorcerer",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across FilmVerdict, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 38,
+      "underrated_sources": [
+        "FilmVerdict",
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "FilmVerdict",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "46838": {
+      "tmdb_id": 46838,
+      "title": "Tucker and Dale vs. Evil",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Rotten Tomatoes, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 15,
+      "underrated_sources": [
+        "Rotten Tomatoes",
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Rotten Tomatoes",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across Rotten Tomatoes, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "49517": {
+      "tmdb_id": 49517,
+      "title": "Tinker Tailor Soldier Spy",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across TIME 50 underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 38,
+      "underrated_sources": [
+        "TIME 50"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "TIME 50"
+      ],
+      "highlights": [
+        "Frequently cited across TIME 50 underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "57361": {
+      "tmdb_id": 57361,
+      "title": "The Yellow Sea",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Reddit, Letterboxd underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 37,
+      "underrated_sources": [
+        "Reddit",
+        "Letterboxd"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Reddit",
+        "Letterboxd"
+      ],
+      "highlights": [
+        "Frequently cited across Reddit, Letterboxd underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "188166": {
+      "tmdb_id": 188166,
+      "title": "Blue Ruin",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 9.2,
+      "underrated_reason": "Frequently cited across Introvrs, Rotten Tomatoes, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 17,
+      "underrated_sources": [
+        "Introvrs",
+        "Rotten Tomatoes",
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Introvrs",
+        "Rotten Tomatoes",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across Introvrs, Rotten Tomatoes, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "206487": {
+      "tmdb_id": 206487,
+      "title": "Predestination",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Introvrs, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 30,
+      "underrated_sources": [
+        "Introvrs",
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Introvrs",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across Introvrs, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "209274": {
+      "tmdb_id": 209274,
+      "title": "Ida",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across Introvrs underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 29,
+      "underrated_sources": [
+        "Introvrs"
+      ],
+      "awards": [
+        "Academy Award (Best Foreign Language Film)"
+      ],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Introvrs"
+      ],
+      "highlights": [
+        "Frequently cited across Introvrs underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "220289": {
+      "tmdb_id": 220289,
+      "title": "Coherence",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 9.2,
+      "underrated_reason": "Frequently cited across Introvrs, Reddit (6+ threads), Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 36,
+      "underrated_sources": [
+        "Introvrs",
+        "Reddit (6+ threads)",
+        "Rotten Tomatoes"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Introvrs",
+        "Reddit (6+ threads)",
+        "Rotten Tomatoes"
+      ],
+      "highlights": [
+        "Frequently cited across Introvrs, Reddit (6+ threads), Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "310131": {
+      "tmdb_id": 310131,
+      "title": "The Witch",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 35,
+      "underrated_sources": [
+        "FilmVerdict"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "FilmVerdict"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "313922": {
+      "tmdb_id": 313922,
+      "title": "Green Room",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 9.2,
+      "underrated_reason": "Frequently cited across PureWow, Rotten Tomatoes, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 25,
+      "underrated_sources": [
+        "PureWow",
+        "Rotten Tomatoes",
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "PureWow",
+        "Rotten Tomatoes",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across PureWow, Rotten Tomatoes, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "399057": {
+      "tmdb_id": 399057,
+      "title": "The Killing of a Sacred Deer",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.1,
+      "underrated_reason": "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": false,
+      "reddit_mentions": 33,
+      "underrated_sources": [
+        "FilmVerdict"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "FilmVerdict"
+      ],
+      "highlights": [
+        "Frequently cited across FilmVerdict underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "486947": {
+      "tmdb_id": 486947,
+      "title": "The Guilty",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 39,
+      "underrated_sources": [
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "highlights": [
+        "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "496743": {
+      "tmdb_id": 496743,
+      "title": "Aniara",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 34,
+      "underrated_sources": [
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "highlights": [
+        "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "538858": {
+      "tmdb_id": 538858,
+      "title": "Tumbbad",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.8,
+      "underrated_reason": "Frequently cited across Indian Hidden Gems, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 18,
+      "underrated_sources": [
+        "Indian Hidden Gems",
+        "Reddit"
+      ],
+      "awards": [
+        "3 Filmfare Awards (Cinematography, Art Direction, Sound)"
+      ],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Indian Hidden Gems",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across Indian Hidden Gems, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "544795": {
+      "tmdb_id": 544795,
+      "title": "C/o Kancharapalem",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.8,
+      "underrated_reason": "Frequently cited across Indian Hidden Gems, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 17,
+      "underrated_sources": [
+        "Indian Hidden Gems",
+        "Reddit"
+      ],
+      "awards": [
+        "NYIFF Best Film",
+        "National Critics Darling"
+      ],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Indian Hidden Gems",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across Indian Hidden Gems, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "575351": {
+      "tmdb_id": 575351,
+      "title": "Kumbalangi Nights",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.8,
+      "underrated_reason": "Frequently cited across Indian Hidden Gems, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 16,
+      "underrated_sources": [
+        "Indian Hidden Gems",
+        "Reddit"
+      ],
+      "awards": [
+        "4 Kerala State Film Awards"
+      ],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Indian Hidden Gems",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across Indian Hidden Gems, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "610482": {
+      "tmdb_id": 610482,
+      "title": "Agent Sai Srinivasa Athreya",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Indian Hidden Gems, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 39,
+      "underrated_sources": [
+        "Indian Hidden Gems",
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Indian Hidden Gems",
+        "Reddit"
+      ],
+      "highlights": [
+        "Frequently cited across Indian Hidden Gems, Reddit underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    },
+    "1056380": {
+      "tmdb_id": 1056380,
+      "title": "The Coffee Table",
+      "is_hidden_gem": true,
+      "is_underrated_gem": true,
+      "underrated_score": 8.5,
+      "underrated_reason": "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections.",
+      "audience_choice": true,
+      "reddit_mentions": 38,
+      "underrated_sources": [
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "awards": [],
+      "tags": [
+        "Underrated",
+        "Hidden Gem",
+        "Multi-Source Consensus",
+        "People's Choice ★",
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "highlights": [
+        "Frequently cited across Reddit, Rotten Tomatoes underrated roundups as an essential overlooked gem that shines alongside our catalog collections."
+      ]
+    }
+  }
+}

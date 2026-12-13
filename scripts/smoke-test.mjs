@@ -202,6 +202,18 @@ async function run() {
   if (!mindApiJson.count || mindApiJson.count < 130 || (mindApiJson.movies?.[0]?.mind_bending_score || 0) < 9.9) {
     throw new Error(`Expected >= 130 Mind-Benders with top score >= 9.9, got ${mindApiJson.count}`);
   }
+  const underratedListRes = await fetch(`${base}/lists/best-underrated-movies`);
+  if (underratedListRes.status !== 200) {
+    throw new Error(`/lists/best-underrated-movies returned HTTP ${underratedListRes.status}`);
+  }
+  const underratedListHtml = await underratedListRes.text();
+  if (!underratedListHtml.includes("Coherence") || !underratedListHtml.includes("Underrated")) {
+    throw new Error("/lists/best-underrated-movies missing expected Underrated titles/badges");
+  }
+  const underratedApiJson = await (await fetch(`${base}/api/movies?sort=underrated&tag=Underrated`)).json();
+  if (!underratedApiJson.count || underratedApiJson.count < 245 || (underratedApiJson.movies?.[0]?.underrated_score || 0) < 9.0) {
+    throw new Error(`Expected >= 245 Underrated gems with top score >= 9.0, got ${underratedApiJson.count}`);
+  }
 
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)
   const unauthMcp = await fetch(`${base}/mcp`, {
