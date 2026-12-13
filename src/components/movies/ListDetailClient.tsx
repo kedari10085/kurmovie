@@ -309,7 +309,7 @@ export function ListDetailClient({
                   </Badge>
                 )}
                 {(movie.content_flags || [])
-                  .filter((cf) => !/not for mild heart|gore level|banned\/censored|religious|unsettlement|unsettling|breathtaking|visual masterpiece|thriller essential|thriller \d|mind-bending|mind-bender/i.test(cf))
+                  .filter((cf) => !/not for mild heart|gore level|banned\/censored|religious|unsettlement|unsettling|breathtaking|visual masterpiece|thriller essential|thriller \d|mind-bending|mind-bender|people's choice/i.test(cf))
                   .slice(0, 2)
                   .map((cf) => (
                     <Badge key={cf} tone={/18\+|gore|horror|sex/i.test(cf) ? "crimson" : "neutral"}>{cf}</Badge>
