@@ -178,6 +178,30 @@ async function run() {
   if (!visualSortedJson.count || visualSortedJson.count < 180 || (visualSortedJson.movies?.[0]?.visual_beauty_score || 0) < 9.9) {
     throw new Error(`Expected >= 180 Breathtaking films with top score >= 9.9, got ${visualSortedJson.count}`);
   }
+  const thrillerListRes = await fetch(`${base}/lists/best-thrillers-of-all-time`);
+  if (thrillerListRes.status !== 200) {
+    throw new Error(`/lists/best-thrillers-of-all-time returned HTTP ${thrillerListRes.status}`);
+  }
+  const thrillerListHtml = await thrillerListRes.text();
+  if (!thrillerListHtml.includes("The Silence of the Lambs") || !thrillerListHtml.includes("Thriller")) {
+    throw new Error("/lists/best-thrillers-of-all-time missing expected Thriller titles/badges");
+  }
+  const mindListRes = await fetch(`${base}/lists/best-mind-bending-movies`);
+  if (mindListRes.status !== 200) {
+    throw new Error(`/lists/best-mind-bending-movies returned HTTP ${mindListRes.status}`);
+  }
+  const mindListHtml = await mindListRes.text();
+  if (!mindListHtml.includes("Memento") || !mindListHtml.includes("Mind-Bender")) {
+    throw new Error("/lists/best-mind-bending-movies missing expected Mind-Bender titles/badges");
+  }
+  const thrillerApiJson = await (await fetch(`${base}/api/movies?sort=thriller&tag=Thriller`)).json();
+  if (!thrillerApiJson.count || thrillerApiJson.count < 220 || (thrillerApiJson.movies?.[0]?.thriller_score || 0) < 9.9) {
+    throw new Error(`Expected >= 220 Thriller essentials with top score >= 9.9, got ${thrillerApiJson.count}`);
+  }
+  const mindApiJson = await (await fetch(`${base}/api/movies?sort=mind-bending&tag=Mind-Bending`)).json();
+  if (!mindApiJson.count || mindApiJson.count < 130 || (mindApiJson.movies?.[0]?.mind_bending_score || 0) < 9.9) {
+    throw new Error(`Expected >= 130 Mind-Benders with top score >= 9.9, got ${mindApiJson.count}`);
+  }
 
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)
   const unauthMcp = await fetch(`${base}/mcp`, {

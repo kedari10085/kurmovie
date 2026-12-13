@@ -185,7 +185,7 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
           className="w-full rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
         >
           <option value="all">All Tags</option>
-          {["Breathtaking", "Cinematography", "Martial Arts", "Wuxia", "Kung Fu", "Samurai", "Muay Thai", "Pencak Silat", "Chinese Cinema", "Hong Kong Cinema", "Horror", "Gore", "Unsettling", "Not for Mild Heart", "People's Choice", "Religious Gore", "Banned Film", "Sexual Content", "Emotional Romance", "18+", "Family Safe", "Art House & Festival", "Revenge Saga"].map((t) => (
+          {["Thriller", "Mind-Bending", "Plot Twist", "Breathtaking", "Cinematography", "Neo-Noir", "Political Paranoia", "Hitchcock Suspense", "Martial Arts", "Wuxia", "Kung Fu", "Samurai", "Muay Thai", "Pencak Silat", "Chinese Cinema", "Hong Kong Cinema", "Horror", "Gore", "Unsettling", "Not for Mild Heart", "People's Choice", "Religious Gore", "Banned Film", "Sexual Content", "Emotional Romance", "18+", "Family Safe", "Art House & Festival", "Revenge Saga"].map((t) => (
             <option key={t} value={t}>{t}</option>
           ))}
         </select>
@@ -289,6 +289,8 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
               className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-1.5 text-xs text-[var(--km-text)]"
             >
               <option value="kurscore">Sort: KurScore</option>
+              <option value="thriller">Sort: Best Thrillers (High → Low)</option>
+              <option value="mind-bending">Sort: Most Mind-Bending (High → Low)</option>
               <option value="breathtaking">Sort: Most Breathtaking Visuals (High → Low)</option>
               <option value="unsettlement">Sort: Most Unsettling (High → Low)</option>
               <option value="banned">Sort: Most Banned Countries</option>

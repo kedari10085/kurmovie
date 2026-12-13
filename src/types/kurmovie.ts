@@ -155,6 +155,13 @@ export interface MovieRecord {
   is_breathtaking?: boolean;
   visual_beauty_score?: number | null;
   visual_beauty_reason?: string | null;
+  is_thriller_essential?: boolean;
+  thriller_score?: number | null;
+  thriller_reason?: string | null;
+  thriller_subgenre?: string | null;
+  is_mind_bending?: boolean;
+  mind_bending_score?: number | null;
+  mind_bending_reason?: string | null;
   is_religious_gore?: boolean;
   poster_image: MovieImageRecord | null;
   backdrop_image: MovieImageRecord | null;

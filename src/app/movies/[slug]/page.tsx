@@ -135,6 +135,12 @@ export default async function MovieDetailPage({
             {typeof movie.visual_beauty_score === "number" && (
               <Badge tone="teal">Breathtaking {movie.visual_beauty_score.toFixed(1)}/10</Badge>
             )}
+            {typeof movie.thriller_score === "number" && (
+              <Badge tone="orange">Thriller {movie.thriller_score.toFixed(1)}/10</Badge>
+            )}
+            {typeof movie.mind_bending_score === "number" && (
+              <Badge tone="indigo">Mind-Bender {movie.mind_bending_score.toFixed(1)}/10</Badge>
+            )}
             {movie.not_for_faint_heart && (
               <Badge tone="crimson">Not for Mild Heart</Badge>
             )}
@@ -266,6 +272,10 @@ export default async function MovieDetailPage({
                         tone={
                           /18\+|gore|horror|sex|nc-17/i.test(cf)
                             ? "crimson"
+                            : /thriller/i.test(cf)
+                            ? "orange"
+                            : /mind-bend/i.test(cf)
+                            ? "indigo"
                             : /breathtaking|visual masterpiece/i.test(cf)
                             ? "teal"
                             : "neutral"
@@ -282,6 +292,40 @@ export default async function MovieDetailPage({
             <p className="rounded-xl bg-[var(--km-bg-muted)] px-3.5 py-2.5 text-xs text-[var(--km-text-muted)]">
               <strong className="text-[var(--km-text)]">Age Suitability:</strong> {movie.age_suitability_note}
             </p>
+          )}
+
+          {(typeof movie.thriller_score === "number" ||
+            typeof movie.mind_bending_score === "number" ||
+            movie.thriller_reason ||
+            movie.mind_bending_reason) && (
+            <div className="space-y-2 rounded-2xl border border-orange-500/35 bg-[var(--km-orange-soft)] p-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold uppercase tracking-wider text-[var(--km-orange)]">
+                  Thriller &amp; Mind-Bending Architecture
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {movie.thriller_subgenre && <Badge tone="neutral">{movie.thriller_subgenre}</Badge>}
+                  {typeof movie.thriller_score === "number" && (
+                    <Badge tone="orange">Thriller: {movie.thriller_score.toFixed(1)} / 10</Badge>
+                  )}
+                  {typeof movie.mind_bending_score === "number" && (
+                    <Badge tone="indigo">Mind-Bender: {movie.mind_bending_score.toFixed(1)} / 10</Badge>
+                  )}
+                </div>
+              </div>
+              {movie.thriller_reason && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-[var(--km-orange)]">Suspense &amp; Tension Craft: </strong>
+                  {movie.thriller_reason}
+                </p>
+              )}
+              {movie.mind_bending_reason && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-[var(--km-indigo)]">Puzzle, Timeline &amp; Twist Structure: </strong>
+                  {movie.mind_bending_reason}
+                </p>
+              )}
+            </div>
           )}
 
           {(typeof movie.visual_beauty_score === "number" || movie.visual_beauty_reason) && (

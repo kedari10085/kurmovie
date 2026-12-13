@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 interface BadgeProps {
-  tone?: "neutral" | "gold" | "crimson" | "emerald" | "info" | "kids" | "violet" | "teal";
+  tone?: "neutral" | "gold" | "crimson" | "emerald" | "info" | "kids" | "violet" | "teal" | "orange" | "indigo";
   children: ReactNode;
   className?: string;
 }
@@ -16,6 +16,8 @@ export function Badge({ tone = "neutral", children, className = "" }: BadgeProps
     kids: "bg-amber-500/15 text-amber-400 border-amber-500/35",
     violet: "bg-violet-500/15 text-violet-400 border-violet-500/35",
     teal: "bg-[var(--km-teal-soft)] text-[var(--km-teal)] border-teal-500/35",
+    orange: "bg-[var(--km-orange-soft)] text-[var(--km-orange)] border-orange-500/35",
+    indigo: "bg-[var(--km-indigo-soft)] text-[var(--km-indigo)] border-indigo-500/35",
   };
 
   return (

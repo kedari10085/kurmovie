@@ -20,6 +20,10 @@
   --km-info: #38bdf8;
   --km-teal: #2dd4bf;
   --km-teal-soft: rgba(45, 212, 191, 0.14);
+  --km-orange: #fb923c;
+  --km-orange-soft: rgba(251, 146, 60, 0.14);
+  --km-indigo: #818cf8;
+  --km-indigo-soft: rgba(129, 140, 248, 0.15);
 
   /* Kids Friendly Accents */
   --km-kids-accent: #f59e0b;
@@ -51,6 +55,10 @@
   --km-info: #0369a1;
   --km-teal: #0f766e;
   --km-teal-soft: rgba(15, 118, 110, 0.12);
+  --km-orange: #c2410c;
+  --km-orange-soft: rgba(194, 65, 12, 0.11);
+  --km-indigo: #4338ca;
+  --km-indigo-soft: rgba(67, 56, 202, 0.11);
 
   --km-kids-accent: #d97706;
   --km-kids-mint: #059669;

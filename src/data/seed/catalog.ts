@@ -15,6 +15,8 @@ import disturbingSeed from "./disturbing-catalog.json";
 import disturbingEnrichments from "./disturbing-enrichments.json";
 import visualSeed from "./visual-beauty-catalog.json";
 import visualEnrichments from "./visual-beauty-enrichments.json";
+import thrillerSeed from "./thriller-catalog.json";
+import thrillerEnrichments from "./thriller-enrichments.json";
 
 export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "en", label: "English", tmdb_lang: "en", display_order: 1, min_vote_count: 3000, is_active: true },
@@ -1679,13 +1681,72 @@ function applyVisualEnrichment(movie: MovieRecord): MovieRecord {
   };
 }
 
+type ThrillerEnrichmentEntry = {
+  is_thriller_essential: boolean;
+  thriller_score: number | null;
+  thriller_reason: string | null;
+  thriller_subgenre: string | null;
+  is_mind_bending: boolean;
+  mind_bending_score: number | null;
+  mind_bending_reason: string | null;
+  reddit_mentions: number;
+  audience_choice: boolean;
+};
+
+const THRILLER_ENRICH_BY_TMDB = thrillerEnrichments as Record<string, ThrillerEnrichmentEntry>;
+
+function applyThrillerEnrichment(movie: MovieRecord): MovieRecord {
+  const te = movie.tmdb_id ? THRILLER_ENRICH_BY_TMDB[String(movie.tmdb_id)] : undefined;
+  if (!te) return movie;
+
+  const contentFlags = new Set<string>(movie.content_flags || []);
+  if (te.is_thriller_essential && typeof te.thriller_score === "number") {
+    contentFlags.add("Thriller Essential");
+    contentFlags.add(`Thriller ${te.thriller_score.toFixed(1)}/10`);
+  }
+  if (te.is_mind_bending && typeof te.mind_bending_score === "number") {
+    contentFlags.add("Mind-Bending");
+    contentFlags.add(`Mind-Bender ${te.mind_bending_score.toFixed(1)}/10`);
+  }
+  if (te.audience_choice) contentFlags.add("People's Choice");
+
+  const tags = new Set<string>([
+    ...(movie.tags || []),
+    ...(te.thriller_subgenre ? [te.thriller_subgenre] : []),
+    ...(te.is_thriller_essential ? ["Thriller", "Suspense", "Best Thrillers"] : []),
+    ...(te.is_mind_bending ? ["Mind-Bending", "Mind Bender", "Plot Twist", "Puzzle Box"] : []),
+    ...(te.audience_choice ? ["People's Choice", "Audience Choice", "Reddit Consensus"] : []),
+  ]);
+
+  const highlights = Array.from(
+    new Set([...(movie.highlights || []), te.thriller_reason || "", te.mind_bending_reason || ""].filter(Boolean))
+  );
+
+  return {
+    ...movie,
+    is_thriller_essential: Boolean(movie.is_thriller_essential || te.is_thriller_essential),
+    thriller_score: te.thriller_score ?? movie.thriller_score ?? null,
+    thriller_reason: te.thriller_reason ?? movie.thriller_reason ?? null,
+    thriller_subgenre: te.thriller_subgenre ?? movie.thriller_subgenre ?? null,
+    is_mind_bending: Boolean(movie.is_mind_bending || te.is_mind_bending),
+    mind_bending_score: te.mind_bending_score ?? movie.mind_bending_score ?? null,
+    mind_bending_reason: te.mind_bending_reason ?? movie.mind_bending_reason ?? null,
+    reddit_mentions: Math.max(movie.reddit_mentions || 0, te.reddit_mentions || 0),
+    audience_choice: Boolean(movie.audience_choice || te.audience_choice),
+    content_flags: [...contentFlags],
+    tags: [...tags].slice(0, 22),
+    highlights: highlights.slice(0, 4),
+  };
+}
+
 export const SEED_MOVIES: MovieRecord[] = [
-  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment),
-  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment),
-  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment),
-  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment),
-  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment),
-  ...(visualSeed.movies as MovieRecord[]),
+  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment),
+  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment),
+  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment),
+  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment),
+  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment).map(applyThrillerEnrichment),
+  ...(visualSeed.movies as MovieRecord[]).map(applyThrillerEnrichment),
+  ...(thrillerSeed.movies as MovieRecord[]),
 ];
 
 const MOVIE_BY_TMDB_ID = new Map<number, MovieRecord>();
@@ -1821,6 +1882,28 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     version: 1,
     updated_at: "2026-12-12",
     items: mapTmdbIdsToListItems(visualSeed.visual_ranked_tmdb_ids as number[]),
+  },
+  {
+    id: 53,
+    slug: "best-thrillers-of-all-time",
+    title: "Best Thrillers & Suspense Classics of All Time",
+    description: "240 essential thrillers compiled from Reddit, AFI 100 Thrills, Hitchcockian & neo-noir canons, Korean, Spanish, European & Indian regional thrillers — ranked highest Thriller Intensity to lowest with plot hooks, twist notes & People's Choice ★.",
+    category: "thriller",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-13",
+    items: mapTmdbIdsToListItems(thrillerSeed.thriller_ranked_tmdb_ids as number[]),
+  },
+  {
+    id: 54,
+    slug: "best-mind-bending-movies",
+    title: "Best Mind-Bending & Twist Cinema (Puzzle, Time-Loop & Psychological)",
+    description: "137 mind-bending movies featuring non-linear timelines, time-loop paradoxes, unreliable narrators & perception-shattering twists — ranked highest Mind-Bender Intensity to lowest.",
+    category: "mind-bending",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-13",
+    items: mapTmdbIdsToListItems(thrillerSeed.mind_bending_ranked_tmdb_ids as number[]),
   },
   {
     id: 2,

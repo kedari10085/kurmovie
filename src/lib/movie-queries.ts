@@ -100,6 +100,18 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         typeof m.visual_beauty_score !== "number"
       )
         return false;
+      if (
+        (params.list === "thriller" || params.list === "thrillers") &&
+        !m.is_thriller_essential &&
+        typeof m.thriller_score !== "number"
+      )
+        return false;
+      if (
+        (params.list === "mind-bending" || params.list === "mind-bender") &&
+        !m.is_mind_bending &&
+        typeof m.mind_bending_score !== "number"
+      )
+        return false;
     }
 
     if (params.award && params.award !== "all") {
@@ -139,6 +151,19 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         targetTag === "every frame a painting"
       ) {
         if (!m.is_breathtaking && typeof m.visual_beauty_score !== "number") return false;
+      } else if (
+        targetTag === "thriller" ||
+        targetTag === "best thrillers" ||
+        targetTag === "thriller essential"
+      ) {
+        if (!m.is_thriller_essential && typeof m.thriller_score !== "number") return false;
+      } else if (
+        targetTag === "mind-bending" ||
+        targetTag === "mind bender" ||
+        targetTag === "mind-bender" ||
+        targetTag === "puzzle box"
+      ) {
+        if (!m.is_mind_bending && typeof m.mind_bending_score !== "number") return false;
       } else {
         const tagPool = [
           m.title_type || "",
@@ -147,6 +172,9 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
           m.ban_reason || "",
           m.unsettlement_reason || "",
           m.visual_beauty_reason || "",
+          m.thriller_reason || "",
+          m.thriller_subgenre || "",
+          m.mind_bending_reason || "",
           ...m.genres,
           ...(m.tags || []),
           ...(m.content_flags || []),
@@ -172,6 +200,9 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         m.ban_reason || "",
         m.unsettlement_reason || "",
         m.visual_beauty_reason || "",
+        m.thriller_reason || "",
+        m.thriller_subgenre || "",
+        m.mind_bending_reason || "",
         m.not_for_faint_heart ? "not for mild heart" : "",
         m.audience_choice ? "people's choice peoples choice audience choice reddit consensus r/goremovies" : "",
         m.is_religious_gore ? "religious gore cult" : "",
@@ -179,6 +210,12 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         m.is_unsettling || typeof m.unsettlement_level === "number" ? "unsettling disturbing bleak scar on memory" : "",
         m.is_breathtaking || typeof m.visual_beauty_score === "number"
           ? "breathtaking beautiful visually stunning cinematography every frame a painting"
+          : "",
+        m.is_thriller_essential || typeof m.thriller_score === "number"
+          ? "thriller suspense best thrillers noir mystery"
+          : "",
+        m.is_mind_bending || typeof m.mind_bending_score === "number"
+          ? "mind-bending mind bender plot twist puzzle box time loop"
           : "",
         ...m.genres,
         ...(m.tags || []),
@@ -198,6 +235,20 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
 
   const sort = params.sort || "kurscore";
   list = [...list].sort((a, b) => {
+    if (sort === "thriller" || sort === "thrillers") {
+      const diff = (b.thriller_score ?? -1) - (a.thriller_score ?? -1);
+      if (diff !== 0) return diff;
+      const mDiff = (b.reddit_mentions ?? 0) - (a.reddit_mentions ?? 0);
+      if (mDiff !== 0) return mDiff;
+      return (b.mind_bending_score ?? 0) - (a.mind_bending_score ?? 0);
+    }
+    if (sort === "mind-bending" || sort === "mind-bender") {
+      const diff = (b.mind_bending_score ?? -1) - (a.mind_bending_score ?? -1);
+      if (diff !== 0) return diff;
+      const mDiff = (b.reddit_mentions ?? 0) - (a.reddit_mentions ?? 0);
+      if (mDiff !== 0) return mDiff;
+      return (b.thriller_score ?? 0) - (a.thriller_score ?? 0);
+    }
     if (sort === "breathtaking" || sort === "visual") {
       const diff = (b.visual_beauty_score ?? -1) - (a.visual_beauty_score ?? -1);
       if (diff !== 0) return diff;

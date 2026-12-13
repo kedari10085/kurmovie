@@ -61,6 +61,8 @@ export default async function HomePage({
   const horror100List = getEditorialListBySlug("best-100-horror-movies");
   const disturbingList = getEditorialListBySlug("most-disturbing-and-unsettling-movies");
   const breathtakingList = getEditorialListBySlug("most-beautiful-and-breathtaking-movies");
+  const thrillerList = getEditorialListBySlug("best-thrillers-of-all-time");
+  const mindBendingList = getEditorialListBySlug("best-mind-bending-movies");
   const chineseShowcase = (chinese100List?.items || [])
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
@@ -86,6 +88,14 @@ export default async function HomePage({
     .map((it) => moviesById.get(it.movie_id))
     .filter((m): m is NonNullable<typeof m> => Boolean(m));
   const breathtakingShowcase = (breathtakingList?.items || [])
+    .slice(0, 12)
+    .map((it) => moviesById.get(it.movie_id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const thrillerShowcase = (thrillerList?.items || [])
+    .slice(0, 12)
+    .map((it) => moviesById.get(it.movie_id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const mindBendingShowcase = (mindBendingList?.items || [])
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
     .filter((m): m is NonNullable<typeof m> => Boolean(m));
@@ -148,6 +158,8 @@ export default async function HomePage({
 
             <div className="flex flex-wrap gap-2 text-xs">
               {[
+                { href: "/lists/best-thrillers-of-all-time", label: "Best Thrillers (240)" },
+                { href: "/lists/best-mind-bending-movies", label: "Mind-Bending & Twists (137)" },
                 { href: "/lists/most-beautiful-and-breathtaking-movies", label: "Most Beautiful & Breathtaking" },
                 { href: "/lists/most-disturbing-and-unsettling-movies", label: "Most Disturbing & Unsettling" },
                 { href: "/lists/most-banned-movies", label: "Most Banned Movies (By Country)" },
@@ -156,6 +168,7 @@ export default async function HomePage({
                 { href: "/lists/best-100-chinese-movies", label: "Best 100 Chinese Movies" },
                 { href: "/lists/best-100-martial-arts-movies", label: "Best 100 Martial Arts" },
                 { href: "/browse?tag=People%27s%20Choice", label: "★ People's Choice" },
+                { href: "/browse?tag=Mind-Bending", label: "Mind-Benders" },
                 { href: "/browse?tag=Breathtaking", label: "Breathtaking Visuals" },
                 { href: "/browse?tag=Unsettling", label: "Unsettling / Bleak" },
               ].map((pill) => (
@@ -337,6 +350,24 @@ export default async function HomePage({
         />
       )}
 
+      {thrillerShowcase.length > 0 && (
+        <MovieRow
+          title="Best Thrillers & Suspense Classics — Every Twist & Tension"
+          seeAllHref="/lists/best-thrillers-of-all-time"
+          items={thrillerShowcase.map((movie) => ({ movie }))}
+          watchlistIds={watchlistIds}
+        />
+      )}
+
+      {mindBendingShowcase.length > 0 && (
+        <MovieRow
+          title="Mind-Bending Cinema — Puzzles, Time-Loops & Twists"
+          seeAllHref="/lists/best-mind-bending-movies"
+          items={mindBendingShowcase.map((movie) => ({ movie }))}
+          watchlistIds={watchlistIds}
+        />
+      )}
+
       {breathtakingShowcase.length > 0 && (
         <MovieRow
           title="Most Beautiful & Breathtaking Cinema — Every Frame a Painting"
@@ -371,6 +402,8 @@ export default async function HomePage({
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
+            { href: "/lists/best-thrillers-of-all-time", title: "Best Thrillers of All Time", sub: "240 Hitchcock, Neo-Noir, Korean, Indian & global suspense classics", Icon: Flame },
+            { href: "/lists/best-mind-bending-movies", title: "Best Mind-Bending Cinema", sub: "137 puzzle-box, time-loop, unreliable narrator & twist picks", Icon: Sparkles },
             { href: "/lists/most-beautiful-and-breathtaking-movies", title: "Most Beautiful & Breathtaking", sub: "191 painterly, breathtaking & cinematography icons", Icon: Sparkles },
             { href: "/lists/most-disturbing-and-unsettling-movies", title: "Most Disturbing & Unsettling", sub: "156 scar-on-memory bleak, psychological & extreme picks", Icon: ShieldAlert },
             { href: "/lists/most-banned-movies", title: "Most Banned Movies Globally", sub: "98 films ranked by country bans (Religious, Political, Horror & More)", Icon: ShieldAlert },

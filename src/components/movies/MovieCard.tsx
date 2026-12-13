@@ -91,6 +91,18 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
             </Badge>
           )}
 
+          {typeof movie.thriller_score === "number" && (
+            <Badge tone="orange" className="font-semibold">
+              Thriller {movie.thriller_score.toFixed(1)}/10
+            </Badge>
+          )}
+
+          {typeof movie.mind_bending_score === "number" && (
+            <Badge tone="indigo" className="font-semibold">
+              Mind-Bender {movie.mind_bending_score.toFixed(1)}/10
+            </Badge>
+          )}
+
           {movie.is_oscar_winner ? (
             <Badge tone="gold">
               <Award className="h-3 w-3" aria-hidden="true" />
