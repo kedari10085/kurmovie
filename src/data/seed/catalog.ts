@@ -19,6 +19,8 @@ import thrillerSeed from "./thriller-catalog.json";
 import thrillerEnrichments from "./thriller-enrichments.json";
 import underratedSeed from "./underrated-catalog.json";
 import underratedEnrichments from "./underrated-enrichments.json";
+import animationSeed from "./animation-catalog.json";
+import animationEnrichments from "./animation-enrichments.json";
 
 export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "en", label: "English", tmdb_lang: "en", display_order: 1, min_vote_count: 3000, is_active: true },
@@ -1811,15 +1813,100 @@ function applyUnderratedEnrichment(movie: MovieRecord): MovieRecord {
   };
 }
 
+type AnimationEnrichmentEntry = {
+  is_animation_essential: boolean;
+  is_anime: boolean;
+  animation_score: number | null;
+  animation_reason: string | null;
+  animation_medium: string | null;
+  is_oscar_winner?: boolean;
+  is_breathtaking?: boolean;
+  is_unsettling?: boolean;
+  is_mind_bending?: boolean;
+  is_thriller_essential?: boolean;
+  is_hidden_gem?: boolean;
+  audience_choice: boolean;
+  reddit_mentions: number;
+  awards?: string[];
+  tags?: string[];
+  highlights?: string[];
+};
+
+const ANIMATION_ENRICH_BY_TMDB = (animationEnrichments as { enrichments: Record<string, AnimationEnrichmentEntry> }).enrichments;
+
+function applyAnimationEnrichment(movie: MovieRecord): MovieRecord {
+  const ae = movie.tmdb_id ? ANIMATION_ENRICH_BY_TMDB[String(movie.tmdb_id)] : undefined;
+  if (!ae) return movie;
+
+  const animScore = ae.animation_score ?? movie.animation_score ?? null;
+  const contentFlags = new Set<string>(movie.content_flags || []);
+  contentFlags.add(ae.is_anime ? "Anime Masterpiece" : "Animation Essential");
+  if (typeof animScore === "number") {
+    contentFlags.add(`Animation ${animScore.toFixed(1)}/10`);
+  }
+  if (ae.is_oscar_winner) contentFlags.add("Oscar Winner");
+  if (ae.is_breathtaking) contentFlags.add("Breathtaking Visuals");
+  if (ae.is_unsettling) contentFlags.add("Unsettling / Dark Themes");
+  if (ae.is_mind_bending) contentFlags.add("Mind-Bending");
+  if (ae.audience_choice) contentFlags.add("People's Choice");
+
+  const tags = new Set<string>([
+    ...(movie.tags || []),
+    "Animation",
+    ...(ae.is_anime ? ["Anime"] : []),
+    ...(ae.tags || []),
+  ]);
+
+  const highlights = Array.from(
+    new Set([...(movie.highlights || []), ...(ae.highlights || []), ae.animation_reason || ""].filter(Boolean))
+  );
+
+  const visualScore =
+    movie.visual_beauty_score ??
+    (ae.is_breathtaking && typeof movie.tmdb_rating === "number"
+      ? Number(Math.min(9.8, Math.max(8.5, 7.6 + (movie.tmdb_rating - 6.5) * 0.8 + 0.3)).toFixed(1))
+      : null);
+  const unsettleLevel = movie.unsettlement_level ?? (ae.is_unsettling ? 8.2 : null);
+  const mindScore = movie.mind_bending_score ?? (ae.is_mind_bending ? 8.6 : null);
+  const thrillerScore = movie.thriller_score ?? (ae.is_thriller_essential ? 8.4 : null);
+
+  return {
+    ...movie,
+    genres: Array.from(new Set(["Animation", ...movie.genres])),
+    is_oscar_winner: Boolean(movie.is_oscar_winner || ae.is_oscar_winner),
+    is_hidden_gem: Boolean(movie.is_hidden_gem || ae.is_hidden_gem),
+    is_breathtaking: Boolean(movie.is_breathtaking || ae.is_breathtaking),
+    visual_beauty_score: visualScore,
+    is_unsettling: Boolean(movie.is_unsettling || ae.is_unsettling),
+    unsettlement_level: unsettleLevel,
+    is_mind_bending: Boolean(movie.is_mind_bending || ae.is_mind_bending),
+    mind_bending_score: mindScore,
+    is_thriller_essential: Boolean(movie.is_thriller_essential || ae.is_thriller_essential),
+    thriller_score: thrillerScore,
+    is_animation_essential: true,
+    is_anime: Boolean(movie.is_anime || ae.is_anime),
+    animation_score: animScore,
+    animation_reason: ae.animation_reason ?? movie.animation_reason ?? null,
+    animation_medium: ae.animation_medium ?? movie.animation_medium ?? null,
+    reddit_mentions: Math.max(movie.reddit_mentions || 0, ae.reddit_mentions || 0),
+    audience_choice: Boolean(movie.audience_choice || ae.audience_choice),
+    awards: Array.from(new Set([...(movie.awards || []), ...(ae.awards || [])])),
+    content_flags: [...contentFlags],
+    tags: [...tags].slice(0, 26),
+    highlights: highlights.slice(0, 4),
+  };
+}
+
 export const SEED_MOVIES: MovieRecord[] = [
-  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
-  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
-  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
-  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
-  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
-  ...(visualSeed.movies as MovieRecord[]).map(applyThrillerEnrichment).map(applyUnderratedEnrichment),
-  ...(thrillerSeed.movies as MovieRecord[]).map(applyUnderratedEnrichment),
-  ...(underratedSeed.movies as MovieRecord[]),
+  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
+  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
+  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
+  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
+  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
+  ...(visualSeed.movies as MovieRecord[]).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
+  ...(thrillerSeed.movies as MovieRecord[]).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
+  ...(underratedSeed.movies as MovieRecord[]).map(applyAnimationEnrichment),
+  ...(animationSeed.movies as MovieRecord[]),
 ];
 
 const MOVIE_BY_TMDB_ID = new Map<number, MovieRecord>();
@@ -1997,6 +2084,42 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
       .map((m, idx) => ({ rank: idx + 1, movie_id: m.id, reason: "" })),
   },
   {
+    id: 56,
+    slug: "best-animation-movies",
+    title: "Best Animation Movies of All Time (Anime, Studio CG, Stop-Motion & Global)",
+    description: "168+ essential animated feature films compiled from FilmsGraph Top 50, IMDb Top 250, Rotten Tomatoes, Reddit, Academy Award winners & nominees, MyAnimeList, BFI, Laika, Cartoon Saloon, Chinese Donghua & Indian Animation.",
+    category: "animation",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-14",
+    items: SEED_MOVIES.filter((m) => m.is_animation_essential || typeof m.animation_score === "number" || m.genres.includes("Animation"))
+      .sort(
+        (a, b) =>
+          (b.animation_score ?? -1) - (a.animation_score ?? -1) ||
+          (b.reddit_mentions ?? 0) - (a.reddit_mentions ?? 0) ||
+          (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0)
+      )
+      .map((m, idx) => ({ rank: idx + 1, movie_id: m.id, reason: "" })),
+  },
+  {
+    id: 57,
+    slug: "best-anime-movies",
+    title: "Best Anime Movies of All Time (Ghibli, Kon, Shinkai, Hosoda & Modern Classics)",
+    description: "68+ landmark Japanese & Indo-Japanese anime movies ranked across Reddit (r/anime, r/MovieSuggestions), MyAnimeList, Rotten Tomatoes 100 Best Anime, IMDb, FilmsGraph & BFI with Oscar, Unsettling, Breathtaking & People's Choice ★ attributes.",
+    category: "anime",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-14",
+    items: SEED_MOVIES.filter((m) => m.is_anime)
+      .sort(
+        (a, b) =>
+          (b.animation_score ?? -1) - (a.animation_score ?? -1) ||
+          (b.reddit_mentions ?? 0) - (a.reddit_mentions ?? 0) ||
+          (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0)
+      )
+      .map((m, idx) => ({ rank: idx + 1, movie_id: m.id, reason: "" })),
+  },
+  {
     id: 2,
     slug: "best-oscar-winners",
     title: "Best Oscar Winners",
@@ -2089,11 +2212,17 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
       status: "draft" as const,
       version: 1,
       updated_at: "2026-12-11",
-      items: SEED_MOVIES.filter((m) => m.genres.includes(genre)).map((m, idx) => ({
-        rank: idx + 1,
-        movie_id: m.id,
-        reason: "",
-      })),
+      items: SEED_MOVIES.filter((m) => m.genres.includes(genre))
+        .sort((a, b) =>
+          genre === "Animation"
+            ? (b.animation_score ?? b.tmdb_rating ?? 0) - (a.animation_score ?? a.tmdb_rating ?? 0)
+            : 0
+        )
+        .map((m, idx) => ({
+          rank: idx + 1,
+          movie_id: m.id,
+          reason: "",
+        })),
     })
   ),
 ];

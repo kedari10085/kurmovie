@@ -1,0 +1,1500 @@
+{
+  "generated_at": "2026-12-14T22:45:00Z",
+  "count": 40,
+  "enrichments": {
+    "81": {
+      "tmdb_id": 81,
+      "title": "Nausicaä of the Valley of the Wind",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.8,
+      "animation_reason": "Acclaimed anime feature (1984) — ranked #40 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #40, IMDb, Rotten Tomatoes, Reddit, Studio Ghibli).",
+      "animation_medium": "Anime (Topcraft / Ghibli)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 34,
+      "sources": [
+        "FilmsGraph #40",
+        "IMDb",
+        "Rotten Tomatoes",
+        "Reddit",
+        "Studio Ghibli"
+      ],
+      "awards": [
+        "FilmsGraph Top 50 Animation (#40)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Topcraft / Ghibli)",
+        "FilmsGraph Top 50",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (1984) — ranked #40 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #40, IMDb, Rotten Tomatoes, Reddit, Studio Ghibli)."
+      ]
+    },
+    "128": {
+      "tmdb_id": 128,
+      "title": "Princess Mononoke",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 9.1,
+      "animation_reason": "Acclaimed anime feature (1997) — ranked #13 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #13, IMDb Top 250, Rotten Tomatoes, Reddit, MyAnimeList, Empire).",
+      "animation_medium": "Anime (Hand-Drawn Ghibli)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 43,
+      "sources": [
+        "FilmsGraph #13",
+        "IMDb Top 250",
+        "Rotten Tomatoes",
+        "Reddit",
+        "MyAnimeList",
+        "Empire"
+      ],
+      "awards": [
+        "FilmsGraph Top 50 Animation (#13)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Hand-Drawn Ghibli)",
+        "FilmsGraph Top 50",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (1997) — ranked #13 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #13, IMDb Top 250, Rotten Tomatoes, Reddit, MyAnimeList, Empire)."
+      ]
+    },
+    "129": {
+      "tmdb_id": 129,
+      "title": "Spirited Away",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 9.7,
+      "animation_reason": "Acclaimed anime feature (2001) — ranked #1 on the FilmsGraph Top 50 Animation chart and Academy Award winner for Best Animated Feature, championed across multi-website consensus (FilmsGraph #1, IMDb Top 250, Rotten Tomatoes, Reddit, MyAnimeList, Empire, Oscar Winner).",
+      "animation_medium": "Anime (Hand-Drawn Ghibli)",
+      "is_oscar_winner": true,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 36,
+      "sources": [
+        "FilmsGraph #1",
+        "IMDb Top 250",
+        "Rotten Tomatoes",
+        "Reddit",
+        "MyAnimeList",
+        "Empire",
+        "Oscar Winner"
+      ],
+      "awards": [
+        "Academy Award Winner (Best Animated Feature)",
+        "FilmsGraph Top 50 Animation (#1)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Hand-Drawn Ghibli)",
+        "FilmsGraph Top 50",
+        "Oscar Winner",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (2001) — ranked #1 on the FilmsGraph Top 50 Animation chart and Academy Award winner for Best Animated Feature, championed across multi-website consensus (FilmsGraph #1, IMDb Top 250, Rotten Tomatoes, Reddit, MyAnimeList, Empire, Oscar Winner)."
+      ]
+    },
+    "149": {
+      "tmdb_id": 149,
+      "title": "Akira",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.8,
+      "animation_reason": "Acclaimed anime feature (1988) — ranked #38 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #38, BFI, Empire, IndieWire, Reddit, Rotten Tomatoes).",
+      "animation_medium": "Anime (Cel Animation Milestone)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": true,
+      "is_mind_bending": true,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 37,
+      "sources": [
+        "FilmsGraph #38",
+        "BFI",
+        "Empire",
+        "IndieWire",
+        "Reddit",
+        "Rotten Tomatoes"
+      ],
+      "awards": [
+        "FilmsGraph Top 50 Animation (#38)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Cel Animation Milestone)",
+        "FilmsGraph Top 50",
+        "Breathtaking",
+        "Unsettling",
+        "Mind-Bending",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (1988) — ranked #38 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #38, BFI, Empire, IndieWire, Reddit, Rotten Tomatoes)."
+      ]
+    },
+    "756": {
+      "tmdb_id": 756,
+      "title": "Fantasia",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.6,
+      "animation_reason": "Disney Experimental Classic landmark (1940) — championed across multi-website consensus (BFI, Rotten Tomatoes, AFI).",
+      "animation_medium": "Disney Experimental Classic",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 31,
+      "sources": [
+        "BFI",
+        "Rotten Tomatoes",
+        "AFI"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "Disney Experimental Classic",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Disney Experimental Classic landmark (1940) — championed across multi-website consensus (BFI, Rotten Tomatoes, AFI)."
+      ]
+    },
+    "2011": {
+      "tmdb_id": 2011,
+      "title": "Persepolis",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 9,
+      "animation_reason": "2D French Monochrome landmark (2007) — ranked #42 on the FilmsGraph Top 50 Animation chart and Academy Award-nominated milestone, championed across multi-website consensus (FilmsGraph #42, Rotten Tomatoes, Cannes Jury Prize, IMDb).",
+      "animation_medium": "2D French Monochrome",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": true,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 19,
+      "sources": [
+        "FilmsGraph #42",
+        "Rotten Tomatoes",
+        "Cannes Jury Prize",
+        "IMDb"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)",
+        "FilmsGraph Top 50 Animation (#42)"
+      ],
+      "tags": [
+        "Animation",
+        "2D French Monochrome",
+        "FilmsGraph Top 50",
+        "Oscar Nominee",
+        "Unsettling",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "2D French Monochrome landmark (2007) — ranked #42 on the FilmsGraph Top 50 Animation chart and Academy Award-nominated milestone, championed across multi-website consensus (FilmsGraph #42, Rotten Tomatoes, Cannes Jury Prize, IMDb)."
+      ]
+    },
+    "3509": {
+      "tmdb_id": 3509,
+      "title": "A Scanner Darkly",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.6,
+      "animation_reason": "Interpolated Rotoscope landmark (2006) — championed across multi-website consensus (Rotten Tomatoes, FilmVerdict, Reddit).",
+      "animation_medium": "Interpolated Rotoscope",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": false,
+      "is_mind_bending": true,
+      "is_thriller_essential": false,
+      "is_hidden_gem": true,
+      "audience_choice": true,
+      "reddit_mentions": 15,
+      "sources": [
+        "Rotten Tomatoes",
+        "FilmVerdict",
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "Interpolated Rotoscope",
+        "Mind-Bending",
+        "Underrated",
+        "Hidden Gem",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Interpolated Rotoscope landmark (2006) — championed across multi-website consensus (Rotten Tomatoes, FilmVerdict, Reddit)."
+      ]
+    },
+    "4935": {
+      "tmdb_id": 4935,
+      "title": "Howl's Moving Castle",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 9.3,
+      "animation_reason": "Acclaimed anime feature (2004) — ranked #18 on the FilmsGraph Top 50 Animation chart and Academy Award-nominated milestone, championed across multi-website consensus (FilmsGraph #18, IMDb Top 250, Rotten Tomatoes, Reddit, MyAnimeList).",
+      "animation_medium": "Anime (Hand-Drawn Ghibli)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 41,
+      "sources": [
+        "FilmsGraph #18",
+        "IMDb Top 250",
+        "Rotten Tomatoes",
+        "Reddit",
+        "MyAnimeList"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)",
+        "FilmsGraph Top 50 Animation (#18)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Hand-Drawn Ghibli)",
+        "FilmsGraph Top 50",
+        "Oscar Nominee",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (2004) — ranked #18 on the FilmsGraph Top 50 Animation chart and Academy Award-nominated milestone, championed across multi-website consensus (FilmsGraph #18, IMDb Top 250, Rotten Tomatoes, Reddit, MyAnimeList)."
+      ]
+    },
+    "4977": {
+      "tmdb_id": 4977,
+      "title": "Paprika",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.6,
+      "animation_reason": "Acclaimed anime feature (2006) — championed across multi-website consensus (Reddit, Rotten Tomatoes, IndieWire, MyAnimeList).",
+      "animation_medium": "Anime (Madhouse / Satoshi Kon)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": true,
+      "is_thriller_essential": true,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 32,
+      "sources": [
+        "Reddit",
+        "Rotten Tomatoes",
+        "IndieWire",
+        "MyAnimeList"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Madhouse / Satoshi Kon)",
+        "Breathtaking",
+        "Mind-Bending",
+        "Thriller",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (2006) — championed across multi-website consensus (Reddit, Rotten Tomatoes, IndieWire, MyAnimeList)."
+      ]
+    },
+    "8392": {
+      "tmdb_id": 8392,
+      "title": "My Neighbor Totoro",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.8,
+      "animation_reason": "Acclaimed anime feature (1988) — ranked #26 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #26, IMDb Top 250, Rotten Tomatoes, BFI Sight & Sound, Reddit).",
+      "animation_medium": "Anime (Hand-Drawn Ghibli)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 23,
+      "sources": [
+        "FilmsGraph #26",
+        "IMDb Top 250",
+        "Rotten Tomatoes",
+        "BFI Sight & Sound",
+        "Reddit"
+      ],
+      "awards": [
+        "FilmsGraph Top 50 Animation (#26)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Hand-Drawn Ghibli)",
+        "FilmsGraph Top 50",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (1988) — ranked #26 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #26, IMDb Top 250, Rotten Tomatoes, BFI Sight & Sound, Reddit)."
+      ]
+    },
+    "9323": {
+      "tmdb_id": 9323,
+      "title": "Ghost in the Shell",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.6,
+      "animation_reason": "Acclaimed anime feature (1995) — championed across multi-website consensus (Reddit, Rotten Tomatoes, Empire, BFI).",
+      "animation_medium": "Anime (Production I.G)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": true,
+      "is_thriller_essential": true,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 36,
+      "sources": [
+        "Reddit",
+        "Rotten Tomatoes",
+        "Empire",
+        "BFI"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Production I.G)",
+        "Breathtaking",
+        "Mind-Bending",
+        "Thriller",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (1995) — championed across multi-website consensus (Reddit, Rotten Tomatoes, Empire, BFI)."
+      ]
+    },
+    "9502": {
+      "tmdb_id": 9502,
+      "title": "Kung Fu Panda",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.8,
+      "animation_reason": "DreamWorks 3D CG landmark (2008) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, IMDb, Oscar Nominee).",
+      "animation_medium": "DreamWorks 3D CG",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 14,
+      "sources": [
+        "Rotten Tomatoes",
+        "IMDb",
+        "Oscar Nominee"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)"
+      ],
+      "tags": [
+        "Animation",
+        "DreamWorks 3D CG",
+        "Oscar Nominee",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "DreamWorks 3D CG landmark (2008) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, IMDb, Oscar Nominee)."
+      ]
+    },
+    "10315": {
+      "tmdb_id": 10315,
+      "title": "Fantastic Mr. Fox",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.8,
+      "animation_reason": "Stop-Motion landmark (2009) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, IndieWire, Empire).",
+      "animation_medium": "Stop-Motion",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": true,
+      "audience_choice": true,
+      "reddit_mentions": 34,
+      "sources": [
+        "Rotten Tomatoes",
+        "IndieWire",
+        "Empire"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)"
+      ],
+      "tags": [
+        "Animation",
+        "Stop-Motion",
+        "Oscar Nominee",
+        "Breathtaking",
+        "Underrated",
+        "Hidden Gem",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Stop-Motion landmark (2009) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, IndieWire, Empire)."
+      ]
+    },
+    "10386": {
+      "tmdb_id": 10386,
+      "title": "The Iron Giant",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.8,
+      "animation_reason": "2D Hand-Drawn Studio landmark (1999) — ranked #27 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #27, Rotten Tomatoes, Reddit, IndieWire).",
+      "animation_medium": "2D Hand-Drawn Studio",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": true,
+      "audience_choice": true,
+      "reddit_mentions": 23,
+      "sources": [
+        "FilmsGraph #27",
+        "Rotten Tomatoes",
+        "Reddit",
+        "IndieWire"
+      ],
+      "awards": [
+        "FilmsGraph Top 50 Animation (#27)"
+      ],
+      "tags": [
+        "Animation",
+        "2D Hand-Drawn Studio",
+        "FilmsGraph Top 50",
+        "Underrated",
+        "Hidden Gem",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "2D Hand-Drawn Studio landmark (1999) — ranked #27 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #27, Rotten Tomatoes, Reddit, IndieWire)."
+      ]
+    },
+    "10494": {
+      "tmdb_id": 10494,
+      "title": "Perfect Blue",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.8,
+      "animation_reason": "Acclaimed anime feature (1998) — ranked #41 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #41, Reddit, Rotten Tomatoes, IndieWire, MyAnimeList).",
+      "animation_medium": "Anime (Madhouse / Satoshi Kon)",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": true,
+      "is_mind_bending": true,
+      "is_thriller_essential": true,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 35,
+      "sources": [
+        "FilmsGraph #41",
+        "Reddit",
+        "Rotten Tomatoes",
+        "IndieWire",
+        "MyAnimeList"
+      ],
+      "awards": [
+        "FilmsGraph Top 50 Animation (#41)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Madhouse / Satoshi Kon)",
+        "FilmsGraph Top 50",
+        "Unsettling",
+        "Mind-Bending",
+        "Thriller",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (1998) — ranked #41 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #41, Reddit, Rotten Tomatoes, IndieWire, MyAnimeList)."
+      ]
+    },
+    "10681": {
+      "tmdb_id": 10681,
+      "title": "WALL·E",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 9.7,
+      "animation_reason": "Pixar 3D CG landmark (2008) — ranked #6 on the FilmsGraph Top 50 Animation chart and Academy Award winner for Best Animated Feature, championed across multi-website consensus (FilmsGraph #6, IMDb Top 250, Rotten Tomatoes, BFI, Oscar Winner).",
+      "animation_medium": "Pixar 3D CG",
+      "is_oscar_winner": true,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 39,
+      "sources": [
+        "FilmsGraph #6",
+        "IMDb Top 250",
+        "Rotten Tomatoes",
+        "BFI",
+        "Oscar Winner"
+      ],
+      "awards": [
+        "Academy Award Winner (Best Animated Feature)",
+        "FilmsGraph Top 50 Animation (#6)"
+      ],
+      "tags": [
+        "Animation",
+        "Pixar 3D CG",
+        "FilmsGraph Top 50",
+        "Oscar Winner",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Pixar 3D CG landmark (2008) — ranked #6 on the FilmsGraph Top 50 Animation chart and Academy Award winner for Best Animated Feature, championed across multi-website consensus (FilmsGraph #6, IMDb Top 250, Rotten Tomatoes, BFI, Oscar Winner)."
+      ]
+    },
+    "10857": {
+      "tmdb_id": 10857,
+      "title": "When the Wind Blows",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.6,
+      "animation_reason": "British 2D + Stop-Motion Hybrid landmark (1986) — championed across multi-website consensus (Rotten Tomatoes, BFI, IMDb).",
+      "animation_medium": "British 2D + Stop-Motion Hybrid",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": true,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 29,
+      "sources": [
+        "Rotten Tomatoes",
+        "BFI",
+        "IMDb"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "British 2D + Stop-Motion Hybrid",
+        "Unsettling",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "British 2D + Stop-Motion Hybrid landmark (1986) — championed across multi-website consensus (Rotten Tomatoes, BFI, IMDb)."
+      ]
+    },
+    "12477": {
+      "tmdb_id": 12477,
+      "title": "Grave of the Fireflies",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 9.4,
+      "animation_reason": "Acclaimed anime feature (1988) — ranked #5 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #5, IMDb Top 250, Rotten Tomatoes, Reddit, BFI, MyAnimeList).",
+      "animation_medium": "Anime (Hand-Drawn Ghibli)",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": true,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 46,
+      "sources": [
+        "FilmsGraph #5",
+        "IMDb Top 250",
+        "Rotten Tomatoes",
+        "Reddit",
+        "BFI",
+        "MyAnimeList"
+      ],
+      "awards": [
+        "FilmsGraph Top 50 Animation (#5)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Hand-Drawn Ghibli)",
+        "FilmsGraph Top 50",
+        "Unsettling",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (1988) — ranked #5 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #5, IMDb Top 250, Rotten Tomatoes, Reddit, BFI, MyAnimeList)."
+      ]
+    },
+    "18491": {
+      "tmdb_id": 18491,
+      "title": "Neon Genesis Evangelion: The End of Evangelion",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.8,
+      "animation_reason": "Acclaimed anime feature (1997) — ranked #30 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #30, Reddit, MyAnimeList, IMDb).",
+      "animation_medium": "Anime (Gainax)",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": true,
+      "is_mind_bending": true,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 34,
+      "sources": [
+        "FilmsGraph #30",
+        "Reddit",
+        "MyAnimeList",
+        "IMDb"
+      ],
+      "awards": [
+        "FilmsGraph Top 50 Animation (#30)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Gainax)",
+        "FilmsGraph Top 50",
+        "Unsettling",
+        "Mind-Bending",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (1997) — ranked #30 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #30, Reddit, MyAnimeList, IMDb)."
+      ]
+    },
+    "26963": {
+      "tmdb_id": 26963,
+      "title": "The Secret of Kells",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.8,
+      "animation_reason": "Hand-Drawn 2D (Cartoon Saloon) landmark (2009) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, Oscar Nominee, Cartoon Saloon).",
+      "animation_medium": "Hand-Drawn 2D (Cartoon Saloon)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": true,
+      "audience_choice": true,
+      "reddit_mentions": 29,
+      "sources": [
+        "Rotten Tomatoes",
+        "Oscar Nominee",
+        "Cartoon Saloon"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)"
+      ],
+      "tags": [
+        "Animation",
+        "Hand-Drawn 2D (Cartoon Saloon)",
+        "Oscar Nominee",
+        "Breathtaking",
+        "Underrated",
+        "Hidden Gem",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Hand-Drawn 2D (Cartoon Saloon) landmark (2009) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, Oscar Nominee, Cartoon Saloon)."
+      ]
+    },
+    "38142": {
+      "tmdb_id": 38142,
+      "title": "5 Centimeters per Second",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.6,
+      "animation_reason": "Acclaimed anime feature (2007) — championed across multi-website consensus (Reddit, MyAnimeList).",
+      "animation_medium": "Anime (CoMix Wave)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 34,
+      "sources": [
+        "Reddit",
+        "MyAnimeList"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (CoMix Wave)",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (2007) — championed across multi-website consensus (Reddit, MyAnimeList)."
+      ]
+    },
+    "110416": {
+      "tmdb_id": 110416,
+      "title": "Song of the Sea",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 9,
+      "animation_reason": "Hand-Drawn 2D (Cartoon Saloon) landmark (2014) — ranked #44 on the FilmsGraph Top 50 Animation chart and Academy Award-nominated milestone, championed across multi-website consensus (FilmsGraph #44, Rotten Tomatoes, IndieWire, Cartoon Saloon).",
+      "animation_medium": "Hand-Drawn 2D (Cartoon Saloon)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": true,
+      "audience_choice": true,
+      "reddit_mentions": 31,
+      "sources": [
+        "FilmsGraph #44",
+        "Rotten Tomatoes",
+        "IndieWire",
+        "Cartoon Saloon"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)",
+        "FilmsGraph Top 50 Animation (#44)"
+      ],
+      "tags": [
+        "Animation",
+        "Hand-Drawn 2D (Cartoon Saloon)",
+        "FilmsGraph Top 50",
+        "Oscar Nominee",
+        "Breathtaking",
+        "Underrated",
+        "Hidden Gem",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Hand-Drawn 2D (Cartoon Saloon) landmark (2014) — ranked #44 on the FilmsGraph Top 50 Animation chart and Academy Award-nominated milestone, championed across multi-website consensus (FilmsGraph #44, Rotten Tomatoes, IndieWire, Cartoon Saloon)."
+      ]
+    },
+    "149870": {
+      "tmdb_id": 149870,
+      "title": "The Wind Rises",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.8,
+      "animation_reason": "Acclaimed anime feature (2013) — Academy Award-nominated milestone, championed across multi-website consensus (Oscar Nominee, Rotten Tomatoes, Studio Ghibli).",
+      "animation_medium": "Anime (Hand-Drawn Ghibli)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 33,
+      "sources": [
+        "Oscar Nominee",
+        "Rotten Tomatoes",
+        "Studio Ghibli"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Hand-Drawn Ghibli)",
+        "Oscar Nominee",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (2013) — Academy Award-nominated milestone, championed across multi-website consensus (Oscar Nominee, Rotten Tomatoes, Studio Ghibli)."
+      ]
+    },
+    "149871": {
+      "tmdb_id": 149871,
+      "title": "The Tale of The Princess Kaguya",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 9,
+      "animation_reason": "Acclaimed anime feature (2013) — ranked #45 on the FilmsGraph Top 50 Animation chart and Academy Award-nominated milestone, championed across multi-website consensus (FilmsGraph #45, Rotten Tomatoes #1, IndieWire, Studio Ghibli).",
+      "animation_medium": "Anime (Watercolor Ghibli)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 39,
+      "sources": [
+        "FilmsGraph #45",
+        "Rotten Tomatoes #1",
+        "IndieWire",
+        "Studio Ghibli"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)",
+        "FilmsGraph Top 50 Animation (#45)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Watercolor Ghibli)",
+        "FilmsGraph Top 50",
+        "Oscar Nominee",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (2013) — ranked #45 on the FilmsGraph Top 50 Animation chart and Academy Award-nominated milestone, championed across multi-website consensus (FilmsGraph #45, Rotten Tomatoes #1, IndieWire, Studio Ghibli)."
+      ]
+    },
+    "198375": {
+      "tmdb_id": 198375,
+      "title": "The Garden of Words",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.6,
+      "animation_reason": "Acclaimed anime feature (2013) — championed across multi-website consensus (Reddit, MyAnimeList).",
+      "animation_medium": "Anime (CoMix Wave)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 36,
+      "sources": [
+        "Reddit",
+        "MyAnimeList"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (CoMix Wave)",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (2013) — championed across multi-website consensus (Reddit, MyAnimeList)."
+      ]
+    },
+    "263109": {
+      "tmdb_id": 263109,
+      "title": "Shaun the Sheep Movie",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.8,
+      "animation_reason": "Stop-Motion Claymation (Aardman) landmark (2015) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, Oscar Nominee, Aardman).",
+      "animation_medium": "Stop-Motion Claymation (Aardman)",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 14,
+      "sources": [
+        "Rotten Tomatoes",
+        "Oscar Nominee",
+        "Aardman"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)"
+      ],
+      "tags": [
+        "Animation",
+        "Stop-Motion Claymation (Aardman)",
+        "Oscar Nominee",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Stop-Motion Claymation (Aardman) landmark (2015) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, Oscar Nominee, Aardman)."
+      ]
+    },
+    "324857": {
+      "tmdb_id": 324857,
+      "title": "Spider-Man: Into the Spider-Verse",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 9.7,
+      "animation_reason": "Hybrid Stylized CG/2D landmark (2018) — ranked #7 on the FilmsGraph Top 50 Animation chart and Academy Award winner for Best Animated Feature, championed across multi-website consensus (FilmsGraph #7, IMDb Top 250, Rotten Tomatoes, Empire, Oscar Winner).",
+      "animation_medium": "Hybrid Stylized CG/2D",
+      "is_oscar_winner": true,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 33,
+      "sources": [
+        "FilmsGraph #7",
+        "IMDb Top 250",
+        "Rotten Tomatoes",
+        "Empire",
+        "Oscar Winner"
+      ],
+      "awards": [
+        "Academy Award Winner (Best Animated Feature)",
+        "FilmsGraph Top 50 Animation (#7)"
+      ],
+      "tags": [
+        "Animation",
+        "Hybrid Stylized CG/2D",
+        "FilmsGraph Top 50",
+        "Oscar Winner",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Hybrid Stylized CG/2D landmark (2018) — ranked #7 on the FilmsGraph Top 50 Animation chart and Academy Award winner for Best Animated Feature, championed across multi-website consensus (FilmsGraph #7, IMDb Top 250, Rotten Tomatoes, Empire, Oscar Winner)."
+      ]
+    },
+    "337703": {
+      "tmdb_id": 337703,
+      "title": "The Red Turtle",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.8,
+      "animation_reason": "Dialogue-Free 2D landmark (2016) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, Oscar Nominee, Studio Ghibli Co-Prod).",
+      "animation_medium": "Dialogue-Free 2D",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 28,
+      "sources": [
+        "Rotten Tomatoes",
+        "Oscar Nominee",
+        "Studio Ghibli Co-Prod"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)"
+      ],
+      "tags": [
+        "Animation",
+        "Dialogue-Free 2D",
+        "Oscar Nominee",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Dialogue-Free 2D landmark (2016) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, Oscar Nominee, Studio Ghibli Co-Prod)."
+      ]
+    },
+    "339877": {
+      "tmdb_id": 339877,
+      "title": "Loving Vincent",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.8,
+      "animation_reason": "Oil-Painted Rotoscope (65,000 Frames) landmark (2017) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, Oscar Nominee, IMDb).",
+      "animation_medium": "Oil-Painted Rotoscope (65,000 Frames)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 34,
+      "sources": [
+        "Rotten Tomatoes",
+        "Oscar Nominee",
+        "IMDb"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)"
+      ],
+      "tags": [
+        "Animation",
+        "Oil-Painted Rotoscope (65,000 Frames)",
+        "Oscar Nominee",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Oil-Painted Rotoscope (65,000 Frames) landmark (2017) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, Oscar Nominee, IMDb)."
+      ]
+    },
+    "372058": {
+      "tmdb_id": 372058,
+      "title": "Your Name.",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 9.4,
+      "animation_reason": "Acclaimed anime feature (2016) — ranked #9 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #9, IMDb Top 250, Rotten Tomatoes, Reddit, MyAnimeList).",
+      "animation_medium": "Anime (CoMix Wave)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": true,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 32,
+      "sources": [
+        "FilmsGraph #9",
+        "IMDb Top 250",
+        "Rotten Tomatoes",
+        "Reddit",
+        "MyAnimeList"
+      ],
+      "awards": [
+        "FilmsGraph Top 50 Animation (#9)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (CoMix Wave)",
+        "FilmsGraph Top 50",
+        "Breathtaking",
+        "Mind-Bending",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (2016) — ranked #9 on the FilmsGraph Top 50 Animation chart and championed across multi-website consensus (FilmsGraph #9, IMDb Top 250, Rotten Tomatoes, Reddit, MyAnimeList)."
+      ]
+    },
+    "393559": {
+      "tmdb_id": 393559,
+      "title": "My Life as a Zucchini",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.8,
+      "animation_reason": "Stop-Motion Clay landmark (2016) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, Oscar Nominee).",
+      "animation_medium": "Stop-Motion Clay",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": true,
+      "audience_choice": true,
+      "reddit_mentions": 14,
+      "sources": [
+        "Rotten Tomatoes",
+        "Oscar Nominee"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)"
+      ],
+      "tags": [
+        "Animation",
+        "Stop-Motion Clay",
+        "Oscar Nominee",
+        "Underrated",
+        "Hidden Gem",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Stop-Motion Clay landmark (2016) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, Oscar Nominee)."
+      ]
+    },
+    "441130": {
+      "tmdb_id": 441130,
+      "title": "Wolfwalkers",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.8,
+      "animation_reason": "Hand-Drawn 2D (Cartoon Saloon) landmark (2020) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, IMDb, Oscar Nominee, Cartoon Saloon).",
+      "animation_medium": "Hand-Drawn 2D (Cartoon Saloon)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": true,
+      "audience_choice": true,
+      "reddit_mentions": 34,
+      "sources": [
+        "Rotten Tomatoes",
+        "IMDb",
+        "Oscar Nominee",
+        "Cartoon Saloon"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)"
+      ],
+      "tags": [
+        "Animation",
+        "Hand-Drawn 2D (Cartoon Saloon)",
+        "Oscar Nominee",
+        "Breathtaking",
+        "Underrated",
+        "Hidden Gem",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Hand-Drawn 2D (Cartoon Saloon) landmark (2020) — Academy Award-nominated milestone, championed across multi-website consensus (Rotten Tomatoes, IMDb, Oscar Nominee, Cartoon Saloon)."
+      ]
+    },
+    "489412": {
+      "tmdb_id": 489412,
+      "title": "It's Such a Beautiful Day",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.6,
+      "animation_reason": "Experimental Stick-Figure Animation landmark (2012) — championed across multi-website consensus (Rotten Tomatoes, Letterboxd, Reddit).",
+      "animation_medium": "Experimental Stick-Figure Animation",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": true,
+      "is_mind_bending": true,
+      "is_thriller_essential": false,
+      "is_hidden_gem": true,
+      "audience_choice": true,
+      "reddit_mentions": 14,
+      "sources": [
+        "Rotten Tomatoes",
+        "Letterboxd",
+        "Reddit"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "Experimental Stick-Figure Animation",
+        "Unsettling",
+        "Mind-Bending",
+        "Underrated",
+        "Hidden Gem",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Experimental Stick-Figure Animation landmark (2012) — championed across multi-website consensus (Rotten Tomatoes, Letterboxd, Reddit)."
+      ]
+    },
+    "508883": {
+      "tmdb_id": 508883,
+      "title": "The Boy and the Heron",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.9,
+      "animation_reason": "Acclaimed anime feature (2023) — Academy Award winner for Best Animated Feature, championed across multi-website consensus (Oscar Winner, Rotten Tomatoes, MyAnimeList, Studio Ghibli).",
+      "animation_medium": "Anime (Hand-Drawn Ghibli)",
+      "is_oscar_winner": true,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": true,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 31,
+      "sources": [
+        "Oscar Winner",
+        "Rotten Tomatoes",
+        "MyAnimeList",
+        "Studio Ghibli"
+      ],
+      "awards": [
+        "Academy Award Winner (Best Animated Feature)"
+      ],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (Hand-Drawn Ghibli)",
+        "Oscar Winner",
+        "Breathtaking",
+        "Mind-Bending",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (2023) — Academy Award winner for Best Animated Feature, championed across multi-website consensus (Oscar Winner, Rotten Tomatoes, MyAnimeList, Studio Ghibli)."
+      ]
+    },
+    "568160": {
+      "tmdb_id": 568160,
+      "title": "Weathering with You",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.6,
+      "animation_reason": "Acclaimed anime feature (2019) — championed across multi-website consensus (Reddit, Rotten Tomatoes, MyAnimeList).",
+      "animation_medium": "Anime (CoMix Wave)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 34,
+      "sources": [
+        "Reddit",
+        "Rotten Tomatoes",
+        "MyAnimeList"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (CoMix Wave)",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (2019) — championed across multi-website consensus (Reddit, Rotten Tomatoes, MyAnimeList)."
+      ]
+    },
+    "569094": {
+      "tmdb_id": 569094,
+      "title": "Spider-Man: Across the Spider-Verse",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 9.6,
+      "animation_reason": "Hybrid Stylized CG/2D landmark (2023) — ranked #4 on the FilmsGraph Top 50 Animation chart and Academy Award-nominated milestone, championed across multi-website consensus (FilmsGraph #4, IMDb Top 250, Rotten Tomatoes, IndieWire).",
+      "animation_medium": "Hybrid Stylized CG/2D",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": true,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 34,
+      "sources": [
+        "FilmsGraph #4",
+        "IMDb Top 250",
+        "Rotten Tomatoes",
+        "IndieWire"
+      ],
+      "awards": [
+        "Academy Award Nominee (Best Animated Feature)",
+        "FilmsGraph Top 50 Animation (#4)"
+      ],
+      "tags": [
+        "Animation",
+        "Hybrid Stylized CG/2D",
+        "FilmsGraph Top 50",
+        "Oscar Nominee",
+        "Breathtaking",
+        "Mind-Bending",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Hybrid Stylized CG/2D landmark (2023) — ranked #4 on the FilmsGraph Top 50 Animation chart and Academy Award-nominated milestone, championed across multi-website consensus (FilmsGraph #4, IMDb Top 250, Rotten Tomatoes, IndieWire)."
+      ]
+    },
+    "615453": {
+      "tmdb_id": 615453,
+      "title": "Ne Zha",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.6,
+      "animation_reason": "Chinese 3D Donghua landmark (2019) — championed across multi-website consensus (IMDb, Rotten Tomatoes, Chinese Donghua).",
+      "animation_medium": "Chinese 3D Donghua",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 14,
+      "sources": [
+        "IMDb",
+        "Rotten Tomatoes",
+        "Chinese Donghua"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "Chinese 3D Donghua",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Chinese 3D Donghua landmark (2019) — championed across multi-website consensus (IMDb, Rotten Tomatoes, Chinese Donghua)."
+      ]
+    },
+    "916224": {
+      "tmdb_id": 916224,
+      "title": "Suzume",
+      "is_animation_essential": true,
+      "is_anime": true,
+      "animation_score": 8.6,
+      "animation_reason": "Acclaimed anime feature (2022) — championed across multi-website consensus (Reddit, Rotten Tomatoes, MyAnimeList).",
+      "animation_medium": "Anime (CoMix Wave)",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 35,
+      "sources": [
+        "Reddit",
+        "Rotten Tomatoes",
+        "MyAnimeList"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "Anime",
+        "Anime (CoMix Wave)",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Acclaimed anime feature (2022) — championed across multi-website consensus (Reddit, Rotten Tomatoes, MyAnimeList)."
+      ]
+    },
+    "980477": {
+      "tmdb_id": 980477,
+      "title": "Ne Zha 2",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.6,
+      "animation_reason": "Chinese 3D Donghua landmark (2025) — championed across multi-website consensus (Rotten Tomatoes, IMDb, Chinese Donghua).",
+      "animation_medium": "Chinese 3D Donghua",
+      "is_oscar_winner": false,
+      "is_breathtaking": true,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": false,
+      "audience_choice": true,
+      "reddit_mentions": 14,
+      "sources": [
+        "Rotten Tomatoes",
+        "IMDb",
+        "Chinese Donghua"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "Chinese 3D Donghua",
+        "Breathtaking",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "Chinese 3D Donghua landmark (2025) — championed across multi-website consensus (Rotten Tomatoes, IMDb, Chinese Donghua)."
+      ]
+    },
+    "1139829": {
+      "tmdb_id": 1139829,
+      "title": "Orion and the Dark",
+      "is_animation_essential": true,
+      "is_anime": false,
+      "animation_score": 8.6,
+      "animation_reason": "DreamWorks 3D CG landmark (2024) — championed across multi-website consensus (BuzzFeed, Rotten Tomatoes).",
+      "animation_medium": "DreamWorks 3D CG",
+      "is_oscar_winner": false,
+      "is_breathtaking": false,
+      "is_unsettling": false,
+      "is_mind_bending": false,
+      "is_thriller_essential": false,
+      "is_hidden_gem": true,
+      "audience_choice": true,
+      "reddit_mentions": 14,
+      "sources": [
+        "BuzzFeed",
+        "Rotten Tomatoes"
+      ],
+      "awards": [],
+      "tags": [
+        "Animation",
+        "DreamWorks 3D CG",
+        "Underrated",
+        "Hidden Gem",
+        "People's Choice",
+        "Audience Choice"
+      ],
+      "highlights": [
+        "DreamWorks 3D CG landmark (2024) — championed across multi-website consensus (BuzzFeed, Rotten Tomatoes)."
+      ]
+    }
+  }
+}

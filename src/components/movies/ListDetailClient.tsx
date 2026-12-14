@@ -59,6 +59,8 @@ export function ListDetailClient({
         if (tagFilter === "thriller" && !m.is_thriller_essential && typeof m.thriller_score !== "number") return false;
         if (tagFilter === "mind-bending" && !m.is_mind_bending && typeof m.mind_bending_score !== "number") return false;
         if (tagFilter === "underrated" && !m.is_underrated_gem && typeof m.underrated_score !== "number") return false;
+        if (tagFilter === "anime" && !m.is_anime) return false;
+        if (tagFilter === "animation" && !m.is_animation_essential && typeof m.animation_score !== "number" && !m.genres.includes("Animation")) return false;
         if (tagFilter === "horror" && !m.genres.includes("Horror") && !(m.content_flags || []).some((f) => /horror/i.test(f))) return false;
         if (tagFilter === "romance" && !m.genres.includes("Romance") && !(m.content_flags || []).some((f) => /romanc|sex/i.test(f))) return false;
         if (q) {
@@ -77,6 +79,8 @@ export function ListDetailClient({
             m.thriller_subgenre || "",
             m.mind_bending_reason || "",
             m.underrated_reason || "",
+            m.animation_reason || "",
+            m.animation_medium || "",
             ...m.genres,
             ...(m.awards || []),
             ...(m.tags || []),
@@ -91,6 +95,13 @@ export function ListDetailClient({
         }
         return true;
       });
+    if (sortBy === "animation") {
+      return [...filtered].sort(
+        (a, b) =>
+          (b.movie.animation_score ?? -1) - (a.movie.animation_score ?? -1) ||
+          (b.movie.reddit_mentions ?? 0) - (a.movie.reddit_mentions ?? 0)
+      );
+    }
     if (sortBy === "underrated") {
       return [...filtered].sort(
         (a, b) =>
@@ -199,6 +210,8 @@ export function ListDetailClient({
             <option value="18+">Adults 18+</option>
             <option value="mild-heart">Not for Mild Heart</option>
             <option value="audience-choice">★ People&apos;s Choice (Reddit)</option>
+            <option value="anime">Anime Masterpieces</option>
+            <option value="animation">All Animation (2D, CG, Stop-Motion)</option>
             <option value="underrated">Underrated &amp; Overlooked Gems</option>
             <option value="thriller">Best Thrillers &amp; Suspense</option>
             <option value="mind-bending">Mind-Benders &amp; Twists</option>
@@ -218,6 +231,7 @@ export function ListDetailClient({
             className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-1.5 text-xs text-[var(--km-text)]"
           >
             <option value="rank">Order: List Rank</option>
+            <option value="animation">Sort: Animation &amp; Anime Score (High → Low)</option>
             <option value="underrated">Sort: Underrated Gem Score (High → Low)</option>
             <option value="thriller">Sort: Thriller Intensity (High → Low)</option>
             <option value="mind-bending">Sort: Mind-Bending Level (High → Low)</option>
@@ -306,6 +320,14 @@ export function ListDetailClient({
                 {typeof movie.underrated_score === "number" && (
                   <Badge tone="emerald">Underrated {movie.underrated_score.toFixed(1)}/10</Badge>
                 )}
+                {typeof movie.animation_score === "number" && (
+                  <Badge tone="cyan">
+                    {movie.is_anime ? "Anime" : "Animation"} {movie.animation_score.toFixed(1)}/10
+                  </Badge>
+                )}
+                {movie.animation_medium && (
+                  <Badge tone="info">{movie.animation_medium}</Badge>
+                )}
                 {movie.not_for_faint_heart && (
                   <Badge tone="crimson">Not for Mild Heart</Badge>
                 )}
@@ -323,7 +345,7 @@ export function ListDetailClient({
                   </Badge>
                 )}
                 {(movie.content_flags || [])
-                  .filter((cf) => !/not for mild heart|gore level|banned\/censored|religious|unsettlement|unsettling|breathtaking|visual masterpiece|thriller essential|thriller \d|mind-bending|mind-bender|underrated gem|underrated \d|people's choice/i.test(cf))
+                  .filter((cf) => !/not for mild heart|gore level|banned\/censored|religious|unsettlement|unsettling|breathtaking|visual masterpiece|thriller essential|thriller \d|mind-bending|mind-bender|underrated gem|underrated \d|animation \d|animation essential|anime masterpiece|people's choice/i.test(cf))
                   .slice(0, 2)
                   .map((cf) => (
                     <Badge key={cf} tone={/18\+|gore|horror|sex/i.test(cf) ? "crimson" : "neutral"}>{cf}</Badge>
@@ -339,6 +361,14 @@ export function ListDetailClient({
                 <p className="text-[11px] text-[var(--km-accent)]">
                   Why watch: {movie.highlights[0]}
                 </p>
+              )}
+              {movie.animation_reason && (
+                <div className="rounded-xl border border-cyan-500/30 bg-[var(--km-cyan-soft)] px-3 py-2 text-[11px] text-[var(--km-text-muted)]">
+                  <strong className="text-[var(--km-cyan)]">
+                    {movie.is_anime ? "Anime Consensus: " : "Animation Consensus: "}
+                  </strong>
+                  {movie.animation_reason}
+                </div>
               )}
               {movie.underrated_reason && (
                 <div className="rounded-xl border border-emerald-500/30 bg-[var(--km-emerald-soft)] px-3 py-2 text-[11px] text-[var(--km-text-muted)]">

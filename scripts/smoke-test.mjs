@@ -214,6 +214,30 @@ async function run() {
   if (!underratedApiJson.count || underratedApiJson.count < 245 || (underratedApiJson.movies?.[0]?.underrated_score || 0) < 9.0) {
     throw new Error(`Expected >= 245 Underrated gems with top score >= 9.0, got ${underratedApiJson.count}`);
   }
+  const animListRes = await fetch(`${base}/lists/best-animation-movies`);
+  if (animListRes.status !== 200) {
+    throw new Error(`/lists/best-animation-movies returned HTTP ${animListRes.status}`);
+  }
+  const animListHtml = await animListRes.text();
+  if (!animListHtml.includes("Spirited Away") || !animListHtml.includes("The Lion King")) {
+    throw new Error("/lists/best-animation-movies missing expected Animation titles");
+  }
+  const animeListRes = await fetch(`${base}/lists/best-anime-movies`);
+  if (animeListRes.status !== 200) {
+    throw new Error(`/lists/best-anime-movies returned HTTP ${animeListRes.status}`);
+  }
+  const animeListHtml = await animeListRes.text();
+  if (!animeListHtml.includes("Grave of the Fireflies") || !animeListHtml.includes("Anime")) {
+    throw new Error("/lists/best-anime-movies missing expected Anime titles/badges");
+  }
+  const animApiJson = await (await fetch(`${base}/api/movies?sort=animation&tag=Animation`)).json();
+  if (!animApiJson.count || animApiJson.count < 165 || (animApiJson.movies?.[0]?.animation_score || 0) < 9.5) {
+    throw new Error(`Expected >= 165 Animation essentials with top score >= 9.5, got ${animApiJson.count}`);
+  }
+  const animeApiJson = await (await fetch(`${base}/api/movies?sort=animation&tag=Anime`)).json();
+  if (!animeApiJson.count || animeApiJson.count < 65 || (animeApiJson.movies?.[0]?.animation_score || 0) < 9.5) {
+    throw new Error(`Expected >= 65 Anime essentials with top score >= 9.5, got ${animeApiJson.count}`);
+  }
 
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)
   const unauthMcp = await fetch(`${base}/mcp`, {

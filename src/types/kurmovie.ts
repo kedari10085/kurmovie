@@ -166,6 +166,11 @@ export interface MovieRecord {
   is_underrated_gem?: boolean;
   underrated_score?: number | null;
   underrated_reason?: string | null;
+  is_animation_essential?: boolean;
+  is_anime?: boolean;
+  animation_score?: number | null;
+  animation_reason?: string | null;
+  animation_medium?: string | null;
   poster_image: MovieImageRecord | null;
   backdrop_image: MovieImageRecord | null;
   parental_guide: ParentalGuide;

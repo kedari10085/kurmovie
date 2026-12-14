@@ -144,6 +144,14 @@ export default async function MovieDetailPage({
             {typeof movie.underrated_score === "number" && (
               <Badge tone="emerald">Underrated {movie.underrated_score.toFixed(1)}/10</Badge>
             )}
+            {typeof movie.animation_score === "number" && (
+              <Badge tone="cyan">
+                {movie.is_anime ? "Anime" : "Animation"} {movie.animation_score.toFixed(1)}/10
+              </Badge>
+            )}
+            {movie.animation_medium && (
+              <Badge tone="info">{movie.animation_medium}</Badge>
+            )}
             {movie.not_for_faint_heart && (
               <Badge tone="crimson">Not for Mild Heart</Badge>
             )}
@@ -283,6 +291,8 @@ export default async function MovieDetailPage({
                             ? "teal"
                             : /underrated|hidden gem/i.test(cf)
                             ? "emerald"
+                            : /anime|animation/i.test(cf)
+                            ? "cyan"
                             : "neutral"
                         }
                       >
@@ -297,6 +307,30 @@ export default async function MovieDetailPage({
             <p className="rounded-xl bg-[var(--km-bg-muted)] px-3.5 py-2.5 text-xs text-[var(--km-text-muted)]">
               <strong className="text-[var(--km-text)]">Age Suitability:</strong> {movie.age_suitability_note}
             </p>
+          )}
+
+          {(typeof movie.animation_score === "number" || movie.animation_reason) && (
+            <div className="space-y-2 rounded-2xl border border-cyan-500/35 bg-[var(--km-cyan-soft)] p-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold uppercase tracking-wider text-[var(--km-cyan)]">
+                  {movie.is_anime ? "Anime Mastery & Multi-Site Consensus" : "Animation Craft & Multi-Site Consensus"}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {movie.animation_medium && <Badge tone="neutral">{movie.animation_medium}</Badge>}
+                  {typeof movie.animation_score === "number" && (
+                    <Badge tone="cyan">
+                      {movie.is_anime ? "Anime" : "Animation"} Score: {movie.animation_score.toFixed(1)} / 10
+                    </Badge>
+                  )}
+                </div>
+              </div>
+              {movie.animation_reason && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-[var(--km-cyan)]">Why It Stands Among the Best: </strong>
+                  {movie.animation_reason}
+                </p>
+              )}
+            </div>
           )}
 
           {(typeof movie.underrated_score === "number" || movie.underrated_reason) && (
