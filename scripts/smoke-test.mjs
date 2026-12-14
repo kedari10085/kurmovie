@@ -238,6 +238,26 @@ async function run() {
   if (!animeApiJson.count || animeApiJson.count < 65 || (animeApiJson.movies?.[0]?.animation_score || 0) < 9.5) {
     throw new Error(`Expected >= 65 Anime essentials with top score >= 9.5, got ${animeApiJson.count}`);
   }
+  const indianListRes = await fetch(`${base}/lists/best-indian-movies`);
+  if (indianListRes.status !== 200) {
+    throw new Error(`/lists/best-indian-movies returned HTTP ${indianListRes.status}`);
+  }
+  const indianListHtml = await indianListRes.text();
+  if (!indianListHtml.includes("Santosh") || !indianListHtml.includes("All We Imagine as Light")) {
+    throw new Error("/lists/best-indian-movies missing expected Santosh / Cannes / National Award titles");
+  }
+  const santoshRes = await fetch(`${base}/movies/santosh-2024`);
+  if (santoshRes.status !== 200) {
+    throw new Error(`/movies/santosh-2024 returned HTTP ${santoshRes.status}`);
+  }
+  const santoshHtml = await santoshRes.text();
+  if (!santoshHtml.includes("Asian Film Awards") || !santoshHtml.includes("BIFA") || !santoshHtml.includes("Camerimage")) {
+    throw new Error("/movies/santosh-2024 missing expected international festival/award citations");
+  }
+  const indianApiJson = await (await fetch(`${base}/api/movies?sort=indian&tag=Indian+Cinema+300`)).json();
+  if (!indianApiJson.count || indianApiJson.count > 300 || indianApiJson.count < 290) {
+    throw new Error(`Expected strictly <= 300 Indian Cinema canon (around 300), got ${indianApiJson.count}`);
+  }
 
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)
   const unauthMcp = await fetch(`${base}/mcp`, {

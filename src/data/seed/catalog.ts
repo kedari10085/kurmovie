@@ -21,6 +21,8 @@ import underratedSeed from "./underrated-catalog.json";
 import underratedEnrichments from "./underrated-enrichments.json";
 import animationSeed from "./animation-catalog.json";
 import animationEnrichments from "./animation-enrichments.json";
+import indianSeed from "./indian-catalog.json";
+import indianEnrichments from "./indian-enrichments.json";
 
 export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "en", label: "English", tmdb_lang: "en", display_order: 1, min_vote_count: 3000, is_active: true },
@@ -1897,16 +1899,82 @@ function applyAnimationEnrichment(movie: MovieRecord): MovieRecord {
   };
 }
 
+type IndianEnrichmentEntry = {
+  is_indian_essential?: boolean;
+  indian_excellence_score?: number | null;
+  indian_reason?: string | null;
+  indian_industry?: string | null;
+  is_national_award?: boolean;
+  is_oscar_entry?: boolean;
+  festival_awards?: string[];
+  is_oscar_winner?: boolean;
+  is_underrated_gem?: boolean;
+  is_breathtaking?: boolean;
+  is_unsettling?: boolean;
+  is_thriller_essential?: boolean;
+  is_mind_bending?: boolean;
+  awards?: string[];
+  tags?: string[];
+  highlights?: string[];
+};
+
+const INDIAN_ENRICH_BY_TMDB = indianEnrichments as Record<string, IndianEnrichmentEntry>;
+
+function applyIndianEnrichment(movie: MovieRecord): MovieRecord {
+  const ie = movie.tmdb_id ? INDIAN_ENRICH_BY_TMDB[String(movie.tmdb_id)] : undefined;
+  if (!ie) return movie;
+
+  const indScore = ie.indian_excellence_score ?? movie.indian_excellence_score ?? null;
+  const contentFlags = new Set<string>(movie.content_flags || []);
+  contentFlags.add("Indian Cinema 300");
+  if (ie.is_national_award) contentFlags.add("National Film Award");
+  if (ie.is_oscar_entry) contentFlags.add("Oscar Selection / Contender");
+  if ((ie.festival_awards || []).length > 0) contentFlags.add("International Festival Winner");
+
+  const tags = new Set<string>([
+    ...(movie.tags || []),
+    "Indian Cinema 300",
+    ...(ie.tags || []),
+  ]);
+
+  const highlights = Array.from(
+    new Set([...(movie.highlights || []), ...(ie.highlights || []), ie.indian_reason || ""].filter(Boolean))
+  );
+
+  return {
+    ...movie,
+    is_indian_essential: true,
+    indian_excellence_score: indScore,
+    indian_reason: ie.indian_reason ?? movie.indian_reason ?? null,
+    indian_industry: ie.indian_industry ?? movie.indian_industry ?? null,
+    is_national_award: Boolean(movie.is_national_award || ie.is_national_award),
+    is_oscar_entry: Boolean(movie.is_oscar_entry || ie.is_oscar_entry),
+    festival_awards: Array.from(new Set([...(movie.festival_awards || []), ...(ie.festival_awards || [])])),
+    is_oscar_winner: Boolean(movie.is_oscar_winner || ie.is_oscar_winner),
+    is_underrated_gem: Boolean(movie.is_underrated_gem || ie.is_underrated_gem),
+    is_hidden_gem: Boolean(movie.is_hidden_gem || ie.is_underrated_gem),
+    is_breathtaking: Boolean(movie.is_breathtaking || ie.is_breathtaking),
+    is_unsettling: Boolean(movie.is_unsettling || ie.is_unsettling),
+    is_thriller_essential: Boolean(movie.is_thriller_essential || ie.is_thriller_essential),
+    is_mind_bending: Boolean(movie.is_mind_bending || ie.is_mind_bending),
+    awards: Array.from(new Set([...(movie.awards || []), ...(ie.awards || [])])),
+    content_flags: [...contentFlags],
+    tags: [...tags].slice(0, 28),
+    highlights: highlights.slice(0, 4),
+  };
+}
+
 export const SEED_MOVIES: MovieRecord[] = [
-  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
-  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
-  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
-  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
-  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
-  ...(visualSeed.movies as MovieRecord[]).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
-  ...(thrillerSeed.movies as MovieRecord[]).map(applyUnderratedEnrichment).map(applyAnimationEnrichment),
-  ...(underratedSeed.movies as MovieRecord[]).map(applyAnimationEnrichment),
-  ...(animationSeed.movies as MovieRecord[]),
+  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
+  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
+  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
+  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
+  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
+  ...(visualSeed.movies as MovieRecord[]).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
+  ...(thrillerSeed.movies as MovieRecord[]).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
+  ...(underratedSeed.movies as MovieRecord[]).map(applyAnimationEnrichment).map(applyIndianEnrichment),
+  ...(animationSeed.movies as MovieRecord[]).map(applyIndianEnrichment),
+  ...(indianSeed.movies as MovieRecord[]),
 ];
 
 const MOVIE_BY_TMDB_ID = new Map<number, MovieRecord>();
@@ -2120,6 +2188,18 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
       .map((m, idx) => ({ rank: idx + 1, movie_id: m.id, reason: "" })),
   },
   {
+    id: 58,
+    slug: "best-indian-movies",
+    title: "Best Indian Cinema of All Time (National, Oscar & Global Winners · Top 300)",
+    description:
+      "Strictly capped at 300 finest Indian films across Hindi, Telugu, Tamil, Malayalam, Kannada, Bengali, Marathi, Punjabi, Assamese, Gujarati, Odia & Khasi — uniting National Film Award Swarna Kamal winners, India & UK Oscar selections (Santosh, Homebound, Laapataa Ladies, Court, Lagaan, Mother India), Cannes/Venice/Sundance/IFFR/AFA/BIFA honorees, and Reddit/IMDb/Rotten Tomatoes underrated gems.",
+    category: "indian",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-14",
+    items: mapTmdbIdsToListItems((indianSeed.indian_list_tmdb_ids as number[]).slice(0, 300)),
+  },
+  {
     id: 2,
     slug: "best-oscar-winners",
     title: "Best Oscar Winners",
@@ -2196,7 +2276,14 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     updated_at: "2026-12-12",
     items: SEED_MOVIES.filter((m) =>
       lang === "zh" ? ["zh", "cn", "yue"].includes(m.original_language) : m.original_language === lang
-    ).slice(0, 25).map((m, idx) => ({
+    )
+      .sort(
+        (a, b) =>
+          (b.indian_excellence_score ?? -1) - (a.indian_excellence_score ?? -1) ||
+          (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0)
+      )
+      .slice(0, 25)
+      .map((m, idx) => ({
       rank: idx + 1,
       movie_id: m.id,
       reason: "",

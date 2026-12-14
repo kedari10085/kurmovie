@@ -171,6 +171,13 @@ export interface MovieRecord {
   animation_score?: number | null;
   animation_reason?: string | null;
   animation_medium?: string | null;
+  is_indian_essential?: boolean;
+  indian_excellence_score?: number | null;
+  indian_reason?: string | null;
+  indian_industry?: string | null;
+  is_national_award?: boolean;
+  is_oscar_entry?: boolean;
+  festival_awards?: string[];
   poster_image: MovieImageRecord | null;
   backdrop_image: MovieImageRecord | null;
   parental_guide: ParentalGuide;

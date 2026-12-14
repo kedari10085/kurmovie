@@ -152,6 +152,14 @@ export default async function MovieDetailPage({
             {movie.animation_medium && (
               <Badge tone="info">{movie.animation_medium}</Badge>
             )}
+            {typeof movie.indian_excellence_score === "number" && (
+              <Badge tone="orange">Indian {movie.indian_excellence_score.toFixed(1)}/10</Badge>
+            )}
+            {movie.indian_industry && (
+              <Badge tone="info">{movie.indian_industry}</Badge>
+            )}
+            {movie.is_national_award && <Badge tone="gold">National Award</Badge>}
+            {movie.is_oscar_entry && <Badge tone="gold">Oscar Selection</Badge>}
             {movie.not_for_faint_heart && (
               <Badge tone="crimson">Not for Mild Heart</Badge>
             )}
@@ -329,6 +337,39 @@ export default async function MovieDetailPage({
                   <strong className="text-[var(--km-cyan)]">Why It Stands Among the Best: </strong>
                   {movie.animation_reason}
                 </p>
+              )}
+            </div>
+          )}
+
+          {(typeof movie.indian_excellence_score === "number" || movie.indian_reason) && (
+            <div className="space-y-2 rounded-2xl border border-orange-500/35 bg-orange-500/10 p-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold uppercase tracking-wider text-orange-300">
+                  Indian Cinema Top 300 — National, Oscar &amp; Global Consensus
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {movie.indian_industry && <Badge tone="neutral">{movie.indian_industry}</Badge>}
+                  {movie.is_national_award && <Badge tone="gold">National Film Award</Badge>}
+                  {movie.is_oscar_entry && <Badge tone="gold">Oscar Entry / Honoree</Badge>}
+                  {typeof movie.indian_excellence_score === "number" && (
+                    <Badge tone="orange">
+                      Indian Cinema Score: {movie.indian_excellence_score.toFixed(1)} / 10
+                    </Badge>
+                  )}
+                </div>
+              </div>
+              {movie.indian_reason && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-orange-300">Honors &amp; Critical Consensus: </strong>
+                  {movie.indian_reason}
+                </p>
+              )}
+              {movie.festival_awards && movie.festival_awards.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {movie.festival_awards.map((fa) => (
+                    <Badge key={fa} tone="teal">{fa}</Badge>
+                  ))}
+                </div>
               )}
             </div>
           )}

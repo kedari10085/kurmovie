@@ -115,6 +115,13 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
             </Badge>
           )}
 
+          {typeof movie.indian_excellence_score === "number" && (
+            <Badge tone="orange" className="font-semibold">
+              Indian {movie.indian_excellence_score.toFixed(1)}/10
+            </Badge>
+          )}
+          {movie.is_national_award && <Badge tone="gold">National Award</Badge>}
+
           {movie.is_oscar_winner ? (
             <Badge tone="gold">
               <Award className="h-3 w-3" aria-hidden="true" />

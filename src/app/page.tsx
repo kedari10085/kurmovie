@@ -66,6 +66,7 @@ export default async function HomePage({
   const underratedList = getEditorialListBySlug("best-underrated-movies");
   const bestAnimationList = getEditorialListBySlug("best-animation-movies");
   const bestAnimeList = getEditorialListBySlug("best-anime-movies");
+  const bestIndianList = getEditorialListBySlug("best-indian-movies");
   const chineseShowcase = (chinese100List?.items || [])
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
@@ -114,6 +115,10 @@ export default async function HomePage({
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
     .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const indianShowcase = (bestIndianList?.items || [])
+    .slice(0, 12)
+    .map((it) => moviesById.get(it.movie_id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
 
   const kidsAndFamily = movies
     .filter((m) => ["1-3", "4-6", "7-12", "whole-family"].includes(m.age_group) && m.parental_guide.status === "approved")
@@ -129,6 +134,7 @@ export default async function HomePage({
     { label: "Whole Family", href: "/browse?age=whole-family" },
     { label: "Top Animation", href: "/lists/best-animation-movies" },
     { label: "Best Anime", href: "/lists/best-anime-movies" },
+    { label: "Indian 300", href: "/lists/best-indian-movies" },
     { label: "Underrated Gems", href: "/lists/best-underrated-movies" },
     { label: "Oscar Winners", href: "/lists/best-oscar-winners" },
   ];
@@ -404,6 +410,15 @@ export default async function HomePage({
         />
       )}
 
+      {indianShowcase.length > 0 && (
+        <MovieRow
+          title="Best Indian Cinema (Top 300) — National Awards, Oscar Entries & Global Winners"
+          seeAllHref="/lists/best-indian-movies"
+          items={indianShowcase.map((movie) => ({ movie }))}
+          watchlistIds={watchlistIds}
+        />
+      )}
+
       {underratedShowcase.length > 0 && (
         <MovieRow
           title="Most Underrated & Overlooked Gems — Good But Not Known to All"
@@ -447,6 +462,7 @@ export default async function HomePage({
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
+            { href: "/lists/best-indian-movies", title: "Best Indian Cinema of All Time (Top 300)", sub: "Strictly capped 300-film multi-language canon: National Awards, Oscar entries, Santosh & Cannes/Venice winners", Icon: Sparkles },
             { href: "/lists/best-animation-movies", title: "Best Animation Movies of All Time", sub: "168+ FilmsGraph, Oscar, Pixar, Ghibli, Stop-Motion, Donghua & Indian picks", Icon: Film },
             { href: "/lists/best-anime-movies", title: "Best Anime Movies of All Time", sub: "68+ Reddit, MAL, RT & BFI consensus anime masterworks with Oscar & mood tags", Icon: Sparkles },
             { href: "/lists/best-underrated-movies", title: "Most Underrated & Overlooked Gems", sub: "253+ vetted overlooked standouts from BuzzFeed, PureWow, RT, TIME & Reddit", Icon: Sparkles },

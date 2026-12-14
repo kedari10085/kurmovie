@@ -61,6 +61,10 @@ export function ListDetailClient({
         if (tagFilter === "underrated" && !m.is_underrated_gem && typeof m.underrated_score !== "number") return false;
         if (tagFilter === "anime" && !m.is_anime) return false;
         if (tagFilter === "animation" && !m.is_animation_essential && typeof m.animation_score !== "number" && !m.genres.includes("Animation")) return false;
+        if (tagFilter === "indian" && !m.is_indian_essential && typeof m.indian_excellence_score !== "number") return false;
+        if (tagFilter === "national-award" && !m.is_national_award) return false;
+        if (tagFilter === "oscar-entry" && !m.is_oscar_entry && !m.is_oscar_winner) return false;
+        if (tagFilter === "festival-winner" && (!m.festival_awards || m.festival_awards.length === 0)) return false;
         if (tagFilter === "horror" && !m.genres.includes("Horror") && !(m.content_flags || []).some((f) => /horror/i.test(f))) return false;
         if (tagFilter === "romance" && !m.genres.includes("Romance") && !(m.content_flags || []).some((f) => /romanc|sex/i.test(f))) return false;
         if (q) {
@@ -81,6 +85,9 @@ export function ListDetailClient({
             m.underrated_reason || "",
             m.animation_reason || "",
             m.animation_medium || "",
+            m.indian_reason || "",
+            m.indian_industry || "",
+            ...(m.festival_awards || []),
             ...m.genres,
             ...(m.awards || []),
             ...(m.tags || []),
@@ -100,6 +107,14 @@ export function ListDetailClient({
         (a, b) =>
           (b.movie.animation_score ?? -1) - (a.movie.animation_score ?? -1) ||
           (b.movie.reddit_mentions ?? 0) - (a.movie.reddit_mentions ?? 0)
+      );
+    }
+    if (sortBy === "indian") {
+      return [...filtered].sort(
+        (a, b) =>
+          (b.movie.indian_excellence_score ?? -1) - (a.movie.indian_excellence_score ?? -1) ||
+          (b.movie.festival_awards?.length ?? 0) - (a.movie.festival_awards?.length ?? 0) ||
+          (b.movie.tmdb_rating ?? 0) - (a.movie.tmdb_rating ?? 0)
       );
     }
     if (sortBy === "underrated") {
@@ -210,6 +225,10 @@ export function ListDetailClient({
             <option value="18+">Adults 18+</option>
             <option value="mild-heart">Not for Mild Heart</option>
             <option value="audience-choice">★ People&apos;s Choice (Reddit)</option>
+            <option value="indian">Indian Cinema Top 300</option>
+            <option value="national-award">National Film Award Winners</option>
+            <option value="oscar-entry">Oscar Submissions &amp; Honorees</option>
+            <option value="festival-winner">International Festival Winners</option>
             <option value="anime">Anime Masterpieces</option>
             <option value="animation">All Animation (2D, CG, Stop-Motion)</option>
             <option value="underrated">Underrated &amp; Overlooked Gems</option>
@@ -231,6 +250,7 @@ export function ListDetailClient({
             className="rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-1.5 text-xs text-[var(--km-text)]"
           >
             <option value="rank">Order: List Rank</option>
+            <option value="indian">Sort: Indian Cinema Score (High → Low)</option>
             <option value="animation">Sort: Animation &amp; Anime Score (High → Low)</option>
             <option value="underrated">Sort: Underrated Gem Score (High → Low)</option>
             <option value="thriller">Sort: Thriller Intensity (High → Low)</option>
@@ -328,6 +348,12 @@ export function ListDetailClient({
                 {movie.animation_medium && (
                   <Badge tone="info">{movie.animation_medium}</Badge>
                 )}
+                {typeof movie.indian_excellence_score === "number" && (
+                  <Badge tone="orange">Indian Cinema {movie.indian_excellence_score.toFixed(1)}/10</Badge>
+                )}
+                {movie.indian_industry && <Badge tone="neutral">{movie.indian_industry}</Badge>}
+                {movie.is_national_award && <Badge tone="gold">National Award</Badge>}
+                {movie.is_oscar_entry && <Badge tone="gold">Oscar Selection</Badge>}
                 {movie.not_for_faint_heart && (
                   <Badge tone="crimson">Not for Mild Heart</Badge>
                 )}
@@ -345,7 +371,7 @@ export function ListDetailClient({
                   </Badge>
                 )}
                 {(movie.content_flags || [])
-                  .filter((cf) => !/not for mild heart|gore level|banned\/censored|religious|unsettlement|unsettling|breathtaking|visual masterpiece|thriller essential|thriller \d|mind-bending|mind-bender|underrated gem|underrated \d|animation \d|animation essential|anime masterpiece|people's choice/i.test(cf))
+                  .filter((cf) => !/not for mild heart|gore level|banned\/censored|religious|unsettlement|unsettling|breathtaking|visual masterpiece|thriller essential|thriller \d|mind-bending|mind-bender|underrated gem|underrated \d|animation \d|animation essential|anime masterpiece|indian cinema 300|national film award|oscar selection|international festival winner|people's choice/i.test(cf))
                   .slice(0, 2)
                   .map((cf) => (
                     <Badge key={cf} tone={/18\+|gore|horror|sex/i.test(cf) ? "crimson" : "neutral"}>{cf}</Badge>
@@ -368,6 +394,19 @@ export function ListDetailClient({
                     {movie.is_anime ? "Anime Consensus: " : "Animation Consensus: "}
                   </strong>
                   {movie.animation_reason}
+                </div>
+              )}
+              {movie.indian_reason && (
+                <div className="rounded-xl border border-orange-500/30 bg-orange-500/10 px-3 py-2 text-[11px] text-[var(--km-text-muted)]">
+                  <strong className="text-orange-300">
+                    Indian Cinema &amp; Award Honors{movie.indian_industry ? ` (${movie.indian_industry})` : ""}:{" "}
+                  </strong>
+                  {movie.indian_reason}
+                  {movie.festival_awards && movie.festival_awards.length > 0 && (
+                    <div className="mt-1 text-[10px] text-amber-300">
+                      Festival &amp; Global Honors: {movie.festival_awards.join(" · ")}
+                    </div>
+                  )}
                 </div>
               )}
               {movie.underrated_reason && (
