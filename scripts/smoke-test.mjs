@@ -259,6 +259,27 @@ async function run() {
     throw new Error(`Expected strictly <= 300 Indian Cinema canon (around 300), got ${indianApiJson.count}`);
   }
 
+  const koreanListRes = await fetch(`${base}/lists/best-korean-movies`);
+  if (koreanListRes.status !== 200) {
+    throw new Error(`/lists/best-korean-movies returned HTTP ${koreanListRes.status}`);
+  }
+  const koreanListHtml = await koreanListRes.text();
+  if (!koreanListHtml.includes("Parasite") || !koreanListHtml.includes("No Other Choice")) {
+    throw new Error("/lists/best-korean-movies missing expected Parasite / No Other Choice titles");
+  }
+  const nocRes = await fetch(`${base}/movies/no-other-choice-2025`);
+  if (nocRes.status !== 200) {
+    throw new Error(`/movies/no-other-choice-2025 returned HTTP ${nocRes.status}`);
+  }
+  const nocHtml = await nocRes.text();
+  if (!nocHtml.includes("46th Blue Dragon Best Film") || !nocHtml.includes("98th Oscar International Shortlist")) {
+    throw new Error("/movies/no-other-choice-2025 missing expected Blue Dragon / Oscar citations");
+  }
+  const koreanApiJson = await (await fetch(`${base}/api/movies?sort=korean&tag=Korean+Cinema`)).json();
+  if (!koreanApiJson.count || koreanApiJson.count < 210) {
+    throw new Error(`Expected >= 210 Korean Cinema canon films, got ${koreanApiJson.count}`);
+  }
+
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)
   const unauthMcp = await fetch(`${base}/mcp`, {
     method: "POST",

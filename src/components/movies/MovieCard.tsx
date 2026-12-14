@@ -122,6 +122,17 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
           )}
           {movie.is_national_award && <Badge tone="gold">National Award</Badge>}
 
+          {typeof movie.korean_excellence_score === "number" && (
+            <Badge tone="indigo" className="font-semibold">
+              Korean {movie.korean_excellence_score.toFixed(1)}/10
+            </Badge>
+          )}
+          {movie.korean_admissions && (
+            <Badge tone="gold">
+              {movie.korean_admissions.includes("10M+") ? "10M+ Box Office" : "Box Office Hit"}
+            </Badge>
+          )}
+
           {movie.is_oscar_winner ? (
             <Badge tone="gold">
               <Award className="h-3 w-3" aria-hidden="true" />

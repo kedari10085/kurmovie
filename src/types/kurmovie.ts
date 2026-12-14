@@ -178,6 +178,12 @@ export interface MovieRecord {
   is_national_award?: boolean;
   is_oscar_entry?: boolean;
   festival_awards?: string[];
+  is_korean_essential?: boolean;
+  korean_excellence_score?: number | null;
+  korean_reason?: string | null;
+  korean_category?: string | null;
+  korean_admissions?: string | null;
+  is_box_office_hit?: boolean;
   poster_image: MovieImageRecord | null;
   backdrop_image: MovieImageRecord | null;
   parental_guide: ParentalGuide;

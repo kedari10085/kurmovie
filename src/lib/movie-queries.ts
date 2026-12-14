@@ -101,6 +101,9 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
       if (params.list === "indian" || params.list === "best-indian") {
         if (!m.is_indian_essential && typeof m.indian_excellence_score !== "number") return false;
       }
+      if (params.list === "korean" || params.list === "best-korean") {
+        if (!m.is_korean_essential && typeof m.korean_excellence_score !== "number") return false;
+      }
       if (params.list === "oscar-winners" && !m.is_oscar_winner) return false;
       if (params.list === "family-kids" && !["1-3", "4-6", "7-12", "whole-family"].includes(m.age_group)) return false;
       if (params.list === "new-releases" && m.release_year < 2022) return false;
@@ -195,6 +198,14 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         if (!m.is_animation_essential && typeof m.animation_score !== "number" && !m.genres.includes("Animation")) return false;
       } else if (targetTag === "indian cinema 300" || targetTag === "indian" || targetTag === "indian cinema") {
         if (!m.is_indian_essential && typeof m.indian_excellence_score !== "number") return false;
+      } else if (targetTag === "korean cinema" || targetTag === "korean" || targetTag === "korean cinema canon") {
+        if (!m.is_korean_essential && typeof m.korean_excellence_score !== "number") return false;
+      } else if (targetTag === "10m+ admissions club" || targetTag === "10m+ club" || targetTag === "10m+") {
+        if (!m.korean_admissions || !m.korean_admissions.includes("10M+")) return false;
+      } else if (targetTag === "korean box office hit" || targetTag === "box office hit") {
+        if (!m.is_box_office_hit && !m.korean_admissions) return false;
+      } else if (targetTag === "underrated korean gem") {
+        if (!((m.is_korean_essential || typeof m.korean_excellence_score === "number") && m.is_underrated_gem)) return false;
       } else if (targetTag === "national film award" || targetTag === "national award") {
         if (!m.is_national_award) return false;
       } else if (targetTag === "oscar entry / contender" || targetTag === "oscar entry") {
@@ -270,6 +281,9 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         m.is_indian_essential || typeof m.indian_excellence_score === "number"
           ? `indian cinema 300 ${m.indian_industry || ""} ${m.indian_reason || ""} ${(m.festival_awards || []).join(" ")} ${m.is_national_award ? "national film award swarna kamal" : ""} ${m.is_oscar_entry ? "oscar submission shortlist" : ""}`
           : "",
+        m.is_korean_essential || typeof m.korean_excellence_score === "number"
+          ? `korean cinema ${m.korean_category || ""} ${m.korean_reason || ""} ${m.korean_admissions || ""} ${m.is_box_office_hit ? "box office hit" : ""} ${(m.festival_awards || []).join(" ")}`
+          : "",
         ...m.genres,
         ...(m.tags || []),
         ...(m.awards || []),
@@ -298,6 +312,15 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
     if (sort === "indian") {
       const diff = (b.indian_excellence_score ?? -1) - (a.indian_excellence_score ?? -1);
       if (diff !== 0) return diff;
+      const fDiff = (b.festival_awards?.length ?? 0) - (a.festival_awards?.length ?? 0);
+      if (fDiff !== 0) return fDiff;
+      return (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0);
+    }
+    if (sort === "korean") {
+      const diff = (b.korean_excellence_score ?? -1) - (a.korean_excellence_score ?? -1);
+      if (diff !== 0) return diff;
+      const boDiff = (b.is_box_office_hit ? 1 : 0) - (a.is_box_office_hit ? 1 : 0);
+      if (boDiff !== 0) return boDiff;
       const fDiff = (b.festival_awards?.length ?? 0) - (a.festival_awards?.length ?? 0);
       if (fDiff !== 0) return fDiff;
       return (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0);

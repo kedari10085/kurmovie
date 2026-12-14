@@ -774,6 +774,7 @@ export async function analyzeRedditGoreMentions(options: {
       "https://www.reddit.com/search.json?q=underrated+movies+hidden+gems&sort=relevance&limit=40&raw_json=1",
       "https://www.reddit.com/search.json?q=best+anime+movies&sort=relevance&limit=40&raw_json=1",
       "https://www.reddit.com/search.json?q=best+indian+movies+underrated+international+awards&sort=relevance&limit=40&raw_json=1",
+      "https://www.reddit.com/search.json?q=best+korean+movies+award+winner+box+office&sort=relevance&limit=40&raw_json=1",
     ];
     for (const feedUrl of feeds) {
       try {

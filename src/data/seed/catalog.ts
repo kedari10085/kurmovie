@@ -23,6 +23,8 @@ import animationSeed from "./animation-catalog.json";
 import animationEnrichments from "./animation-enrichments.json";
 import indianSeed from "./indian-catalog.json";
 import indianEnrichments from "./indian-enrichments.json";
+import koreanSeed from "./korean-catalog.json";
+import koreanEnrichments from "./korean-enrichments.json";
 
 export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "en", label: "English", tmdb_lang: "en", display_order: 1, min_vote_count: 3000, is_active: true },
@@ -1964,17 +1966,88 @@ function applyIndianEnrichment(movie: MovieRecord): MovieRecord {
   };
 }
 
+type KoreanEnrichmentEntry = {
+  is_korean_essential?: boolean;
+  korean_excellence_score?: number | null;
+  korean_reason?: string | null;
+  korean_category?: string | null;
+  korean_admissions?: string | null;
+  is_box_office_hit?: boolean;
+  is_oscar_winner?: boolean;
+  is_underrated_gem?: boolean;
+  is_breathtaking?: boolean;
+  is_unsettling?: boolean;
+  is_thriller_essential?: boolean;
+  is_mind_bending?: boolean;
+  awards?: string[];
+  tags?: string[];
+  highlights?: string[];
+};
+
+const KOREAN_ENRICH_BY_TMDB = koreanEnrichments as Record<string, KoreanEnrichmentEntry>;
+
+function applyKoreanEnrichment(movie: MovieRecord): MovieRecord {
+  const entry = KOREAN_ENRICH_BY_TMDB[String(movie.tmdb_id)];
+  if (!entry && !movie.is_korean_essential) return movie;
+
+  const extra = movie as MovieRecord & {
+    awards?: string[];
+    tags?: string[];
+    highlights?: string[];
+    is_animation_essential?: boolean;
+  };
+  const admissions = entry?.korean_admissions ?? movie.korean_admissions ?? null;
+  const isBoxOffice = entry?.is_box_office_hit ?? movie.is_box_office_hit ?? false;
+  const mergedAwards = Array.from(
+    new Set([
+      ...(movie.festival_awards || []),
+      ...(extra.awards || []),
+      ...(entry?.awards || []),
+    ])
+  );
+  const mergedFlags = new Set(movie.content_flags || []);
+  mergedFlags.add("Korean Cinema");
+  if (admissions && admissions.includes("10M+")) mergedFlags.add("10M+ Admissions Club");
+  if (isBoxOffice) mergedFlags.add("Korean Box Office Hit");
+  if (mergedAwards.length > 0) mergedFlags.add("Korean & Global Award Winner");
+  if (entry?.is_underrated_gem || movie.is_underrated_gem) {
+    mergedFlags.add("Underrated Korean Gem");
+  }
+  if (extra.is_animation_essential) {
+    mergedFlags.add("Korean Animation");
+  }
+
+  return {
+    ...movie,
+    is_korean_essential: entry?.is_korean_essential ?? movie.is_korean_essential ?? true,
+    korean_excellence_score: entry?.korean_excellence_score ?? movie.korean_excellence_score ?? null,
+    korean_reason: entry?.korean_reason ?? movie.korean_reason ?? null,
+    korean_category: entry?.korean_category ?? movie.korean_category ?? null,
+    korean_admissions: admissions,
+    is_box_office_hit: isBoxOffice,
+    is_oscar_winner: Boolean(movie.is_oscar_winner || entry?.is_oscar_winner),
+    is_underrated_gem: Boolean(movie.is_underrated_gem || entry?.is_underrated_gem),
+    is_breathtaking: Boolean(movie.is_breathtaking || entry?.is_breathtaking),
+    is_unsettling: Boolean(movie.is_unsettling || entry?.is_unsettling),
+    is_thriller_essential: Boolean(movie.is_thriller_essential || entry?.is_thriller_essential),
+    is_mind_bending: Boolean(movie.is_mind_bending || entry?.is_mind_bending),
+    festival_awards: mergedAwards.length > 0 ? mergedAwards : movie.festival_awards,
+    content_flags: Array.from(mergedFlags),
+  };
+}
+
 export const SEED_MOVIES: MovieRecord[] = [
-  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
-  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
-  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
-  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
-  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
-  ...(visualSeed.movies as MovieRecord[]).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
-  ...(thrillerSeed.movies as MovieRecord[]).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment),
-  ...(underratedSeed.movies as MovieRecord[]).map(applyAnimationEnrichment).map(applyIndianEnrichment),
-  ...(animationSeed.movies as MovieRecord[]).map(applyIndianEnrichment),
-  ...(indianSeed.movies as MovieRecord[]),
+  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
+  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
+  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
+  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
+  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
+  ...(visualSeed.movies as MovieRecord[]).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
+  ...(thrillerSeed.movies as MovieRecord[]).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
+  ...(underratedSeed.movies as MovieRecord[]).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
+  ...(animationSeed.movies as MovieRecord[]).map(applyIndianEnrichment).map(applyKoreanEnrichment),
+  ...(indianSeed.movies as MovieRecord[]).map(applyKoreanEnrichment),
+  ...(koreanSeed.movies as unknown as MovieRecord[]).map(applyKoreanEnrichment),
 ];
 
 const MOVIE_BY_TMDB_ID = new Map<number, MovieRecord>();
@@ -2200,6 +2273,18 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     items: mapTmdbIdsToListItems((indianSeed.indian_list_tmdb_ids as number[]).slice(0, 300)),
   },
   {
+    id: 59,
+    slug: "best-korean-movies",
+    title: "Best Korean Cinema of All Time (Oscars, Cannes, Box Office 10M+ & Reddit Gems)",
+    description:
+      "Complete South Korean & Korean-diaspora canon uniting Oscar/Cannes/Venice/Blue Dragon/Baeksang winners (Parasite, Oldboy, Decision to Leave, No Other Choice, Harbin, Past Lives), 10M+ KOFIC box-office legends (The Admiral, The King's Warden, Extreme Job, 12.12: The Day, Exhuma, Train to Busan), and essential Reddit/IMDb/RT thrillers, animations & hidden gems.",
+    category: "korean",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-14",
+    items: mapTmdbIdsToListItems(koreanSeed.korean_list_tmdb_ids as number[]),
+  },
+  {
     id: 2,
     slug: "best-oscar-winners",
     title: "Best Oscar Winners",
@@ -2279,6 +2364,7 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     )
       .sort(
         (a, b) =>
+          (b.korean_excellence_score ?? -1) - (a.korean_excellence_score ?? -1) ||
           (b.indian_excellence_score ?? -1) - (a.indian_excellence_score ?? -1) ||
           (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0)
       )

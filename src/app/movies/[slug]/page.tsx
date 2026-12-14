@@ -160,6 +160,15 @@ export default async function MovieDetailPage({
             )}
             {movie.is_national_award && <Badge tone="gold">National Award</Badge>}
             {movie.is_oscar_entry && <Badge tone="gold">Oscar Selection</Badge>}
+            {typeof movie.korean_excellence_score === "number" && (
+              <Badge tone="indigo">Korean {movie.korean_excellence_score.toFixed(1)}/10</Badge>
+            )}
+            {movie.korean_category && (
+              <Badge tone="info">{movie.korean_category}</Badge>
+            )}
+            {movie.korean_admissions && (
+              <Badge tone="gold">{movie.korean_admissions}</Badge>
+            )}
             {movie.not_for_faint_heart && (
               <Badge tone="crimson">Not for Mild Heart</Badge>
             )}
@@ -365,6 +374,38 @@ export default async function MovieDetailPage({
                 </p>
               )}
               {movie.festival_awards && movie.festival_awards.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {movie.festival_awards.map((fa) => (
+                    <Badge key={fa} tone="teal">{fa}</Badge>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {(typeof movie.korean_excellence_score === "number" || movie.korean_reason) && (
+            <div className="space-y-2 rounded-2xl border border-indigo-500/35 bg-indigo-500/10 p-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold uppercase tracking-wider text-indigo-300">
+                  Best Korean Cinema — Oscars, Cannes, Box Office &amp; Critical Consensus
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {movie.korean_category && <Badge tone="neutral">{movie.korean_category}</Badge>}
+                  {movie.korean_admissions && <Badge tone="gold">{movie.korean_admissions}</Badge>}
+                  {typeof movie.korean_excellence_score === "number" && (
+                    <Badge tone="indigo">
+                      Korean Cinema Score: {movie.korean_excellence_score.toFixed(1)} / 10
+                    </Badge>
+                  )}
+                </div>
+              </div>
+              {movie.korean_reason && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-indigo-300">Honors, Box Office &amp; Consensus: </strong>
+                  {movie.korean_reason}
+                </p>
+              )}
+              {!(typeof movie.indian_excellence_score === "number" || movie.indian_reason) && movie.festival_awards && movie.festival_awards.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {movie.festival_awards.map((fa) => (
                     <Badge key={fa} tone="teal">{fa}</Badge>

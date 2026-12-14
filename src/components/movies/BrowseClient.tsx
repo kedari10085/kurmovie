@@ -185,7 +185,7 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
           className="w-full rounded-xl border border-[var(--km-border)] bg-[var(--km-bg)] px-3 py-2 text-xs text-[var(--km-text)]"
         >
           <option value="all">All Tags</option>
-          {["Indian Cinema 300", "National Film Award", "Oscar Entry / Contender", "International Award Winner", "Anime", "Animation", "FilmsGraph Top 50", "Underrated", "Hidden Gem", "Multi-Source Consensus", "Thriller", "Mind-Bending", "Plot Twist", "Breathtaking", "Cinematography", "Neo-Noir", "Political Paranoia", "Hitchcock Suspense", "Martial Arts", "Wuxia", "Kung Fu", "Samurai", "Muay Thai", "Pencak Silat", "Chinese Cinema", "Hong Kong Cinema", "Horror", "Gore", "Unsettling", "Not for Mild Heart", "People's Choice", "Religious Gore", "Banned Film", "Sexual Content", "Emotional Romance", "18+", "Family Safe", "Art House & Festival", "Revenge Saga"].map((t) => (
+          {["Korean Cinema", "10M+ Admissions Club", "Korean Box Office Hit", "Underrated Korean Gem", "Indian Cinema 300", "National Film Award", "Oscar Entry / Contender", "International Award Winner", "Anime", "Animation", "FilmsGraph Top 50", "Underrated", "Hidden Gem", "Multi-Source Consensus", "Thriller", "Mind-Bending", "Plot Twist", "Breathtaking", "Cinematography", "Neo-Noir", "Political Paranoia", "Hitchcock Suspense", "Martial Arts", "Wuxia", "Kung Fu", "Samurai", "Muay Thai", "Pencak Silat", "Chinese Cinema", "Hong Kong Cinema", "Horror", "Gore", "Unsettling", "Not for Mild Heart", "People's Choice", "Religious Gore", "Banned Film", "Sexual Content", "Emotional Romance", "18+", "Family Safe", "Art House & Festival", "Revenge Saga"].map((t) => (
             <option key={t} value={t}>{t}</option>
           ))}
         </select>
@@ -290,6 +290,7 @@ export function BrowseClient({ initialMovies, watchlistIds, initialFilters }: Br
             >
               <option value="kurscore">Sort: KurScore</option>
               <option value="indian">Sort: Best Indian Cinema (Top 300)</option>
+              <option value="korean">Sort: Best Korean Cinema (High → Low)</option>
               <option value="animation">Sort: Best Animation &amp; Anime (High → Low)</option>
               <option value="underrated">Sort: Underrated Gem Score (High → Low)</option>
               <option value="thriller">Sort: Best Thrillers (High → Low)</option>
