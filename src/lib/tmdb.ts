@@ -1,21 +1,32 @@
 import type { CastMember, CrewMember, WatchProvider } from "@/types/kurmovie";
 
 const TMDB_BASE_URL = "https://api.themoviedb.org/3";
-const TMDB_IMAGE_W500 = "https://image.tmdb.org/t/p/w500";
-const TMDB_IMAGE_BACKDROP = "https://image.tmdb.org/t/p/w1280";
+const TMDB_IMAGE_POSTER_W342 = "https://image.tmdb.org/t/p/w342";
+const TMDB_IMAGE_BACKDROP = "https://image.tmdb.org/t/p/w780";
+
+/**
+ * Downsizes legacy high-width TMDB / iTunes poster URLs to lightweight Web/mobile
+ * dimensions (w342 / 342x342bb) to save ~55-65% bandwidth while preserving visual sharpness.
+ */
+export function optimizePosterUrl(rawUrl: string): string {
+  if (!rawUrl) return rawUrl;
+  return rawUrl
+    .replace(/^https?:\/\/image\.tmdb\.org\/t\/p\/(?:original|w1280|w780|w500)\//i, "https://image.tmdb.org/t/p/w342/")
+    .replace(/\/\d+x\d+bb\.(jpg|png|webp)$/i, "/342x342bb.$1");
+}
 
 export function isTmdbConfigured(): boolean {
   return Boolean(process.env.TMDB_API_READ_TOKEN || process.env.TMDB_API_KEY);
 }
 
 /**
- * Builds an unaltered TMDB w500 poster URL per Section 9 image rules.
+ * Builds an unaltered TMDB w342 poster URL per Section 9 image rules & bandwidth limits.
  * Never returns original full-resolution URLs.
  */
 export function buildTmdbPosterUrl(posterPath: string | null | undefined): string | null {
   if (!posterPath) return null;
   const cleanPath = posterPath.startsWith("/") ? posterPath : `/${posterPath}`;
-  return `${TMDB_IMAGE_W500}${cleanPath}`;
+  return `${TMDB_IMAGE_POSTER_W342}${cleanPath}`;
 }
 
 export function buildTmdbBackdropUrl(backdropPath: string | null | undefined): string | null {

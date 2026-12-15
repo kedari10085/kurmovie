@@ -21,5 +21,12 @@ export async function GET(req: NextRequest) {
     kidsSafe: searchParams.get("kidsSafe") === "true",
   });
 
-  return NextResponse.json({ count: filtered.length, movies: filtered });
+  return NextResponse.json(
+    { count: filtered.length, movies: filtered },
+    {
+      headers: {
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      },
+    }
+  );
 }

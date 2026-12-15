@@ -280,6 +280,27 @@ async function run() {
     throw new Error(`Expected >= 210 Korean Cinema canon films, got ${koreanApiJson.count}`);
   }
 
+  const japaneseListRes = await fetch(`${base}/lists/best-japanese-movies`);
+  if (japaneseListRes.status !== 200) {
+    throw new Error(`/lists/best-japanese-movies returned HTTP ${japaneseListRes.status}`);
+  }
+  const japaneseListHtml = await japaneseListRes.text();
+  if (!japaneseListHtml.includes("Seven Samurai") || !japaneseListHtml.includes("Kokuho")) {
+    throw new Error("/lists/best-japanese-movies missing expected Seven Samurai / Kokuho titles");
+  }
+  const kokuhoRes = await fetch(`${base}/movies/kokuho-2025`);
+  if (kokuhoRes.status !== 200) {
+    throw new Error(`/movies/kokuho-2025 returned HTTP ${kokuhoRes.status}`);
+  }
+  const kokuhoHtml = await kokuhoRes.text();
+  if (!kokuhoHtml.includes("49th Japan Academy Picture of the Year") || !kokuhoHtml.includes("w342")) {
+    throw new Error("/movies/kokuho-2025 missing expected Japan Academy citation or optimized w342 poster");
+  }
+  const japaneseApiJson = await (await fetch(`${base}/api/movies?sort=japanese&tag=Japanese+Cinema`)).json();
+  if (!japaneseApiJson.count || japaneseApiJson.count < 295) {
+    throw new Error(`Expected >= 295 Japanese Cinema canon films, got ${japaneseApiJson.count}`);
+  }
+
   // 4. MCP Auth gate: unauthenticated POST to /mcp must NEVER succeed (must return 401 or 503)
   const unauthMcp = await fetch(`${base}/mcp`, {
     method: "POST",

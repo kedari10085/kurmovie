@@ -72,7 +72,7 @@ function buildVerifiedTmdbImage(movieId: number, posterUrl: string): MovieImageR
     image_url: posterUrl,
     image_source: "tmdb",
     credit_text: "Poster image: TMDB",
-    licence_note: "Displayed via TMDB API (non-endorsed w500 identification only)",
+    licence_note: "Displayed via TMDB API (non-endorsed w342 identification only)",
     added_by: "system:tmdb-auto-hydrate",
     added_at: new Date().toISOString(),
     is_hidden: false,

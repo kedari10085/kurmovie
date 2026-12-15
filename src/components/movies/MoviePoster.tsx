@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Star } from "lucide-react";
 import { useState } from "react";
+import { optimizePosterUrl } from "@/lib/tmdb";
 import type { MovieRecord } from "@/types/kurmovie";
 
 interface MoviePosterProps {
@@ -15,13 +16,14 @@ interface MoviePosterProps {
 }
 
 /**
- * Displays an unaltered TMDB w500 / verified poster with zero overlaid badges or
+ * Displays an unaltered TMDB w342 / verified poster with zero overlaid badges or
  * download helpers, or a neutral title+year card if the poster is hidden or absent.
  */
 export function MoviePoster({ movie, priority = false, className = "" }: MoviePosterProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const image = movie.poster_image;
-  const showImage = Boolean(image && !image.is_hidden && image.image_url && !imgFailed);
+  const resolvedUrl = image?.image_url ? optimizePosterUrl(image.image_url) : "";
+  const showImage = Boolean(image && !image.is_hidden && resolvedUrl && !imgFailed);
 
   return (
     <div
@@ -29,11 +31,13 @@ export function MoviePoster({ movie, priority = false, className = "" }: MoviePo
     >
       {showImage && image ? (
         <Image
-          src={image.image_url}
+          src={resolvedUrl}
           alt={`${movie.title} (${movie.release_year}) poster`}
           fill
-          sizes="(max-width: 640px) 46vw, (max-width: 1024px) 25vw, 210px"
+          sizes="(max-width: 640px) 42vw, (max-width: 1024px) 22vw, 190px"
           priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
           unoptimized
           onError={() => setImgFailed(true)}
           draggable={false}

@@ -184,6 +184,14 @@ export interface MovieRecord {
   korean_category?: string | null;
   korean_admissions?: string | null;
   is_box_office_hit?: boolean;
+  is_japanese_essential?: boolean;
+  japanese_excellence_score?: number | null;
+  japanese_reason?: string | null;
+  japanese_category?: string | null;
+  japanese_format?: string | null;
+  japanese_box_office?: string | null;
+  is_adult_cinema?: boolean;
+  is_manga_adaptation?: boolean;
   poster_image: MovieImageRecord | null;
   backdrop_image: MovieImageRecord | null;
   parental_guide: ParentalGuide;

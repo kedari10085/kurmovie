@@ -24,6 +24,45 @@ export function isKidsSafeMovie(movie: MovieRecord): boolean {
   return movie.parental_guide.status === "approved";
 }
 
+export function compactMovieForGrid(m: MovieRecord, keepFullSynopsis = false): MovieRecord {
+  return {
+    ...m,
+    kur_review_body: null,
+    kur_review_story: null,
+    kur_review_performances: null,
+    kur_review_direction_music: null,
+    kur_review_who_should_watch: null,
+    tagline: m.tagline ? m.tagline.slice(0, 80) : null,
+    synopsis: keepFullSynopsis ? m.synopsis : (m.synopsis ? m.synopsis.slice(0, 200) : ""),
+    cast_members: (m.cast_members || []).slice(0, 4).map((c, idx) => ({
+      id: c.id,
+      name: c.name,
+      character: "",
+      order: idx,
+    })),
+    crew_members: (m.crew_members || [])
+      .filter((c) => /director|writer|screenplay|story|creator/i.test(c.job || ""))
+      .slice(0, 3),
+    watch_providers: (m.watch_providers || []).slice(0, 6).map((w) => ({
+      ...w,
+      link: "",
+    })),
+    audience_pulse: {
+      ...m.audience_pulse,
+      histogram: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0 },
+      by_viewer_type: [],
+    },
+    poster_image: m.poster_image
+      ? {
+          ...m.poster_image,
+          licence_note: "",
+          added_by: "",
+          added_at: "",
+        }
+      : null,
+  };
+}
+
 export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterParams): MovieRecord[] {
   const query = (params.q || "").trim().toLowerCase();
 
@@ -103,6 +142,9 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
       }
       if (params.list === "korean" || params.list === "best-korean") {
         if (!m.is_korean_essential && typeof m.korean_excellence_score !== "number") return false;
+      }
+      if (params.list === "japanese" || params.list === "best-japanese") {
+        if (!m.is_japanese_essential && typeof m.japanese_excellence_score !== "number") return false;
       }
       if (params.list === "oscar-winners" && !m.is_oscar_winner) return false;
       if (params.list === "family-kids" && !["1-3", "4-6", "7-12", "whole-family"].includes(m.age_group)) return false;
@@ -206,6 +248,20 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         if (!m.is_box_office_hit && !m.korean_admissions) return false;
       } else if (targetTag === "underrated korean gem") {
         if (!((m.is_korean_essential || typeof m.korean_excellence_score === "number") && m.is_underrated_gem)) return false;
+      } else if (targetTag === "japanese cinema" || targetTag === "japanese" || targetTag === "japanese cinema canon") {
+        if (!m.is_japanese_essential && typeof m.japanese_excellence_score !== "number") return false;
+      } else if (targetTag === "japanese live-action") {
+        if (!((m.is_japanese_essential || m.original_language === "ja") && m.japanese_format?.startsWith("Live-Action"))) return false;
+      } else if (targetTag === "japanese anime") {
+        if (!((m.is_japanese_essential || m.original_language === "ja") && m.is_anime)) return false;
+      } else if (targetTag === "adults 18+" || targetTag === "japanese adults 18+") {
+        if (!(m.is_adult_cinema || m.age_group === "18+")) return false;
+      } else if (targetTag === "manga adaptation") {
+        if (!m.is_manga_adaptation) return false;
+      } else if (targetTag === "japan box office hit") {
+        if (!(m.japanese_box_office || (m.is_japanese_essential && m.is_box_office_hit))) return false;
+      } else if (targetTag === "underrated japanese gem") {
+        if (!((m.is_japanese_essential || typeof m.japanese_excellence_score === "number") && m.is_underrated_gem)) return false;
       } else if (targetTag === "national film award" || targetTag === "national award") {
         if (!m.is_national_award) return false;
       } else if (targetTag === "oscar entry / contender" || targetTag === "oscar entry") {
@@ -284,6 +340,9 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
         m.is_korean_essential || typeof m.korean_excellence_score === "number"
           ? `korean cinema ${m.korean_category || ""} ${m.korean_reason || ""} ${m.korean_admissions || ""} ${m.is_box_office_hit ? "box office hit" : ""} ${(m.festival_awards || []).join(" ")}`
           : "",
+        m.is_japanese_essential || typeof m.japanese_excellence_score === "number"
+          ? `japanese cinema ${m.japanese_format || ""} ${m.japanese_category || ""} ${m.japanese_reason || ""} ${m.japanese_box_office || ""} ${m.is_adult_cinema ? "adults 18+" : ""} ${m.is_manga_adaptation ? "manga adaptation" : ""} ${(m.festival_awards || []).join(" ")}`
+          : "",
         ...m.genres,
         ...(m.tags || []),
         ...(m.awards || []),
@@ -318,6 +377,15 @@ export function filterAndSortMovies(movies: MovieRecord[], params: MovieFilterPa
     }
     if (sort === "korean") {
       const diff = (b.korean_excellence_score ?? -1) - (a.korean_excellence_score ?? -1);
+      if (diff !== 0) return diff;
+      const boDiff = (b.is_box_office_hit ? 1 : 0) - (a.is_box_office_hit ? 1 : 0);
+      if (boDiff !== 0) return boDiff;
+      const fDiff = (b.festival_awards?.length ?? 0) - (a.festival_awards?.length ?? 0);
+      if (fDiff !== 0) return fDiff;
+      return (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0);
+    }
+    if (sort === "japanese") {
+      const diff = (b.japanese_excellence_score ?? -1) - (a.japanese_excellence_score ?? -1);
       if (diff !== 0) return diff;
       const boDiff = (b.is_box_office_hit ? 1 : 0) - (a.is_box_office_hit ? 1 : 0);
       if (boDiff !== 0) return boDiff;

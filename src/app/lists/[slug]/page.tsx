@@ -4,9 +4,10 @@ import { Badge } from "@/components/ui/Badge";
 import { ListDetailClient } from "@/components/movies/ListDetailClient";
 import { getEditorialListBySlug } from "@/lib/catalog-service";
 import { getHydratedMovies } from "@/lib/tmdb-hydrate";
+import { compactMovieForGrid } from "@/lib/movie-queries";
 import type { MovieRecord } from "@/types/kurmovie";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export async function generateMetadata({
   params,
@@ -32,8 +33,13 @@ export default async function ListDetailPage({
   if (!list) notFound();
 
   const movies = await getHydratedMovies();
+  const neededIds = new Set(list.items.map((it) => it.movie_id));
   const moviesById: Record<number, MovieRecord> = {};
-  for (const m of movies) moviesById[m.id] = m;
+  for (const m of movies) {
+    if (neededIds.has(m.id)) {
+      moviesById[m.id] = compactMovieForGrid(m, true);
+    }
+  }
 
   const jsonLd = {
     "@context": "https://schema.org",

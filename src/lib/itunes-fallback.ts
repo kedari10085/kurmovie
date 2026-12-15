@@ -50,7 +50,7 @@ export function titlesMatchSafely(expectedTitle: string, candidates: Array<strin
 }
 
 function upgradeItunesArtworkUrl(rawUrl: string): string {
-  return rawUrl.replace(/\/\d+x\d+bb\.(jpg|png|webp)$/i, "/600x600bb.$1");
+  return rawUrl.replace(/\/\d+x\d+bb\.(jpg|png|webp)$/i, "/342x342bb.$1");
 }
 
 async function queryItunesStore(

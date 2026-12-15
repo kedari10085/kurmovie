@@ -63,6 +63,11 @@ export function ListDetailClient({
         if (tagFilter === "animation" && !m.is_animation_essential && typeof m.animation_score !== "number" && !m.genres.includes("Animation")) return false;
         if (tagFilter === "indian" && !m.is_indian_essential && typeof m.indian_excellence_score !== "number") return false;
         if (tagFilter === "korean" && !m.is_korean_essential && typeof m.korean_excellence_score !== "number") return false;
+        if (tagFilter === "japanese" && !m.is_japanese_essential && typeof m.japanese_excellence_score !== "number") return false;
+        if (tagFilter === "ja-live-action" && !((m.is_japanese_essential || m.original_language === "ja") && m.japanese_format?.startsWith("Live-Action"))) return false;
+        if (tagFilter === "ja-adults" && !(m.is_adult_cinema || (m.age_group === "18+" && (m.is_japanese_essential || m.original_language === "ja")))) return false;
+        if (tagFilter === "ja-manga" && !m.is_manga_adaptation) return false;
+        if (tagFilter === "ja-box-office" && !(m.japanese_box_office || (m.is_japanese_essential && m.is_box_office_hit))) return false;
         if (tagFilter === "10m-club" && !(m.korean_admissions && m.korean_admissions.includes("10M+"))) return false;
         if (tagFilter === "box-office" && !m.is_box_office_hit && !m.korean_admissions) return false;
         if (tagFilter === "national-award" && !m.is_national_award) return false;
@@ -93,6 +98,10 @@ export function ListDetailClient({
             m.korean_reason || "",
             m.korean_category || "",
             m.korean_admissions || "",
+            m.japanese_reason || "",
+            m.japanese_category || "",
+            m.japanese_format || "",
+            m.japanese_box_office || "",
             ...(m.festival_awards || []),
             ...m.genres,
             ...(m.awards || []),
@@ -127,6 +136,15 @@ export function ListDetailClient({
       return [...filtered].sort(
         (a, b) =>
           (b.movie.korean_excellence_score ?? -1) - (a.movie.korean_excellence_score ?? -1) ||
+          (b.movie.is_box_office_hit ? 1 : 0) - (a.movie.is_box_office_hit ? 1 : 0) ||
+          (b.movie.festival_awards?.length ?? 0) - (a.movie.festival_awards?.length ?? 0) ||
+          (b.movie.tmdb_rating ?? 0) - (a.movie.tmdb_rating ?? 0)
+      );
+    }
+    if (sortBy === "japanese") {
+      return [...filtered].sort(
+        (a, b) =>
+          (b.movie.japanese_excellence_score ?? -1) - (a.movie.japanese_excellence_score ?? -1) ||
           (b.movie.is_box_office_hit ? 1 : 0) - (a.movie.is_box_office_hit ? 1 : 0) ||
           (b.movie.festival_awards?.length ?? 0) - (a.movie.festival_awards?.length ?? 0) ||
           (b.movie.tmdb_rating ?? 0) - (a.movie.tmdb_rating ?? 0)
@@ -242,6 +260,11 @@ export function ListDetailClient({
             <option value="audience-choice">★ People&apos;s Choice (Reddit)</option>
             <option value="indian">Indian Cinema Top 300</option>
             <option value="korean">Korean Cinema Canon</option>
+            <option value="japanese">Japanese Cinema &amp; Anime</option>
+            <option value="ja-live-action">Japanese Live-Action Only</option>
+            <option value="ja-adults">Japanese Adults (18+ / New Wave)</option>
+            <option value="ja-manga">Live-Action Manga Adaptations</option>
+            <option value="ja-box-office">Japan Box Office Giants (¥B)</option>
             <option value="10m-club">10M+ Box Office Club</option>
             <option value="box-office">Korean Box Office Hits</option>
             <option value="national-award">National Film Award Winners</option>
@@ -270,6 +293,7 @@ export function ListDetailClient({
             <option value="rank">Order: List Rank</option>
             <option value="indian">Sort: Indian Cinema Score (High → Low)</option>
             <option value="korean">Sort: Korean Cinema Score (High → Low)</option>
+            <option value="japanese">Sort: Japanese Cinema Score (High → Low)</option>
             <option value="animation">Sort: Animation &amp; Anime Score (High → Low)</option>
             <option value="underrated">Sort: Underrated Gem Score (High → Low)</option>
             <option value="thriller">Sort: Thriller Intensity (High → Low)</option>
@@ -378,6 +402,13 @@ export function ListDetailClient({
                 )}
                 {movie.korean_category && <Badge tone="neutral">{movie.korean_category}</Badge>}
                 {movie.korean_admissions && <Badge tone="gold">{movie.korean_admissions}</Badge>}
+                {typeof movie.japanese_excellence_score === "number" && (
+                  <Badge tone="crimson">Japanese Cinema {movie.japanese_excellence_score.toFixed(1)}/10</Badge>
+                )}
+                {movie.japanese_format && (
+                  <Badge tone={movie.is_adult_cinema ? "crimson" : "info"}>{movie.japanese_format}</Badge>
+                )}
+                {movie.japanese_box_office && <Badge tone="gold">{movie.japanese_box_office}</Badge>}
                 {movie.not_for_faint_heart && (
                   <Badge tone="crimson">Not for Mild Heart</Badge>
                 )}
@@ -395,7 +426,7 @@ export function ListDetailClient({
                   </Badge>
                 )}
                 {(movie.content_flags || [])
-                  .filter((cf) => !/not for mild heart|gore level|banned\/censored|religious|unsettlement|unsettling|breathtaking|visual masterpiece|thriller essential|thriller \d|mind-bending|mind-bender|underrated gem|underrated \d|animation \d|animation essential|anime masterpiece|indian cinema 300|national film award|oscar selection|international festival winner|korean cinema|korean & global award winner|underrated korean gem|10m\+ admissions club|korean box office hit|korean animation|people's choice/i.test(cf))
+                  .filter((cf) => !/not for mild heart|gore level|banned\/censored|religious|unsettlement|unsettling|breathtaking|visual masterpiece|thriller essential|thriller \d|mind-bending|mind-bender|underrated gem|underrated \d|animation \d|animation essential|anime masterpiece|indian cinema 300|national film award|oscar selection|international festival winner|korean cinema|korean & global award winner|underrated korean gem|10m\+ admissions club|korean box office hit|korean animation|japanese cinema|japanese live-action|japanese anime|japan box office hit|japan & global award winner|oscar honoree \/ submission|underrated japanese gem|live-action|anime|manga adaptation|adults 18\+|people's choice/i.test(cf))
                   .slice(0, 2)
                   .map((cf) => (
                     <Badge key={cf} tone={/18\+|gore|horror|sex/i.test(cf) ? "crimson" : "neutral"}>{cf}</Badge>
@@ -443,6 +474,22 @@ export function ListDetailClient({
                     <span className="ml-2 font-semibold text-amber-300">[{movie.korean_admissions}]</span>
                   )}
                   {!movie.indian_reason && movie.festival_awards && movie.festival_awards.length > 0 && (
+                    <div className="mt-1 text-[10px] text-amber-300">
+                      Honors &amp; Festival Awards: {movie.festival_awards.join(" · ")}
+                    </div>
+                  )}
+                </div>
+              )}
+              {movie.japanese_reason && (
+                <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-[11px] text-[var(--km-text-muted)]">
+                  <strong className="text-rose-300">
+                    Japanese Cinema{movie.japanese_format ? ` [${movie.japanese_format}]` : ""}{movie.japanese_category ? ` (${movie.japanese_category})` : ""}:{" "}
+                  </strong>
+                  {movie.japanese_reason}
+                  {movie.japanese_box_office && (
+                    <span className="ml-2 font-semibold text-amber-300">[{movie.japanese_box_office}]</span>
+                  )}
+                  {!movie.indian_reason && !movie.korean_reason && movie.festival_awards && movie.festival_awards.length > 0 && (
                     <div className="mt-1 text-[10px] text-amber-300">
                       Honors &amp; Festival Awards: {movie.festival_awards.join(" · ")}
                     </div>

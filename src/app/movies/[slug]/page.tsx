@@ -169,6 +169,15 @@ export default async function MovieDetailPage({
             {movie.korean_admissions && (
               <Badge tone="gold">{movie.korean_admissions}</Badge>
             )}
+            {typeof movie.japanese_excellence_score === "number" && (
+              <Badge tone="crimson">Japanese {movie.japanese_excellence_score.toFixed(1)}/10</Badge>
+            )}
+            {movie.japanese_format && (
+              <Badge tone={movie.is_adult_cinema ? "crimson" : "info"}>{movie.japanese_format}</Badge>
+            )}
+            {movie.japanese_box_office && (
+              <Badge tone="gold">{movie.japanese_box_office}</Badge>
+            )}
             {movie.not_for_faint_heart && (
               <Badge tone="crimson">Not for Mild Heart</Badge>
             )}
@@ -412,6 +421,44 @@ export default async function MovieDetailPage({
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {(typeof movie.japanese_excellence_score === "number" || movie.japanese_reason) && (
+            <div className="space-y-2 rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold uppercase tracking-wider text-rose-300">
+                  Best Japanese Cinema &amp; Anime — Oscars, Cannes, Japan Academy &amp; Box Office
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {movie.japanese_format && (
+                    <Badge tone={movie.is_adult_cinema ? "crimson" : "info"}>{movie.japanese_format}</Badge>
+                  )}
+                  {movie.japanese_category && <Badge tone="neutral">{movie.japanese_category}</Badge>}
+                  {movie.japanese_box_office && <Badge tone="gold">{movie.japanese_box_office}</Badge>}
+                  {typeof movie.japanese_excellence_score === "number" && (
+                    <Badge tone="crimson">
+                      Japanese Cinema Score: {movie.japanese_excellence_score.toFixed(1)} / 10
+                    </Badge>
+                  )}
+                </div>
+              </div>
+              {movie.japanese_reason && (
+                <p className="text-[var(--km-text)]">
+                  <strong className="text-rose-300">Honors, Box Office &amp; Consensus: </strong>
+                  {movie.japanese_reason}
+                </p>
+              )}
+              {!(typeof movie.indian_excellence_score === "number" || movie.indian_reason) &&
+                !(typeof movie.korean_excellence_score === "number" || movie.korean_reason) &&
+                movie.festival_awards &&
+                movie.festival_awards.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {movie.festival_awards.map((fa) => (
+                      <Badge key={fa} tone="teal">{fa}</Badge>
+                    ))}
+                  </div>
+                )}
             </div>
           )}
 

@@ -133,6 +133,20 @@ export function MovieCard({ movie, reasonLine, initialWatchlisted = false }: Mov
             </Badge>
           )}
 
+          {typeof movie.japanese_excellence_score === "number" && (
+            <Badge tone="crimson" className="font-semibold">
+              Japanese {movie.japanese_excellence_score.toFixed(1)}/10
+            </Badge>
+          )}
+          {movie.japanese_format && (
+            <Badge tone={movie.is_adult_cinema ? "crimson" : "info"}>
+              {movie.japanese_format}
+            </Badge>
+          )}
+          {movie.japanese_box_office && (
+            <Badge tone="gold">{movie.japanese_box_office}</Badge>
+          )}
+
           {movie.is_oscar_winner ? (
             <Badge tone="gold">
               <Award className="h-3 w-3" aria-hidden="true" />

@@ -68,6 +68,7 @@ export default async function HomePage({
   const bestAnimeList = getEditorialListBySlug("best-anime-movies");
   const bestIndianList = getEditorialListBySlug("best-indian-movies");
   const bestKoreanList = getEditorialListBySlug("best-korean-movies");
+  const bestJapaneseList = getEditorialListBySlug("best-japanese-movies");
   const chineseShowcase = (chinese100List?.items || [])
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
@@ -124,6 +125,10 @@ export default async function HomePage({
     .slice(0, 12)
     .map((it) => moviesById.get(it.movie_id))
     .filter((m): m is NonNullable<typeof m> => Boolean(m));
+  const japaneseShowcase = (bestJapaneseList?.items || [])
+    .slice(0, 12)
+    .map((it) => moviesById.get(it.movie_id))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
 
   const kidsAndFamily = movies
     .filter((m) => ["1-3", "4-6", "7-12", "whole-family"].includes(m.age_group) && m.parental_guide.status === "approved")
@@ -139,6 +144,7 @@ export default async function HomePage({
     { label: "Whole Family", href: "/browse?age=whole-family" },
     { label: "Top Animation", href: "/lists/best-animation-movies" },
     { label: "Best Anime", href: "/lists/best-anime-movies" },
+    { label: "Japanese Cinema", href: "/lists/best-japanese-movies" },
     { label: "Korean Cinema", href: "/lists/best-korean-movies" },
     { label: "Indian 300", href: "/lists/best-indian-movies" },
     { label: "Underrated Gems", href: "/lists/best-underrated-movies" },
@@ -416,6 +422,15 @@ export default async function HomePage({
         />
       )}
 
+      {japaneseShowcase.length > 0 && (
+        <MovieRow
+          title="Best Japanese Cinema & Anime — Live-Action, Adults 18+, Manga & Box Office"
+          seeAllHref="/lists/best-japanese-movies"
+          items={japaneseShowcase.map((movie) => ({ movie }))}
+          watchlistIds={watchlistIds}
+        />
+      )}
+
       {koreanShowcase.length > 0 && (
         <MovieRow
           title="Best Korean Cinema — Oscars, Cannes, 10M+ Box Office & Reddit Gems"
@@ -477,6 +492,7 @@ export default async function HomePage({
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
+            { href: "/lists/best-japanese-movies", title: "Best Japanese Cinema & Anime", sub: "300 Kurosawa, Ozu, Kore-eda, 18+ New Wave, Live-Action Manga & Ghibli/Satoshi Kon/Box-Office classics", Icon: Award },
             { href: "/lists/best-korean-movies", title: "Best Korean Cinema of All Time", sub: "213+ Oscar, Cannes, Venice, Blue Dragon, Baeksang, 10M+ Box Office & Reddit gems", Icon: Award },
             { href: "/lists/best-indian-movies", title: "Best Indian Cinema of All Time (Top 300)", sub: "Strictly capped 300-film multi-language canon: National Awards, Oscar entries, Santosh & Cannes/Venice winners", Icon: Sparkles },
             { href: "/lists/best-animation-movies", title: "Best Animation Movies of All Time", sub: "168+ FilmsGraph, Oscar, Pixar, Ghibli, Stop-Motion, Donghua & Indian picks", Icon: Film },

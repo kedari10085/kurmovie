@@ -25,6 +25,8 @@ import indianSeed from "./indian-catalog.json";
 import indianEnrichments from "./indian-enrichments.json";
 import koreanSeed from "./korean-catalog.json";
 import koreanEnrichments from "./korean-enrichments.json";
+import japaneseSeed from "./japanese-catalog.json";
+import japaneseEnrichments from "./japanese-enrichments.json";
 
 export const LAUNCH_LANGUAGE_TABS: LanguageTabConfig[] = [
   { code: "en", label: "English", tmdb_lang: "en", display_order: 1, min_vote_count: 3000, is_active: true },
@@ -2036,18 +2038,97 @@ function applyKoreanEnrichment(movie: MovieRecord): MovieRecord {
   };
 }
 
+type JapaneseEnrichmentEntry = {
+  is_japanese_essential?: boolean;
+  japanese_excellence_score?: number | null;
+  japanese_reason?: string | null;
+  japanese_category?: string | null;
+  japanese_format?: string | null;
+  japanese_box_office?: string | null;
+  is_box_office_hit?: boolean;
+  is_adult_cinema?: boolean;
+  is_manga_adaptation?: boolean;
+  is_oscar_winner?: boolean;
+  is_underrated_gem?: boolean;
+  is_anime?: boolean;
+  awards?: string[];
+  tags?: string[];
+  highlights?: string[];
+};
+
+const JAPANESE_ENRICH_BY_TMDB = japaneseEnrichments as Record<string, JapaneseEnrichmentEntry>;
+
+function applyJapaneseEnrichment(movie: MovieRecord): MovieRecord {
+  const entry = JAPANESE_ENRICH_BY_TMDB[String(movie.tmdb_id)];
+  if (!entry && !movie.is_japanese_essential) return movie;
+
+  const extra = movie as MovieRecord & {
+    awards?: string[];
+    is_animation_essential?: boolean;
+  };
+  const format = entry?.japanese_format ?? movie.japanese_format ?? null;
+  const boLabel = entry?.japanese_box_office ?? movie.japanese_box_office ?? null;
+  const isBoxOffice = entry?.is_box_office_hit ?? movie.is_box_office_hit ?? false;
+  const isAdult = Boolean(entry?.is_adult_cinema || movie.is_adult_cinema);
+  const isManga = Boolean(entry?.is_manga_adaptation || movie.is_manga_adaptation);
+  const isAnim = Boolean(entry?.is_anime || movie.is_anime || format?.startsWith("Anime"));
+  const mergedAwards = Array.from(
+    new Set([
+      ...(movie.festival_awards || []),
+      ...(extra.awards || []),
+      ...(entry?.awards || []),
+    ])
+  );
+  const isOscarEntry = Boolean(
+    movie.is_oscar_entry || mergedAwards.some((a) => /Oscar/i.test(a))
+  );
+  const mergedFlags = new Set(movie.content_flags || []);
+  mergedFlags.add("Japanese Cinema");
+  if (format) mergedFlags.add(format);
+  if (isAnim) mergedFlags.add("Japanese Anime");
+  else mergedFlags.add("Japanese Live-Action");
+  if (isAdult) mergedFlags.add("Adults 18+");
+  if (isManga) mergedFlags.add("Manga Adaptation");
+  if (boLabel) mergedFlags.add("Japan Box Office Hit");
+  if (mergedAwards.length > 0) mergedFlags.add("Japan & Global Award Winner");
+  if (isOscarEntry) mergedFlags.add("Oscar Honoree / Submission");
+  if (entry?.is_underrated_gem || movie.is_underrated_gem) {
+    mergedFlags.add("Underrated Japanese Gem");
+  }
+
+  return {
+    ...movie,
+    is_japanese_essential: entry?.is_japanese_essential ?? movie.is_japanese_essential ?? true,
+    japanese_excellence_score: entry?.japanese_excellence_score ?? movie.japanese_excellence_score ?? null,
+    japanese_reason: entry?.japanese_reason ?? movie.japanese_reason ?? null,
+    japanese_category: entry?.japanese_category ?? movie.japanese_category ?? null,
+    japanese_format: format,
+    japanese_box_office: boLabel,
+    is_box_office_hit: isBoxOffice,
+    is_adult_cinema: isAdult || undefined,
+    is_manga_adaptation: isManga || undefined,
+    is_oscar_winner: Boolean(movie.is_oscar_winner || entry?.is_oscar_winner),
+    is_oscar_entry: isOscarEntry || undefined,
+    is_underrated_gem: Boolean(movie.is_underrated_gem || entry?.is_underrated_gem),
+    is_anime: isAnim || undefined,
+    festival_awards: mergedAwards.length > 0 ? mergedAwards : movie.festival_awards,
+    content_flags: Array.from(mergedFlags),
+  };
+}
+
 export const SEED_MOVIES: MovieRecord[] = [
-  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
-  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
-  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
-  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
-  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
-  ...(visualSeed.movies as MovieRecord[]).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
-  ...(thrillerSeed.movies as MovieRecord[]).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
-  ...(underratedSeed.movies as MovieRecord[]).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment),
-  ...(animationSeed.movies as MovieRecord[]).map(applyIndianEnrichment).map(applyKoreanEnrichment),
-  ...(indianSeed.movies as MovieRecord[]).map(applyKoreanEnrichment),
-  ...(koreanSeed.movies as unknown as MovieRecord[]).map(applyKoreanEnrichment),
+  ...CORE_SEED_MOVIES.map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment).map(applyJapaneseEnrichment),
+  ...(curatedSeed.movies as MovieRecord[]).map(applyGoreEnrichment).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment).map(applyJapaneseEnrichment),
+  ...(goreSeed.movies as MovieRecord[]).map(applyBanEnrichment).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment).map(applyJapaneseEnrichment),
+  ...(bannedHorrorSeed.movies as MovieRecord[]).map(applyDisturbingEnrichment).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment).map(applyJapaneseEnrichment),
+  ...(disturbingSeed.movies as MovieRecord[]).map(applyVisualEnrichment).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment).map(applyJapaneseEnrichment),
+  ...(visualSeed.movies as MovieRecord[]).map(applyThrillerEnrichment).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment).map(applyJapaneseEnrichment),
+  ...(thrillerSeed.movies as MovieRecord[]).map(applyUnderratedEnrichment).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment).map(applyJapaneseEnrichment),
+  ...(underratedSeed.movies as MovieRecord[]).map(applyAnimationEnrichment).map(applyIndianEnrichment).map(applyKoreanEnrichment).map(applyJapaneseEnrichment),
+  ...(animationSeed.movies as MovieRecord[]).map(applyIndianEnrichment).map(applyKoreanEnrichment).map(applyJapaneseEnrichment),
+  ...(indianSeed.movies as MovieRecord[]).map(applyKoreanEnrichment).map(applyJapaneseEnrichment),
+  ...(koreanSeed.movies as unknown as MovieRecord[]).map(applyKoreanEnrichment).map(applyJapaneseEnrichment),
+  ...(japaneseSeed.movies as unknown as MovieRecord[]).map(applyJapaneseEnrichment),
 ];
 
 const MOVIE_BY_TMDB_ID = new Map<number, MovieRecord>();
@@ -2285,6 +2366,18 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     items: mapTmdbIdsToListItems(koreanSeed.korean_list_tmdb_ids as number[]),
   },
   {
+    id: 60,
+    slug: "best-japanese-movies",
+    title: "Best Japanese Cinema & Anime of All Time (Live-Action, Adults 18+, Manga & Box Office)",
+    description:
+      "Curated 300-film Japanese & Anime canon uniting Kurosawa, Ozu, Mizoguchi, Kobayashi & Kore-eda classics, Oscar/Cannes/Japan Academy winners (Kokuho, Drive My Car, Departures, Shoplifters, Godzilla Minus One, Perfect Days), 18+ New Wave & extreme cinema, acclaimed live-action manga adaptations, and Studio Ghibli, Satoshi Kon & record Anime features.",
+    category: "japanese",
+    status: "draft",
+    version: 1,
+    updated_at: "2026-12-15",
+    items: mapTmdbIdsToListItems(japaneseSeed.japanese_list_tmdb_ids as number[]),
+  },
+  {
     id: 2,
     slug: "best-oscar-winners",
     title: "Best Oscar Winners",
@@ -2364,6 +2457,7 @@ export const SEED_EDITORIAL_LISTS: EditorialListRecord[] = [
     )
       .sort(
         (a, b) =>
+          (b.japanese_excellence_score ?? -1) - (a.japanese_excellence_score ?? -1) ||
           (b.korean_excellence_score ?? -1) - (a.korean_excellence_score ?? -1) ||
           (b.indian_excellence_score ?? -1) - (a.indian_excellence_score ?? -1) ||
           (b.tmdb_rating ?? 0) - (a.tmdb_rating ?? 0)
